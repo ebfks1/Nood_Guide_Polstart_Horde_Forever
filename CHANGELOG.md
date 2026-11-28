@@ -1,5 +1,16 @@
 # Nood 가이드 — 변경 내역 / Changelog
 
+## 1.0.8
+- 던전마다 별도 가이드를 만들었습니다 (20개). 던전 레벨이 되면 "던전 탭을 열까요?" 창이 뜨고, [탭 열기]를 누르면 새 탭에서 선행 퀘스트 → 던전 퀘스트 수락 → 입구 → 던전 → 제출을 안내합니다. 레벨업 가이드는 원래 탭에서 일반 퀘스트로 그대로 이어집니다.
+- 붉은십자군 수도원 탭에 인내의 시험부터 이어지는 지식의 시험 사슬을 넣었습니다.
+- 25-30: 썬더 블러프에서 무쇠이빨을 받고, 거대 승강기 아래에서 초전도 장치와 무쇠이빨을 한 뒤 높새바람 봉우리로 갑니다.
+- Polestar 자체 던전 알림은 끄고 Nood 던전 탭 안내를 씁니다. 다시 묻기: /nood 던전
+
+- Every dungeon now has its own guide (20). At a dungeon's level a window asks "Open its dungeon tab?"; Open the tab starts a new tab: the quests before it, picking up its quests, the way in, the run and the hand-ins. Your leveling guide goes on with zone quests in its own tab.
+- The Scarlet Monastery tab includes the Test of Endurance -> Test of Lore chain.
+- 25-30: pick up Steelsnap in Thunder Bluff; below the Great Lift do the Hypercapacitor Gizmo and Steelsnap before Freewind Post.
+- Polestar's own dungeon heads-up is turned off in favour of Nood's dungeon tab offer. Ask again: /nood dungeon
+
 ## 1.0.7
 - 25-60 던전도 Polestar 던전 탭으로 진행합니다 (발굴 현장: 저습지, 달라란, 가시덩굴 우리, 붉은십자군 수도원, 울다만, 줄파락, 마라우돈, 아탈학카르 신전, 검은바위 나락, 검은바위 첨탑, 스트라솔름).
 - 던전 차례가 되면 Polestar 던전 카드가 저절로 뜹니다. 명령어 없이 "퀘스트 수집"만 누르면 됩니다.
