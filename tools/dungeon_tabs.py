@@ -106,6 +106,10 @@ def apply(g, log):
         picks = [k for k in range(h, end) if k not in ins
                  and [x for x in steps[k]['goals'] if x['t'] != 'note']
                  and all(x['t'] == 'accept' and x.get('quest') in qs for x in steps[k]['goals'] if x['t'] != 'note')]
+        pq = qs | {x['quest'] for k in picks for x in steps[k]['goals'] if x['t'] == 'accept'}
+        picks += [k for k in range(h, end) if k not in ins and k not in picks and steps[k].get('along')
+                  and [x for x in steps[k]['goals'] if x['t'] != 'note']
+                  and all(x.get('quest') in pq for x in steps[k]['goals'] if x['t'] != 'note')]
         lead, k = [], ins[0] - 1
         while k > h and (k in picks or travel(steps[k]) or all(x['t'] == 'level' for x in steps[k]['goals'] if x['t'] != 'note')) \
                 and (k in picks or not steps[k].get('along')) and len([x for x in lead if x not in picks]) < 4:
