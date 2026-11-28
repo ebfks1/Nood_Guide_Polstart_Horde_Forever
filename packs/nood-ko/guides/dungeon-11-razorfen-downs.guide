@@ -1,0 +1,26 @@
+guide nood-ko/dungeon-11-razorfen-downs
+title 던전: 가시덩굴 구릉
+levels 40-41
+zone map 1456
+faction Horde
+folder Nood 가이드
+why 40레벨에 Nood 가이드가 새 탭으로 엽니다: 가시덩굴 구릉 선행 퀘스트, 던전 퀘스트 수락, 입구까지, 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
+coords era
+# Written by tools/emit_guide.py from 07_30-40_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 3341 npc 2308
+
+step
+  accept 3523 -- 던전 안 벨리스트라즈에게 퀘스트 수락
+  turnin 3523 -- 서약의 돌을 돌려주며 바로 퀘스트 완료
+  accept 3525
+  complete 3525 -- 벨리스트라즈를 우상까지 데려가 의식이 끝날 때까지 지키세요
+  turnin 3525 -- 의식이 끝나면 화로를 클릭해 퀘스트 완료
+
+step
+  complete 3341 -- 마지막 보스 혹한의 암네나르를 처치하고 해골을 챙기세요
+
+step
+  zone map 1458
+  turnin 3341 npc 2308

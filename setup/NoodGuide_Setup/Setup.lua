@@ -2,6 +2,7 @@
 -- Nood 가이드: 발컨 가이드처럼 동작하도록 Polestar 옵션 몇 가지를 처음 한 번만 맞춥니다 (새로 추가된 옵션은 업데이트 후 한 번).
 --   /nood                       다시 적용 · apply again
 --   /nood undo (되돌리기)        바꾸기 전 값으로 · back to the values from before
+--   /nood 던전 (dungeon)         지금 레벨의 던전 탭 안내 다시 · offer the dungeon tab for your level again
 local KO = GetLocale and GetLocale() == "koKR"
 local TAG = "|cffffd200" .. "Nood" .. "|r: "
 
@@ -21,6 +22,8 @@ local WANT = {
 		"가이드에 없는 퀘스트 창을 자동으로 닫지 않습니다", "quest windows the guide does not use are not closed for you" },
 	{ "behavior.lostQuests", "skip",
 		"퀘스트를 포기하면 가이드가 그 퀘스트와 이어지는 단계를 건너뜁니다", "abandoning a quest skips it and what follows in the guide" },
+	{ "dungeons.headsUp", false,
+		"Polestar 자체 던전 알림 대신 Nood 던전 탭 안내를 씁니다", "Nood's dungeon tab offer replaces Polestar's own dungeon heads-up" },
 }
 
 local function ready()
@@ -69,94 +72,92 @@ end
 
 
 ---------------------------------------------------------------------------
--- 던전 카드 자동 표시: Nood 가이드의 진행 단계가 "[던전] 이름 (English)" 줄이면
--- Polestar 던전 카드("퀘스트 수집")를 명령어 없이 띄웁니다. 단계마다 한 번 (다시 접속하면 다시).
+-- 던전 탭: 던전 레벨이 되면 "○○ 던전 탭을 열까요?" 창을 띄우고, [탭 열기]를 누르면 그 던전의 Nood 가이드
+-- (선행 퀘스트 → 던전 퀘스트 수락 → 입구 → 던전 → 제출)를 Polestar 새 탭에 엽니다. 레벨업 가이드는 그대로.
+-- Dungeon tabs: at a dungeon's level, offer its Nood guide in a new Polestar tab. NoodGuideDungeons: Dungeons.lua.
 ---------------------------------------------------------------------------
-local told, waiting = {}, nil
--- the guide compiler writes a dungeon's name as {area:ID}; its English name for Polestar.Dungeons.Find
-local AREA_EN = {
-	[2437] = "Ragefire Chasm", [153] = "Ruins of Lordaeron", [718] = "Wailing Caverns", [236] = "Shadowfang Keep",
-	[2797] = "Blackfathom Deeps", [17732] = "Excavation Site: Wetlands", [1717] = "Razorfen Kraul", [796] = "Scarlet Monastery",
-	[1517] = "Uldaman", [978] = "Zul'Farrak", [2100] = "Maraudon", [1417] = "Sunken Temple", [1584] = "Blackrock Depths",
-	[1583] = "Blackrock Spire", [2279] = "Stratholme", [722] = "Razorfen Downs",
+local waiting, offering = false, nil
+
+local function charDB()
+	NoodGuideCharDB = type(NoodGuideCharDB) == "table" and NoodGuideCharDB or {}
+	NoodGuideCharDB.dungeons = type(NoodGuideCharDB.dungeons) == "table" and NoodGuideCharDB.dungeons or {}
+	return NoodGuideCharDB.dungeons
+end
+
+local function guideId(d) return (KO and "nood-ko/" or "nood/") .. d.slug end
+
+local function openTab(d)
+	local E = ready() and Polestar.Engine
+	local ok, idx = false, nil
+	if E and E.OpenTab then ok, idx = pcall(E.OpenTab, guideId(d), true) end
+	if ok and idx then
+		charDB()[d.slug] = "open"
+		print(TAG .. (KO and (d.ko .. " 던전 탭을 열었습니다. 레벨업 가이드는 원래 탭에 그대로 있습니다.")
+			or ("opened the " .. d.en .. " tab. Your leveling guide stays in its own tab.")))
+	else
+		print(TAG .. (KO and "탭을 열지 못했습니다. Polestar 탭이 가득 찼다면(최대 6개) 하나를 닫고 /nood 던전 을 입력하세요."
+			or "could not open the tab. If Polestar's tabs are full (6 at most), close one and type /nood dungeon."))
+	end
+end
+
+StaticPopupDialogs["NOODGUIDE_DUNGEON"] = {
+	text = "%s",
+	button1 = KO and "탭 열기" or "Open the tab",
+	button2 = KO and "나중에" or "Later",
+	button3 = KO and "이 던전은 안 함" or "Skip this dungeon",
+	OnAccept = function(_, d) openTab(d) offering = nil end,
+	OnCancel = function(_, d, reason)
+		if reason == "clicked" and d then charDB()[d.slug] = "later:" .. UnitLevel("player") end
+		offering = nil
+	end,
+	OnAlt = function(_, d) if d then charDB()[d.slug] = "skip" end offering = nil end,
+	timeout = 0, whileDead = true, hideOnEscape = true, preferredIndex = 3,
 }
 
-local function dungeonOfStep(guide, i)
-	local st = guide and guide.steps and guide.steps[i]
-	if not st or not st.goals then return nil end
-	for _, g in ipairs(st.goals) do
-		local t = type(g) == "table" and g.text
-		if type(t) == "string" then
-			local en = t:match("^%[던전%][^(]-%(([^)]+)%)") or t:match("^%[Dungeon%]%s*(.-)%s+—")
-			if en then
-				en = en:gsub("^%s+", ""):gsub("%s+$", "")
-				-- the compiler writes a place's name as {area:ID}: the game's own name for it
-				en = en:gsub("{area:(%d+)}", function(id)
-					if AREA_EN[tonumber(id)] then return AREA_EN[tonumber(id)] end
-					local ok, name = pcall(C_Map.GetAreaInfo, tonumber(id))
-					return ok and type(name) == "string" and name or ""
-				end)
-				if en ~= "" then return en end
-			end
+local function nextDungeon(force)
+	if type(NoodGuideDungeons) ~= "table" then return nil end
+	local lv, db = UnitLevel("player") or 1, charDB()
+	for _, d in ipairs(NoodGuideDungeons) do
+		local st = db[d.slug]
+		local later = type(st) == "string" and tonumber(st:match("^later:(%d+)"))
+		if lv >= d.min and lv <= d.max + 3 and st ~= "open" and st ~= "skip" and (force or not later or later < lv) then
+			return d
 		end
 	end
 end
 
-local function showCard(name)
-	local Dg, DT = Polestar.Dungeons, Polestar.UI and Polestar.UI.DungeonToast
-	if not (Dg and Dg.Find and DT and DT.Show) then return true end
-	local key = Dg.Find(name)
-	if not key then return true end
-	local c
-	for _, x in ipairs(DT.Candidates and DT.Candidates(nil, "any") or {}) do
-		if x.key == key then c = x break end
+local function offer(force)
+	if not ready() or offering then return end
+	local d = nextDungeon(force)
+	if not d then
+		if force then print(TAG .. (KO and "지금 레벨에 열 던전 탭이 없습니다." or "no dungeon tab for your level right now.")) end
+		return
 	end
-	if not c and Dg.Get and Dg.PickupPlan then
-		local d, plan = Dg.Get(key), Dg.PickupPlan(key)
-		local take = plan and plan.take and #plan.take or 0
-		if not d or take == 0 then
-			print(TAG .. (KO and (name .. ": 지금 받을 던전 퀘스트가 없습니다. 던전을 하셨다면 그 줄을 체크하고 넘어가세요.")
-				or (name .. ": no dungeon quests to pick up now. Tick the line to move on.")))
-			return true
-		end
-		c = { key = key, name = d.name, zoneName = d.zoneName, minLevel = d.minLevel, maxLevel = d.maxLevel,
-			take = take, level = UnitLevel("player"), all = true }
-	end
-	return c and DT.Show(c) and true or false
-end
-
-local function checkDungeonStep()
-	if not ready() then return end
-	local E = Polestar.Engine
-	local guide = E and E.GetGuide and E.GetGuide()
-	if not guide or type(guide.id) ~= "string" or not guide.id:lower():find("nood", 1, true) then return end
-	local i = E.GetLiveStep and E.GetLiveStep()
-	if type(i) ~= "number" then return end
-	local name = dungeonOfStep(guide, i)
-	local mark = name and (guide.id .. "#" .. i)
-	if not name or told[mark] then return end
 	if InCombatLockdown() then waiting = true return end
-	local ok, shown = pcall(showCard, name)
-	if not ok or shown then told[mark] = true else waiting = true end
+	local text = KO and ("|cffffd200Nood 가이드|r\n\n%s 던전 레벨이 되었습니다 (권장 %d~%d).\n\n던전 탭을 열까요?\n선행 퀘스트 → 던전 퀘스트 수락 → 입구 → 던전 → 제출 순서로 새 탭에서 안내합니다.\n레벨업 가이드는 원래 탭에서 그대로 이어집니다.")
+		:format(d.ko, d.min, d.max)
+		or ("|cffffd200Nood Guide|r\n\nYou're at the level for %s (best at %d-%d).\n\nOpen its dungeon tab?\nA new tab guides the quests before it, picking up its quests, the way in, the run and the hand-ins.\nYour leveling guide goes on in its own tab.")
+		:format(d.en, d.min, d.max)
+	offering = d
+	local popup = StaticPopup_Show("NOODGUIDE_DUNGEON", text, nil, d)
+	if popup then popup.data = d else offering = nil end
 end
 
-local function soon() C_Timer.After(2, checkDungeonStep) end
+local function soon(sec) C_Timer.After(sec or 2, function() offer(false) end) end
 
 local f = CreateFrame("Frame")
 f:RegisterEvent("PLAYER_LOGIN")
+f:RegisterEvent("PLAYER_LEVEL_UP")
 f:RegisterEvent("PLAYER_REGEN_ENABLED")
 f:SetScript("OnEvent", function(_, event)
 	if event == "PLAYER_LOGIN" then
 		apply(false)
-		if ready() and Polestar.On then
-			Polestar.On("STEP_CHANGED", soon)
-			Polestar.On("GUIDE_CHANGED", soon)
-			Polestar.On("HEADS_UP_HIDDEN", function() if waiting then waiting = nil soon() end end)
-		end
-		C_Timer.After(8, checkDungeonStep)
+		soon(8)
+	elseif event == "PLAYER_LEVEL_UP" then
+		soon(3)
 	elseif waiting then
-		waiting = nil
-		soon()
+		waiting = false
+		soon(1)
 	end
 end)
 
@@ -165,6 +166,6 @@ SLASH_NOODGUIDE2 = "/noodguide"
 SlashCmdList["NOODGUIDE"] = function(msg)
 	msg = (msg or ""):lower()
 	if msg:find("undo", 1, true) or msg:find("되돌리기", 1, true) then undo()
-	elseif msg:find("dungeon", 1, true) or msg:find("던전", 1, true) then wipe(told) checkDungeonStep()
+	elseif msg:find("dungeon", 1, true) or msg:find("던전", 1, true) then offer(true)
 	else apply(true) end
 end

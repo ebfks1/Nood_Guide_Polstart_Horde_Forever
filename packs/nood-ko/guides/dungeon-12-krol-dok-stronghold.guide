@@ -1,0 +1,40 @@
+guide nood-ko/dungeon-12-krol-dok-stronghold
+title 던전: 크롤독 보루
+levels 40-45
+zone map 1458
+faction Horde
+folder Nood 가이드
+why 40레벨에 Nood 가이드가 새 탭으로 엽니다: 크롤독 보루 선행 퀘스트, 던전 퀘스트 수락, 입구까지, 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
+coords era
+# Written by tools/emit_guide.py from 08_40-50_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  when onquest 94973
+  turnin 94973 "크롤독 거푸집"
+
+step
+  when onquest 94974
+  turnin 94974 "열쇠 재료"
+
+step
+  complete 94975 "복수의 증표" -- 황혼의 망치단 신도에게서 귀 15개를 모으세요
+
+step
+  complete 94972 "황혼의 고서" -- 나르구르크를 처치해 황혼의 고서를 얻으세요
+  complete 95056 "크롤독은 이제 그만!" -- 던전 퀘스트를 완수하세요
+
+step
+  when onquest 94975
+  turnin 94975 "복수의 증표"
+
+step
+  when onquest 94972
+  turnin 94972 "황혼의 고서"
+
+step
+  when onquest 95056
+  turnin 95056 "크롤독은 이제 그만!"
+
+step
+  when onquest 94968
+  turnin 94968 "머그의 눈"

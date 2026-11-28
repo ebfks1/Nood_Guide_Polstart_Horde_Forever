@@ -1,0 +1,65 @@
+guide nood/dungeon-20-stratholme
+title Dungeon: Stratholme
+levels 58-59
+zone map 1454
+faction Horde
+folder Nood Guide
+why Opened by Nood Guide in its own tab at level 58: the quests before Stratholme, picking up its quests, the way in, the run and the hand-ins. Your leveling guide goes on in its own tab.
+coords era
+# Written by tools/emit_guide.py from 09_50-60_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 5212 npc 11035
+
+step
+  accept 5214 npc 11033
+
+step
+  accept 5243 npc 11036
+
+step
+  accept 5251 npc 11039
+
+step
+  accept 5848 npc 11936
+
+step
+  complete 5212 -- Collect 10 Plagued Flesh Samples from creatures in Stratholme
+  complete 5243 -- Collect 5 Stratholme Holy Water from the supply crates in the streets
+  complete 5214 -- Find the box of Grimm's Premium Tobacco in Ezra Grimm's smoke shop
+  complete 5251 -- Kill Archivist Galford in the Scarlet Bastion and burn the archive
+  complete 5848 -- Find the painting "Of Love and Family" inside the Bastion
+
+step
+  accept 5122
+
+step
+  when complete 5122
+  turnin 5122
+
+step
+  accept 5125
+
+step
+  when onquest 5125
+  turnin 5125
+
+step
+  zone map 1423
+  turnin 5212 npc 11035
+
+step
+  zone map 1423
+  turnin 5214 npc 11033
+
+step
+  zone map 1423
+  turnin 5243 npc 11036
+
+step
+  zone map 1423
+  turnin 5251 npc 11039
+
+step
+  zone map 1423
+  turnin 5848 npc 1855

@@ -1,0 +1,58 @@
+guide nood-ko/dungeon-19-blackrock-depths
+title 던전: 검은바위 나락 (2차)
+levels 57-58
+zone map 1454
+faction Horde
+folder Nood 가이드
+why 57레벨에 Nood 가이드가 새 탭으로 엽니다: 검은바위 나락 (2차) 선행 퀘스트, 던전 퀘스트 수락, 입구까지, 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
+coords era
+# Written by tools/emit_guide.py from 09_50-60_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 4003 npc 4949
+
+step
+  accept 4136 npc 9544
+
+step
+  accept 5149 npc 10926
+
+step
+  accept 6022 npc 11878
+
+step
+  complete 4136 -- 술집 그림 거즐러 부엌의 리블리 스크류스피곳을 처치하고 머리를 챙기세요
+
+step
+  complete 4003 -- 제왕 다그란 타우릿산을 처치해 공주 모이라를 풀어 주세요
+  turnin 4003 -- 공주 모이라 브론즈비어드에게 퀘스트 완료
+  accept 4004
+
+step
+  zone map 1428
+  turnin 4136 npc 9544
+
+step
+  when level<59
+  complete 5149 -- 이제 파멜라의 인형 세 부위를 구해야 합니다
+
+step
+  when level<59
+  zone map 1423
+  turnin 5149 npc 10926
+
+step
+  when level>=59
+  zone map 1423
+  turnin 5149 npc 10926
+
+step
+  complete 6022 -- 코린 삼거리를 향해 남서쪽으로 달리세요
+
+step
+  zone map 1423
+  turnin 6022 npc 11878
+
+step
+  zone map 1454
+  turnin 4004 npc 4949

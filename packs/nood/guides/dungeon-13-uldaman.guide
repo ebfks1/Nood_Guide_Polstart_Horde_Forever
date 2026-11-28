@@ -1,0 +1,28 @@
+guide nood/dungeon-13-uldaman
+title Dungeon: Uldaman
+levels 42-43
+zone map 1458
+faction Horde
+folder Nood Guide
+why Opened by Nood Guide in its own tab at level 42: the quests before Uldaman, picking up its quests, the way in, the run and the hand-ins. Your leveling guide goes on in its own tab.
+coords era
+# Written by tools/emit_guide.py from 08_40-50_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 2278 -- Speak with the stone watcher in front of the Discs of Norgannon, the…
+  complete 2278
+  turnin 2278 -- Talk to the Stone Watcher again to turn in The Platinum Discs — *Rew…
+  accept 2280 -- Click the discs again for the follow-up
+
+step
+  when level<47
+  accept 2978 item 9370
+
+step
+  when onquest 2978
+  zone map 1444
+  turnin 2978 npc 7777
+
+step
+  zone map 1456
+  turnin 2280 npc 3978

@@ -265,7 +265,7 @@ step
 
 step
   zone map 1437
-  accept 95682 npc 13155
+  accept 95682 npc 13155 -- [알림] 곧 귀환석으로 크로스로드 — 귀환석 아껴 두기
 
 step
   along
@@ -274,14 +274,6 @@ step
 step
   along
   complete 95697 -- 오그리마 보르스탄의 "달라지는 입맛"을 받아 왔다면 덤불 랩터 고기
-
-step
-  task "[던전] 발굴 현장: 저습지 (Excavation Site: Wetlands) — Polestar 던전 카드가 저절로 뜹니다: \"퀘스트 수집\"을 누르세요. 새 탭에서 던전·제출을 마치면 체크하세요."
-
-step
-  when complete 95682
-  zone map 1437
-  turnin 95682 npc 13155
 
 step
   hearth "The Crossroads"
@@ -304,10 +296,6 @@ step
   complete 25 -- 가운데에 있는 작은 섬 움막 근처에 있는 타이더레스를 처치하세요
 
 step
-  when level<31
-  accept 1918 item 16408
-
-step
   zone map 1440
   goto 40,65 r 20 map 1440
 
@@ -325,11 +313,6 @@ step
   when complete 25
   zone map 1440
   turnin 25 npc 12737
-
-step
-  when onquest 1918
-  zone map 1440
-  turnin 1918 npc 12737
 
 step
   fly "Camp Taurajo"
@@ -365,21 +348,12 @@ step
   goto 42,80 r 20 map 1413 -- 지점에서, 워시트 포우니를 찾으세요
 
 step
-  when level<29
-  accept 885 item 5103
-
-step
   zone map 1413
   goto 47.6,85.2 r 20 map 1413 -- 길을 따라 위아래로 순찰하고 있는 갠 스톤스파이어를 찾으세요
 
 step
   zone map 1413
   goto 48.4,84 r 20 map 1413 -- 발굴지 위쪽에 있는 드워프 요새로 들어가서
-
-step
-  when onquest 885
-  zone map 1413
-  turnin 885 npc 3387
 
 step
   fly "Orgrimmar"
@@ -419,11 +393,34 @@ step
   hearth "Orgrimmar"
 
 step
+  fly "Thunder Bluff"
+
+step
+  zone map 1456
+  accept 1131 npc 3441
+
+step
   fly "Camp Taurajo"
 
 step
   zone map 1441
   goto 32,22 r 20 map 1441 -- 지점에 있는 구름 승강장으로 이동하세요
+
+step
+  zone map 1441
+  accept 5151 npc 10941
+
+step
+  zone map 1441
+  collect 12946 quest 5151.1 @22.8,24.6 map 1441 -- 우리를 열고 성난 표범을 처치해 장치를 회수하세요
+
+step
+  zone map 1441
+  collect 5837 quest 1131.1 @17.8,19.8 map 1441 -- 이 근처를 돌아다니는 하이에나 무쇠이빨을 처치하세요
+
+step
+  zone map 1441
+  turnin 5151 npc 10941
 
 step
   zone map 1441
@@ -459,9 +456,6 @@ step
   kill 4104 quest 98070.3 @26.8,54.5 map 1441
 
 step
-  complete 98069 -- 같은 곳에서 도둑맞은 보급품 8개를 모으세요
-
-step
   zone map 1441
   goto 12,32 r 20 map 1441 -- 지점의 마루둥지로 이동하세요
 
@@ -469,19 +463,6 @@ step
   when level<33
   zone map 1441
   accept 4770 npc 10427
-
-step
-  when level<33
-  complete 4770 -- 단순한 호위 퀘스트입니다
-
-step
-  when onquest 4770
-  zone map 1441
-  turnin 4770 npc 10428
-
-step
-  zone map 1441
-  turnin 98069 npc 4877
 
 step
   zone map 1441
@@ -677,16 +658,8 @@ step
 
 step
   label q96987
-  task "[던전] 달라란 (City of Dalaran) — Polestar 던전 카드가 저절로 뜹니다: \"퀘스트 수집\"을 누르세요. 새 탭에서 던전·제출을 마치면 체크하세요."
-
-step
   zone map 1416
   complete 545 @21,80 map 1416 -- 던전을 나와 달라란 외곽에서 달라란 소환사 6명·노예 바위 정령 8마리
-
-step
-  when complete 96986
-  zone map 1424
-  turnin 96986 npc 2278
 
 step
   zone map 1424
@@ -697,30 +670,11 @@ step
   accept 92434 npc 2410
 
 step
-  complete 92434 -- 로더미어 호수를 따라 달라란으로 들어가는 길을 찾으세요
-
-step
-  zone map 1421
-  turnin 92434 npc 269127
-
-step
   zone map 1421
   accept 96984 npc 269127
 
 step
-  complete 96984 -- 달라란 안의 비전 티끌을 모으세요
-
-step
-  zone map 1424
-  turnin 96984 npc 2410
-
-step
   fly "Undercity"
-
-step
-  when complete 96988
-  zone map 1458
-  turnin 96988 npc 11044
 
 step
   zone map 1458

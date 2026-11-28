@@ -1,0 +1,36 @@
+guide nood/dungeon-03-wailing-caverns
+title Dungeon: Wailing Caverns
+levels 18-19
+zone map 1454
+faction Horde
+folder Nood Guide
+why Opened by Nood Guide in its own tab at level 18: the quests before Wailing Caverns, picking up its quests, the way in, the run and the hand-ins. Your leveling guide goes on in its own tab.
+coords era
+# Written by tools/emit_guide.py from 05_12-25_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 914 npc 5770
+
+step
+  accept 1487 npc 5768
+
+step
+  complete 1487 -- 7 each of Deviate Ravagers, Vipers, Shamblers and Dreadfangs
+
+step
+  complete 914 -- Gems from the 4 Fang leaders
+
+step
+  accept 6981 item 10441
+
+step
+  zone map 1413
+  turnin 1487 npc 5768
+
+step
+  zone map 1413
+  turnin 6981 npc 8418
+
+step
+  zone map 1456
+  turnin 914 npc 5770

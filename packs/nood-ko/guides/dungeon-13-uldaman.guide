@@ -1,0 +1,28 @@
+guide nood-ko/dungeon-13-uldaman
+title 던전: 울다만
+levels 42-43
+zone map 1458
+faction Horde
+folder Nood 가이드
+why 42레벨에 Nood 가이드가 새 탭으로 엽니다: 울다만 선행 퀘스트, 던전 퀘스트 수락, 입구까지, 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
+coords era
+# Written by tools/emit_guide.py from 08_40-50_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 2278 -- 노르간논의 원반 앞 바위감시자와 대화한 뒤 원반을 가동하세요
+  complete 2278
+  turnin 2278 -- 바위감시자와 다시 대화해 퀘스트 완료
+  accept 2280 -- 원반을 다시 클릭해 이어서 퀘스트 수락
+
+step
+  when level<47
+  accept 2978 item 9370
+
+step
+  when onquest 2978
+  zone map 1444
+  turnin 2978 npc 7777
+
+step
+  zone map 1456
+  turnin 2280 npc 3978

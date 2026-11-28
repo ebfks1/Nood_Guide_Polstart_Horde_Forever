@@ -1,0 +1,84 @@
+guide nood/dungeon-09-scarlet-monastery
+title Dungeon: Scarlet Monastery (Graveyard and Library together)
+levels 31-32
+zone map 1456
+faction Horde
+folder Nood Guide
+why Opened by Nood Guide in its own tab at level 31: the quests before Scarlet Monastery, picking up its quests, the way in, the run and the hand-ins. Your leveling guide goes on in its own tab.
+coords era
+# Written by tools/emit_guide.py from 07_30-40_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 1150 npc 2986
+
+step
+  complete 1150
+
+step
+  turnin 1150 npc 2986
+
+step
+  accept 1151 npc 2986
+
+step
+  complete 1151
+
+step
+  turnin 1151 npc 2986
+
+step
+  accept 1152 npc 2986
+
+step
+  turnin 1152 npc 4489
+
+step
+  accept 1154 npc 4489
+
+step
+  complete 1154
+
+step
+  turnin 1154 npc 4489
+
+step
+  accept 6627 npc 4489
+
+step
+  turnin 6627 npc 4489
+
+step
+  accept 1159 npc 4489
+
+step
+  turnin 1159 npc 4488
+
+step
+  accept 1049 npc 3978
+
+step
+  accept 1160 npc 4488
+
+step
+  zone map 1420
+  goto 82.6,33.8 r 20 map 1420 -- Scarlet Monastery Graveyard entrance
+
+step
+  accept 1051
+
+step
+  zone map 1416
+  collect 5538 quest 1051.1 -- Clear the Graveyard up to Bloodmage Thalnos
+
+step
+  only Orc,Troll,Tauren
+  complete 1049 -- Find the "Compendium of the Fallen" on a bookshelf in the hall befor…
+
+step
+  zone map 1424
+  turnin 1051 npc 3982
+
+step
+  only Orc,Troll,Tauren
+  zone map 1456
+  turnin 1049 npc 3978

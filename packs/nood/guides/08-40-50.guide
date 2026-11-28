@@ -1034,18 +1034,8 @@ step
   accept 94973 "Krol'dok Moulding" optional -- If you looted a Krol'dok Moulding, accept
 
 step
-  when onquest 94973
-  label q94973
-  turnin 94973 "Krol'dok Moulding"
-
-step
   along until q94974
   accept 94974 "Key Ingredients" optional -- Then accept from Kreza Darkthorn
-
-step
-  when onquest 94974
-  label q94974
-  turnin 94974 "Key Ingredients"
 
 step
   along until q94975
@@ -1054,59 +1044,38 @@ step
   accept 95056 "Krol'dok No More!" optional
 
 step
-  complete 94975 "A Token of Vengeance" -- Collect 15 Cultist Ears from the Twilight's Hammer
-
-step
-  complete 94972 "Tome of Twilight" -- Kill Nar'gurk for the Tome of Twilight
-  complete 95056 "Krol'dok No More!" -- Complete the dungeon quest
-
-step
   along until q94968
   accept 94968 "Eye of Mugg" optional -- Kill Overlord Mugg; if you loot the Eye of Mugg, accept
 
 step
-  when onquest 94975
-  label q94975
-  turnin 94975 "A Token of Vengeance"
-
-step
-  when onquest 94972
-  label q94972
-  turnin 94972 "Tome of Twilight"
-
-step
-  when onquest 95056
-  label q95056
-  turnin 95056 "Krol'dok No More!"
-
-step
-  when onquest 94968
   label q94968
-  turnin 94968 "Eye of Mugg"
-
-step
   fly "Kargath"
 
 step
   when level<47
+  label q95056
   zone map 1418
   complete 782 @62,72 map 1418 -- *Find* and kill Boss Tho'grun
 
 step
   when level<47
+  label q94972
   zone map 1418
   turnin 782 npc 1068
 
 step
   when level>=47
   when complete 782
+  label q94975
   zone map 1418
   turnin 782 npc 1068
 
 step
+  label q94974
   level 43
 
 step
+  label q94973
   zone map 1418
   goto 44.4,12.2 r 20 map 1418 -- Enter Uldaman in northern Badlands
 
@@ -1130,9 +1099,6 @@ step
 step
   zone map 1418
   collect 4631 quest 709.1 -- Find the Tablet of Ryun'eh
-
-step
-  task "[Dungeon] Uldaman — the Polestar dungeon card opens by itself: press \"Pick up the quests\". Tick this when the run and hand-ins in the new tab are done."
 
 step
   zone map 1418
@@ -1608,10 +1574,6 @@ step
   goto 75.1,29.8 r 20 map 1444 -- *Find* and take the Gordunni Scroll
 
 step
-  when level<47
-  accept 2978 item 9370
-
-step
   when level<49
   zone map 1444
   collect 9369 quest 2973.1 @67.8,48 map 1444 -- Kill Sprite Darters to complete
@@ -1641,11 +1603,6 @@ step
   when level<48
   zone map 1444
   accept 2980 npc 7777
-
-step
-  when onquest 2978
-  zone map 1444
-  turnin 2978 npc 7777
 
 step
   when level<50
@@ -1832,7 +1789,7 @@ step
 
 step
   zone map 1446
-  accept 3527 npc 8579
+  accept 3527 npc 8579 -- [Heads-up] Hearth to Gadgetzan soon — keep your Hearthstone
 
 step
   when level<50
@@ -1840,33 +1797,11 @@ step
   collect 8585 quest 992.1 @39,30 map 1446 -- On the way to Zul'Farrak, click the surveying equipment to fill it
 
 step
-  zone map 1446
-  goto 38.7,20 r 20 map 1446 -- Enter Zul'Farrak in the northwest
-
-step
   along until q2770
   complete 2770 -- If someone has the Mallet of Zul'Farrak, ring the gong by the pool a…
 
 step
-  task "[Dungeon] Zul'Farrak — the Polestar dungeon card opens by itself: press \"Pick up the quests\". Tick this when the run and hand-ins in the new tab are done."
-
-step
   hearth "Gadgetzan"
-
-step
-  when complete 3042
-  zone map 1446
-  turnin 3042 npc 7804
-
-step
-  when complete 2865
-  zone map 1446
-  turnin 2865 npc 7876
-
-step
-  when complete 2768
-  zone map 1446
-  turnin 2768 npc 7407
 
 step
   when level<50
@@ -1883,11 +1818,6 @@ step
   when level<51
   zone map 1446
   accept 82 npc 7724
-
-step
-  when complete 3527
-  zone map 1446
-  turnin 3527 npc 8579
 
 step
   zone map 1446
@@ -1909,11 +1839,6 @@ step
 
 step
   fly "Brackenwall Village"
-
-step
-  when complete 2846
-  zone map 1445
-  turnin 2846 npc 6546
 
 step
   fly "Ratchet"
@@ -2249,22 +2174,9 @@ step
   collect 17696 quest 7029.2
 
 step
-  task "[Dungeon] Maraudon — the Polestar dungeon card opens by itself: press \"Pick up the quests\". Tick this when the run and hand-ins in the new tab are done."
-
-step
-  when complete 7064
-  zone map 1443
-  turnin 7064 npc 13699
-
-step
   zone map 1443
   turnin 7029 npc 11823
 
 step
   zone map 1443
   turnin 7028 npc 13656
-
-step
-  when complete 7067
-  zone map 1443
-  turnin 7067 npc 13717

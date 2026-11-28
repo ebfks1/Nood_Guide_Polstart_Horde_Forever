@@ -1,0 +1,55 @@
+guide nood-ko/dungeon-14-zul-farrak
+title 던전: 줄파락
+levels 45-46
+zone map 1458
+faction Horde
+folder Nood 가이드
+why 45레벨에 Nood 가이드가 새 탭으로 엽니다: 줄파락 선행 퀘스트, 던전 퀘스트 수락, 입구까지, 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
+coords era
+# Written by tools/emit_guide.py from 08_40-50_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 2768 npc 7407
+
+step
+  accept 2846 npc 6546
+
+step
+  accept 2865 npc 7876
+
+step
+  accept 3042 npc 7804
+
+step
+  accept 3527 npc 8579
+
+step
+  zone map 1446
+  goto 38.7,20 r 20 map 1446 -- 북서쪽 줄파락 입구로 들어가세요
+
+step
+  complete 2865 -- 던전 안 쇠똥구리를 처치해 껍질 5개를 모으세요
+  complete 3042 -- 모래폭풍일족 트롤에게서 트롤 경화제 20개를 모으세요
+  complete 2768 -- 하사관 블라이를 처치하고 자동 탐사막대를 챙기세요
+  complete 3527 -- 순교자 데카와 유체술사 벨라타를 처치해 서판 두 개를 모으세요
+  complete 2846 -- 유체술사 벨라타에게서 심연의 티아라를 챙기세요
+
+step
+  zone map 1446
+  turnin 3042 npc 7804
+
+step
+  zone map 1446
+  turnin 2865 npc 7876
+
+step
+  zone map 1446
+  turnin 2768 npc 7407
+
+step
+  zone map 1446
+  turnin 3527 npc 8579
+
+step
+  zone map 1445
+  turnin 2846 npc 6546

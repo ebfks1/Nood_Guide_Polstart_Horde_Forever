@@ -1,0 +1,67 @@
+guide nood-ko/dungeon-17-blackrock-depths
+title 던전: 검은바위 나락 (1차)
+levels 54-55
+zone map 1454
+faction Horde
+folder Nood 가이드
+why 54레벨에 Nood 가이드가 새 탭으로 엽니다: 검은바위 나락 (1차) 선행 퀘스트, 던전 퀘스트 수락, 입구까지, 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
+coords era
+# Written by tools/emit_guide.py from 09_50-60_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 3906 npc 9084
+
+step
+  accept 3907 npc 9084
+
+step
+  accept 3981 npc 9081
+
+step
+  accept 4082 object 164868
+
+step
+  accept 7201 npc 9078
+
+step
+  fly "Thorium Point"
+
+step
+  zone map 1427
+  goto 34.8,83.9 r 20 map 1427 -- 남쪽 검은바위 산으로 들어가 사슬을 따라 내려가면 검은바위 나락 입구가 있습니다
+
+step
+  complete 3906 -- 입구 채석장의 멸망의 파이론을 처치하세요
+
+step
+  zone map 1418
+  turnin 3906 npc 9084
+
+step
+  turnin 3981 -- 감옥 구역 사령관 고르샤크에게 퀘스트 완료
+  accept 3982
+  complete 3982 -- 몰려오는 경비병들을 막으며 고르샤크를 지키세요
+  turnin 3982
+  accept 4001
+  complete 4001 -- 옆 감방의 카란 마이트해머와 대화해 공주 이야기를 들으세요
+  complete 3907 -- 불의군주 인센디우스를 처치하고 정보를 챙기세요
+  complete 7201 -- 골렘·골렘 제작자에게서 원소의 정수 10개를 모으세요
+
+step
+  complete 4082 -- 검은무쇠단 고위 관리들을 처치하세요: 죽음의 본보기
+
+step
+  zone map 1418
+  turnin 3907 npc 9084
+
+step
+  zone map 1418
+  turnin 7201 npc 9078
+
+step
+  zone map 1418
+  turnin 4082 npc 9077
+
+step
+  zone map 1454
+  turnin 4001 npc 4949

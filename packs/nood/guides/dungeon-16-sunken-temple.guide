@@ -1,0 +1,47 @@
+guide nood/dungeon-16-sunken-temple
+title Dungeon: Sunken Temple
+levels 51-52
+zone map 1454
+faction Horde
+folder Nood Guide
+why Opened by Nood Guide in its own tab at level 51: the quests before Sunken Temple, picking up its quests, the way in, the run and the hand-ins. Your leveling guide goes on in its own tab.
+coords era
+# Written by tools/emit_guide.py from 09_50-60_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 1446 npc 5598
+
+step
+  accept 3446 npc 7771
+
+step
+  accept 3447 npc 7771
+
+step
+  accept 3528 npc 8579
+
+step
+  accept 3845 object 161504
+
+step
+  complete 3446 -- Find the Altar of Hakkar
+  turnin 3446 -- Turn in right at the altar
+  complete 3447 -- Walk the circle of statues to discover its secret
+  turnin 3447 -- Open the chest that appears to turn in Secret of the Circle
+  complete 1446 -- Kill Jammal'an the Prophet and take his head
+  complete 3528 -- Summon and kill the Avatar of Hakkar, then fill the Ancient Egg
+
+step
+  when onquest 3373
+  turnin 3373
+
+step
+  zone map 1446
+  turnin 3528 npc 8579
+
+step
+  complete 3845 -- Open the small pack in your bags
+
+step
+  zone map 1449
+  turnin 3845 npc 8737

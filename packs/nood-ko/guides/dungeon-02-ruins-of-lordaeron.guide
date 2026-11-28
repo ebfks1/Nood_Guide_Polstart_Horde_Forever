@@ -1,0 +1,64 @@
+guide nood-ko/dungeon-02-ruins-of-lordaeron
+title 던전: 로데론의 폐허
+levels 16-17
+zone map 1454
+faction Horde
+folder Nood 가이드
+why 16레벨에 Nood 가이드가 새 탭으로 엽니다: 로데론의 폐허 선행 퀘스트, 던전 퀘스트 수락, 입구까지, 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
+coords era
+# Written by tools/emit_guide.py from 05_12-25_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 92401 npc 250686
+
+step
+  accept 92421 npc 266484
+
+step
+  accept 92422 npc 251001
+
+step
+  accept 95216 npc 11835
+
+step
+  accept 97292 npc 2055
+
+step
+  zone map 1420
+  goto 62,68 r 20 map 1420 -- 언더시티 입구 위 로데론의 폐허로 들어가세요
+
+step
+  complete 95216 -- 입구 앞 거미 지역을 도는 쇠퇴송곳니를 처치해 고독성 변종을 얻으세요
+  complete 92421 -- 몹마다 온전한 사지가 여러 개 나옵니다, 25개
+  accept 97288 item 280438 -- 남작의 "흉측한 머리"로 퀘스트 수락
+
+step
+  complete 92401 -- 라스마엘이 있는 묘지 구역에서 에드워드 하트위버의 흔적을 조사하세요
+  complete 92422 -- 울타리 너머로 보이는 마지막 보스 라스마엘을 처치하세요
+
+step
+  zone map 1420
+  turnin 92422 npc 251001
+
+step
+  zone map 1458
+  turnin 95216 npc 11835
+
+step
+  zone map 1458
+  turnin 97288 npc 2055
+
+step
+  complete 97292 -- 오스마르의 몸 위 장치에 쉭쉭거리는 혈청을 주입하세요
+
+step
+  zone map 1458
+  turnin 97292 npc 2055
+
+step
+  zone map 1458
+  turnin 92421 npc 266484
+
+step
+  zone map 1421
+  turnin 92401 npc 250686

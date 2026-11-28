@@ -1,18 +1,27 @@
-# Test build: a dungeon's run (its steps inside) leaves the leveling guide; in its place one step points to
-# Polestar's own dungeon tab (heads-up card -> "Pick up the quests" -> the run -> the hand-in guide).
+# Dungeon guides (1.0.8): each dungeon run leaves the leveling guide for a guide of its own, which Nood's
+# setup addon offers in a new Polestar tab once the character reaches the dungeon's level.
+#   dungeon guide = prerequisite chains the leveling guide never does (Test of Faith ... for the Scarlet
+#                   Monastery) -> the dungeon's quests at their givers -> the way to the entrance -> the run
+#                   (BalCon's steps inside) -> the hand-ins after it (taken out of the leveling guides).
+#   leveling guide = the questing route, without the run and its hand-ins; it goes on while the tab is open.
 import re
-from convert import T
+from convert import T, db
 
-STAR = re.compile(r'★\s*(.+?)\s+—\s+Lv')
+STAR = re.compile(r'★\s*(.+?)\s+—\s+(?:약\s*)?Lv')
+STAR_EN = re.compile(r'^\*\s*(.+?)\s+—\s+(?:about\s*)?Lv')
+LEVELS = re.compile(r'권장\s*Lv\s*(\d+)(?:\.\d+)?(?:\s*~\s*(\d+))?')
+LV = re.compile(r'—\s*(?:약\s*)?Lv\s*(\d+)')
 INSIDE_T = ('complete', 'kill', 'collect', 'interact', 'accept', 'turnin')
+WORK_T = ('complete', 'kill', 'collect', 'interact')
+TRAVEL_T = ('goto', 'fly', 'hearth')
 
 
 def text_of(v):
     return (v.en, v.ko) if isinstance(v, T) else (v, v)
 
 
-def star_names(st):
-    """(en, ko) dungeon names from a step's ★ line."""
+def star_info(st):
+    """(en, ko, full ko text) from a step's ★ line."""
     texts = []
     if st.get('note'):
         texts.append(text_of(st['note']))
@@ -22,9 +31,9 @@ def star_names(st):
         elif g.get('note'):
             texts.append(text_of(g['note']))
     for en, ko in texts:
-        me, mk = STAR.search(en or ''), STAR.search(ko or '')
+        me, mk = STAR_EN.search((en or '').strip()), STAR.search(ko or '')
         if me or mk:
-            return (me.group(1) if me else (mk.group(1) if mk else '')), (mk.group(1) if mk else me.group(1))
+            return (me.group(1) if me else mk.group(1)), (mk.group(1) if mk else me.group(1)), (ko or en or '')
     return None
 
 
@@ -38,100 +47,175 @@ def inside(st):
                    for g in work)
 
 
+def travel(st):
+    work = [g for g in st['goals'] if g['t'] != 'note']
+    return bool(work) and not st.get('along') and not st.get('when') and all(g['t'] in TRAVEL_T for g in work)
+
+
 EN_NAME = {'성난불길 협곡': 'Ragefire Chasm', '로데론의 폐허': 'Ruins of Lordaeron', '통곡의 동굴': 'Wailing Caverns',
            '그림자송곳니 성채': 'Shadowfang Keep', '검은심연의 나락': 'Blackfathom Deeps',
            '발굴 현장: 저습지': 'Excavation Site: Wetlands', '달라란': 'City of Dalaran', '가시덩굴 우리': 'Razorfen Kraul',
            '붉은십자군 수도원': 'Scarlet Monastery', '울다만': 'Uldaman', '줄파락': "Zul'Farrak", '마라우돈': 'Maraudon',
            '아탈학카르 신전': 'Sunken Temple', '검은바위 나락': 'Blackrock Depths', '검은바위 첨탑 하층': 'Blackrock Spire',
-           '검은바위 첨탑': 'Blackrock Spire', '스트라솔름': 'Stratholme', '가시덩굴 구릉': 'Razorfen Downs'}
+           '검은바위 첨탑': 'Blackrock Spire', '스트라솔름': 'Stratholme', '가시덩굴 구릉': 'Razorfen Downs',
+           '가라앉은 도시': 'The Drowned City'}
+
+DUNGEONS = []  # in route order: {slug, en, ko, title_ko, min, max, steps, quests, inside}
+OWNER = {}  # quest -> the dungeon whose run worked it or picked it up inside (the latest one)
 
 
-GONE = set()  # across guides (applied in guide order, per pack): quests picked up only inside a run that went to its tab
-LAST = ['']
-RUN_Q = set()  # quests whose objectives were done inside a run that went to its tab
-WORK_T = ('complete', 'kill', 'collect', 'interact')
+def slugify(en, n):
+    s = re.sub(r'[^a-z0-9]+', '-', en.lower()).strip('-')
+    return 'dungeon-%02d-%s' % (n, s)
+
+
+# the level the tab is offered at, where the author's own runs differ from BalCon's recommendation
+OFFER = {'Ruins of Lordaeron': 16, 'Wailing Caverns': 18, 'Shadowfang Keep': 22, 'Blackfathom Deeps': 24}
+EXTRA = {'Scarlet Monastery': [1160]}  # dungeon quests BalCon leaves out whose chains Nood's tab does (Test of Faith...)
+
+
+def _levels(full, fallback):
+    m = LEVELS.search(full)
+    if m:
+        return int(m.group(1)), int(m.group(2) or m.group(1))
+    m = LV.search(full)
+    return (int(m.group(1)),) * 2 if m else (fallback, fallback)
 
 
 def apply(g, log):
-    if g.stem <= LAST[0]:
-        GONE.clear()  # the next pack starts over
-        RUN_Q.clear()
-    LAST[0] = g.stem
-    out, i, steps = [], 0, g.steps
-    taken_inside = set()
-    pending = None  # (names, index in out) of the last ★ line not yet matched to a run
-    while i < len(steps):
-        st = steps[i]
-        names = star_names(st)
-        if names:
-            pending = names
-        if pending and inside(st):
-            j = i
-            while j < len(steps) and (inside(steps[j]) or steps[j].get('along')):
-                j += 1
-            run = steps[i:j]
-            kept_along = [s for s in run if s.get('along')]
-            quests = sorted({x['quest'] for s in run if not s.get('along') for x in s['goals'] if 'quest' in x})
-            en, ko = pending
-            ko = re.sub(r'\s*\(.*?\)\s*$', '', ko).strip()  # "검은바위 나락 (1차)" -> the dungeon's own name
-            en = EN_NAME.get(ko, re.sub(r'\s*\(.*?\)\s*$', '', en).strip())
-            if not re.match(r'[A-Za-z]', en):
-                raise SystemExit('dungeon_tabs: no English name for %s' % ko)
-            out.extend(kept_along)  # along steps first: they run "until" the run, whose label goes to the tab step
-            out.append({'goals': [
-                {'t': 'note', 'hold': True, 'text': T(
-                    '[Dungeon] %s — the Polestar dungeon card opens by itself: press "Pick up the quests". '
-                    'Tick this when the run and hand-ins in the new tab are done.' % en,
-                    '[던전] %s (%s) — Polestar 던전 카드가 저절로 뜹니다: "퀘스트 수집"을 누르세요. '
-                    '새 탭에서 던전·제출을 마치면 체크하세요.' % (ko, en))},
-            ], '_holds': True, '_block': None, '_gated': False,
-                'label': next((s['label'] for s in run if not s.get('along') and s.get('label')), None)})
-            RUN_Q.update(x['quest'] for s2 in run if not s2.get('along') for x in s2['goals'] if x['t'] in WORK_T and 'quest' in x)
-            out[-1]['_tab'] = True
-            taken_inside.update(x['quest'] for s2 in run if not s2.get('along') for x in s2['goals'] if x['t'] == 'accept')
-            log.append('%s: %s run (%d steps, quests %s) -> dungeon tab step' % (g.stem, en, len(run) - len(kept_along), quests))
-            pending = None
-            i = j
+    """Take the runs (and the hand-ins of quests worked in earlier runs) out of leveling guide g."""
+    steps = g.steps
+    heads = [k for k, st in enumerate(steps) if star_info(st)]
+    starts = {}  # index of a section's first inside step -> dungeon
+    take = set()  # indices that go to a dungeon guide
+    for h_i, h in enumerate(heads):
+        end = heads[h_i + 1] if h_i + 1 < len(heads) else len(steps)
+        ins = [k for k in range(h, end) if inside(steps[k])]
+        if not ins:
             continue
-        out.append(st)
-        i += 1
-    # quests picked up only inside a run that went to its tab: their later goals go too (the hand-in guide has them)
-    outside = {x['quest'] for st in out for x in st['goals'] if x['t'] == 'accept'}
-    gone = (taken_inside | GONE) - outside
-    GONE.update(gone)
-    final = []
-    for st in out:
-        if gone and any(x.get('quest') in gone for x in st['goals']):
-            st = dict(st, goals=[x for x in st['goals'] if x.get('quest') not in gone])
-            if not [x for x in st['goals'] if x['t'] != 'note']:
-                log.append('%s: dropped a step of %s (picked up inside a run)' % (g.stem, sorted(gone)))
-                continue
-        final.append(st)
-    # after a run went to its tab, the main guide's hand-ins of its quests apply only once the quest is done
-    # (the tab's hand-in guide may have turned it in already; skipped the dungeon: the step is passed)
-    seen_tab = False
-    out2, carry = [], []
-    for st in final:
-        if st.get('_tab'):
-            seen_tab = True
-        if (seen_tab or g.stem > '05') and not st.get('along'):
-            ti = [x['quest'] for x in st['goals'] if x['t'] == 'turnin' and x.get('quest') in RUN_Q]
-            leftover = [x for x in st['goals'] if x['t'] in WORK_T and x.get('quest') in RUN_Q]
-            if leftover:
-                st = dict(st, goals=[x for x in st['goals'] if x not in leftover])
-            if ti:
-                have = {w.get('q') for w in (st.get('when') or []) if w.get('k') == 'complete'}
-                st = dict(st, when=list(st.get('when') or []) + [{'k': 'complete', 'q': q} for q in ti if q not in have])
-                log.append('%s: hand-in of %s waits for the quest to be done (run in a tab)' % (g.stem, ti))
-            if leftover and not [x for x in st['goals'] if x['t'] != 'note']:
-                if st.get('label'):  # an "along until" names it: the label goes to a neighbour
-                    prev = out2[-1] if out2 else None
-                    if prev is not None and not prev.get('label') and not prev.get('along'):
-                        out2[-1] = dict(prev, label=st['label'])
-                    else:
+        en, ko, full = star_info(steps[h])
+        ko_title, en_title = ko.strip(), en.strip()
+        ko = re.sub(r'\s*\(.*?\)\s*$', '', ko).strip()
+        en = EN_NAME.get(ko, re.sub(r'\s*\(.*?\)\s*$', '', en).strip())
+        lo, hi = _levels(full, g.min)
+        if en in OFFER:
+            hi = max(hi, OFFER[en] + 1)
+            lo = OFFER[en]
+        lead, k = [], ins[0] - 1
+        while k > h and (travel(steps[k]) or all(x['t'] == 'level' for x in steps[k]['goals'] if x['t'] != 'note')) \
+                and not steps[k].get('along') and len(lead) < 4:
+            lead.insert(0, k)
+            k -= 1
+        idx = lead + ins
+        n = len(DUNGEONS) + 1
+        d = {'slug': slugify(en, n), 'en': en, 'ko': ko, 'title_ko': ko_title, 'title_en': en_title, 'min': lo, 'max': hi,
+             'stem': g.stem, 'zone': g.zone, 'idx': idx,
+             'inside': {x['quest'] for k in ins for x in steps[k]['goals'] if x['t'] == 'accept'},
+             'quests': {x['quest'] for k in ins for x in steps[k]['goals'] if 'quest' in x} | set(EXTRA.get(en, [])),
+             'steps': []}
+        DUNGEONS.append(d)
+        starts[ins[0]] = d
+        take.update(idx)
+        log.append('%s: %s (Lv%d-%d): %d steps inside, %d on the way -> %s' % (g.stem, en, lo, hi, len(ins), len(lead), d['slug']))
+    out, carry = [], []
+    for k, st in enumerate(steps):
+        if k in starts:
+            d = starts[k]
+            for q in d['quests']:
+                OWNER[q] = d
+        if k in take:
+            d = next(x for x in DUNGEONS if k in x.get('idx', ()) and x['stem'] == g.stem)
+            s2 = dict(st)
+            if s2.get('label'):
+                carry.append(s2.pop('label'))
+            d['steps'].append(s2)
+            continue
+        # the hand-ins (and leftover objectives) of quests a run took go to that dungeon's guide
+        if not st.get('along'):
+            moved = [x for x in st['goals'] if x.get('quest') in OWNER and x['t'] in ('turnin',) + WORK_T]
+            if moved:
+                byd = {}
+                for x in moved:
+                    byd.setdefault(OWNER[x['quest']]['slug'], (OWNER[x['quest']], []))[1].append(x)
+                for d, xs in byd.values():
+                    ns = dict(st, goals=xs)
+                    ns.pop('label', None)
+                    ns['when'] = [w for w in (st.get('when') or []) if not (w.get('k') == 'complete' and w.get('q') in d['quests'])] or None
+                    d['steps'].append(ns)
+                    log.append('%s: %s -> %s' % (g.stem, [(x['t'], x['quest']) for x in xs], d['slug']))
+                rest = [x for x in st['goals'] if x not in moved]
+                if not [x for x in rest if x['t'] != 'note']:
+                    if st.get('label'):
                         carry.append(st['label'])
-                continue
+                    continue
+                st = dict(st, goals=rest)
         if carry and not st.get('label') and not st.get('along'):
             st = dict(st, label=carry.pop())
-        out2.append(st)
-    g.steps = out2
+        out.append(st)
+    if carry:  # labels left at the end: the last steps that can hold one
+        for k in range(len(out) - 1, -1, -1):
+            if not carry:
+                break
+            if not out[k].get('label') and not out[k].get('along'):
+                out[k] = dict(out[k], label=carry.pop())
+    g.steps = out
+
+
+def _giver(q, end='start'):
+    r = db.quest(q)
+    if not r:
+        return None
+    for s in r[end]:
+        if isinstance(s, int) and s > 0 and db.n.get(s):
+            return ('npc', s)
+        if isinstance(s, int) and s < 0:
+            return ('object', -s)
+    return None
+
+
+def finish(guides, log):
+    """After every leveling guide: the dungeon guides' prerequisite chains and pick-ups."""
+    main_accepts = {x['quest'] for g in guides for st in g.steps for x in st['goals'] if x['t'] == 'accept'}
+    main_turnins = {x['quest'] for g in guides for st in g.steps for x in st['goals'] if x['t'] == 'turnin'}
+    for d in DUNGEONS:  # hand-ins an earlier dungeon guide does count as done
+        main_turnins |= {x['quest'] for st in d['steps'] for x in st['goals'] if x['t'] == 'turnin'}
+    for d in DUNGEONS:
+        have_acc = {x['quest'] for st in d['steps'] for x in st['goals'] if x['t'] == 'accept'}
+        need = sorted(q for q in d['quests'] if q not in have_acc)
+        pre_steps, acc_steps, done = [], [], set(have_acc)
+
+        def chain(q, depth=0):
+            r = db.quest(q)
+            if not r or depth > 12:
+                return
+            anyof = [p for p in r['pre'] if db.quest(p)]
+            pick = [p for p in anyof if p in main_accepts or p in done][:1] or anyof[:1]
+            for p in list(r['preAll']) + pick:
+                if p in done:
+                    continue
+                chain(p, depth + 1)
+                if p in done:
+                    continue
+                done.add(p)
+                if p in main_turnins:
+                    continue  # the leveling guide hands it in on its route
+                gv, fn = _giver(p), _giver(p, 'finish')
+                if not gv or not fn:
+                    log.append('%s: prerequisite %d has no giver or finisher in the data; left out' % (d['slug'], p))
+                    continue
+                pre_steps.append({'goals': [{'t': 'accept', 'quest': p, gv[0]: gv[1]}]})
+                if db.quest(p)['objs']:
+                    pre_steps.append({'goals': [{'t': 'complete', 'quest': p}]})
+                pre_steps.append({'goals': [{'t': 'turnin', 'quest': p, fn[0]: fn[1]}]})
+                log.append('%s: prerequisite %d %s' % (d['slug'], p, db.quest(p)['title']))
+
+        for q in need:
+            chain(q)
+            if q in d['inside'] or q in done:
+                continue
+            gv = _giver(q)
+            if gv:
+                acc_steps.append({'goals': [{'t': 'accept', 'quest': q, gv[0]: gv[1]}]})
+                done.add(q)
+        d['steps'] = pre_steps + acc_steps + d['steps']
+        log.append('%s: %d steps (%d prerequisite, %d pick-up)' % (d['slug'], len(d['steps']), len(pre_steps), len(acc_steps)))

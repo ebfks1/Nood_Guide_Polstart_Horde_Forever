@@ -1,0 +1,59 @@
+guide nood/dungeon-06-excavation-site-wetlands
+title Dungeon: Excavation Site: Wetlands
+levels 26-27
+zone map 1440
+faction Horde
+folder Nood Guide
+why Opened by Nood Guide in its own tab at level 26: the quests before Excavation Site: Wetlands, picking up its quests, the way in, the run and the hand-ins. Your leveling guide goes on in its own tab.
+coords era
+# Written by tools/emit_guide.py from 06_25-30_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 4770 npc 10427
+
+step
+  accept 95682 npc 13155
+
+step
+  accept 98069 npc 4877
+
+step
+  complete 95682 -- Enter the Excavation Site dungeon right below
+
+step
+  zone map 1437
+  turnin 95682 npc 13155
+
+step
+  when level<31
+  accept 1918 item 16408
+
+step
+  when onquest 1918
+  zone map 1440
+  turnin 1918 npc 12737
+
+step
+  when level<29
+  accept 885 item 5103
+
+step
+  when onquest 885
+  zone map 1413
+  turnin 885 npc 3387
+
+step
+  complete 98069 -- Collect 8 Stolen Freewind Supplies in the same area
+
+step
+  when level<33
+  complete 4770 -- A simple escort quest
+
+step
+  when onquest 4770
+  zone map 1441
+  turnin 4770 npc 10428
+
+step
+  zone map 1441
+  turnin 98069 npc 4877

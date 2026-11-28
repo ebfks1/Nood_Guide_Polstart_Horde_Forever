@@ -1,0 +1,47 @@
+guide nood-ko/dungeon-16-sunken-temple
+title 던전: 아탈학카르 신전
+levels 51-52
+zone map 1454
+faction Horde
+folder Nood 가이드
+why 51레벨에 Nood 가이드가 새 탭으로 엽니다: 아탈학카르 신전 선행 퀘스트, 던전 퀘스트 수락, 입구까지, 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
+coords era
+# Written by tools/emit_guide.py from 09_50-60_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 1446 npc 5598
+
+step
+  accept 3446 npc 7771
+
+step
+  accept 3447 npc 7771
+
+step
+  accept 3528 npc 8579
+
+step
+  accept 3845 object 161504
+
+step
+  complete 3446 -- 학카르의 제단을 찾으세요
+  turnin 3446 -- 제단에서 바로 퀘스트 완료
+  complete 3447 -- 석상 둘레를 돌아 돌무리의 비밀을 찾으세요
+  turnin 3447 -- 나타난 상자를 열어 퀘스트 완료
+  complete 1446 -- 예언자 잠말란을 처치하고 머리를 챙기세요
+  complete 3528 -- 학카르의 화신을 불러내 처치한 뒤 고대의 알을 채우세요
+
+step
+  when onquest 3373
+  turnin 3373
+
+step
+  zone map 1446
+  turnin 3528 npc 8579
+
+step
+  complete 3845 -- 인벤토리에 있는 작은 배낭을 여세요
+
+step
+  zone map 1449
+  turnin 3845 npc 8737

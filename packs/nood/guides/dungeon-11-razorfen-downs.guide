@@ -1,0 +1,26 @@
+guide nood/dungeon-11-razorfen-downs
+title Dungeon: Razorfen Downs
+levels 40-41
+zone map 1456
+faction Horde
+folder Nood Guide
+why Opened by Nood Guide in its own tab at level 40: the quests before Razorfen Downs, picking up its quests, the way in, the run and the hand-ins. Your leveling guide goes on in its own tab.
+coords era
+# Written by tools/emit_guide.py from 07_30-40_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 3341 npc 2308
+
+step
+  accept 3523 -- Accept from Belnistrasz inside the dungeon: Scourge of the Downs — *…
+  turnin 3523 -- Hand the Oathstone back to him right away: Scourge of the Downs — *R…
+  accept 3525
+  complete 3525 -- Escort Belnistrasz to the idol and protect him until the ritual ends
+  turnin 3525 -- When the ritual ends, click the brazier
+
+step
+  complete 3341 -- Kill the final boss Amnennar the Coldbringer and take his skull
+
+step
+  zone map 1458
+  turnin 3341 npc 2308

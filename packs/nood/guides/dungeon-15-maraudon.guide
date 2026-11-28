@@ -1,0 +1,40 @@
+guide nood/dungeon-15-maraudon
+title Dungeon: Maraudon
+levels 48-49
+zone map 1458
+faction Horde
+folder Nood Guide
+why Opened by Nood Guide in its own tab at level 48: the quests before Maraudon, picking up its quests, the way in, the run and the hand-ins. Your leveling guide goes on in its own tab.
+coords era
+# Written by tools/emit_guide.py from 08_40-50_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 7044 npc 13697
+
+step
+  accept 7064 npc 13699
+
+step
+  accept 7067 npc 13717
+
+step
+  complete 7067 -- Collect the Amulet of Union from the centaur khans' spirits
+  complete 7044 -- Kill Lord Vyletongue and Noxxion
+  turnin 7044 -- Turn in to Celebras the Redeemed
+  accept 7046
+  complete 7046 -- Protect Celebras while he creates the scepter
+  turnin 7046 -- Turn in to Celebras
+  complete 7064 -- Kill the final boss Princess Theradras
+  accept 7066 -- Accept from Zaetar's Spirit, who appears after Theradras dies
+
+step
+  zone map 1443
+  turnin 7064 npc 13699
+
+step
+  zone map 1443
+  turnin 7067 npc 13717
+
+step
+  zone map 1450
+  turnin 7066 npc 11832

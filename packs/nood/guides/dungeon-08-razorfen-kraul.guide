@@ -1,0 +1,35 @@
+guide nood/dungeon-08-razorfen-kraul
+title Dungeon: Razorfen Kraul
+levels 30-31
+zone map 1456
+faction Horde
+folder Nood Guide
+why Opened by Nood Guide in its own tab at level 30: the quests before Razorfen Kraul, picking up its quests, the way in, the run and the hand-ins. Your leveling guide goes on in its own tab.
+coords era
+# Written by tools/emit_guide.py from 07_30-40_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 1102 npc 4451
+
+step
+  accept 1109 npc 2055
+
+step
+  complete 1109 -- Get the Kraul Guano from the Kraul bats
+  accept 1144 -- Accept from Willix the Importer
+  complete 1144 -- Escort Willix to the entrance
+  turnin 1144 -- When the escort ends, turn in to Willix right away
+  complete 1102 -- Kill the last boss, Charlga Razorflank, and take Razorflank's Heart
+  accept 6522 item 17008 -- Kill the final boss Charlga Razorflank and pick up the "Small Scroll…
+
+step
+  zone map 1456
+  turnin 1102 npc 4451
+
+step
+  zone map 1458
+  turnin 6522 npc 2425
+
+step
+  zone map 1458
+  turnin 1109 npc 2055

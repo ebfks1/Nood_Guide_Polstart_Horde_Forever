@@ -1,0 +1,35 @@
+guide nood-ko/dungeon-05-blackfathom-deeps
+title 던전: 검은심연의 나락
+levels 24-25
+zone map 1454
+faction Horde
+folder Nood 가이드
+why 24레벨에 Nood 가이드가 새 탭으로 엽니다: 검은심연의 나락 선행 퀘스트, 던전 퀘스트 수락, 입구까지, 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
+coords era
+# Written by tools/emit_guide.py from 05_12-25_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 6921 npc 12736
+
+step
+  accept 6564 item 16790 -- 입구 근처 축축한 쪽지를 주워 퀘스트 수락
+  accept 6561 -- 은빛경비병 타엘리드에게 퀘스트 수락
+  complete 6921 -- 심연의 핵
+  accept 6922 item 16782 -- 군주 아쿠아니스의 이상한 물방울로 퀘스트 수락
+  complete 6561 -- 황혼의 군주 켈리스의 머리
+
+step
+  zone map 1440
+  turnin 6921 npc 12736
+
+step
+  zone map 1440
+  turnin 6564 npc 12736
+
+step
+  zone map 1440
+  turnin 6922 npc 12736
+
+step
+  zone map 1456
+  turnin 6561 npc 9087

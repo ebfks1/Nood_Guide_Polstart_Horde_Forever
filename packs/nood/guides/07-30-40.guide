@@ -17,6 +17,10 @@ step
 
 step
   zone map 1456
+  turnin 1131 npc 3441
+
+step
+  zone map 1456
   accept 1102 npc 4451
 
 step
@@ -38,16 +42,7 @@ step
   collect 6684 quest 1221.4
 
 step
-  task "[Dungeon] Razorfen Kraul — the Polestar dungeon card opens by itself: press \"Pick up the quests\". Tick this when the run and hand-ins in the new tab are done."
-
-step
   fly "Thunder Bluff"
-
-step
-  when complete 6561
-  label q6561
-  zone map 1456
-  turnin 6561 npc 9087
 
 step
   when complete 95664
@@ -61,12 +56,8 @@ step
   accept 98823 npc 9087 optional -- Then accept from Bashana Runetotem
 
 step
-  when complete 1102
-  zone map 1456
-  turnin 1102 npc 4451
-
-step
   only Orc,Troll,Tauren
+  label q6561
   zone map 1456
   accept 1049 npc 3978
 
@@ -106,24 +97,12 @@ step
   accept 6521 npc 2425
 
 step
-  when complete 1109
-  zone map 1458
-  turnin 1109 npc 2055
-
-step
   zone map 1458
   accept 1113 npc 2055
 
 step
   zone map 1458
   accept 1048 npc 2425
-
-step
-  zone map 1420
-  goto 82.6,33.8 r 20 map 1420 -- Scarlet Monastery Graveyard entrance
-
-step
-  task "[Dungeon] Scarlet Monastery — the Polestar dungeon card opens by itself: press \"Pick up the quests\". Tick this when the run and hand-ins in the new tab are done."
 
 step
   level 33
@@ -136,13 +115,10 @@ step
   kill 3974 quest 1048.4 -- Kill Houndmaster Loksey
 
 step
-  only Orc,Troll,Tauren
-  complete 1049 -- Find the "Compendium of the Fallen" on a bookshelf in the hall befor…
-
-step
   fly "Tarren Mill"
 
 step
+  label q1051
   zone map 1424
   accept 547 npc 2419
 
@@ -704,11 +680,6 @@ step
   fly "Thunder Bluff"
 
 step
-  only Orc,Troll,Tauren
-  zone map 1456
-  turnin 1049 npc 3978
-
-step
   fly "Sun Rock Retreat"
 
 step
@@ -1227,27 +1198,12 @@ step
   accept 95776 optional
 
 step
-  complete 95775 -- Make rubbings of the four Tablets of I'lalai with the hide and charc…
-
-step
-  complete 95776 -- Kill Var'Taka, leader of the Brinescale naga
-
-step
-  when onquest 95776
-  label q95776
-  zone map 1434
-  turnin 95776 @32.2,28.9 map 1434
-
-step
-  when complete 95775
   label q95775
-  turnin 95775
-
-step
   fly "Booty Bay"
 
 step
   when level<39
+  label q95776
   zone map 1434
   turnin 605 npc 2498
 
@@ -1416,20 +1372,10 @@ step
   complete 6521 @47.8,92 map 1413 -- Kill Ambassador Malcin, who walks the hills outside the entrance, an…
 
 step
-  accept 3523 -- Accept from Belnistrasz inside the dungeon: Scourge of the Downs — *…
-  turnin 3523 -- Hand the Oathstone back to him right away: Scourge of the Downs — *R…
-  accept 3525
-  complete 3525 -- Escort Belnistrasz to the idol and protect him until the ritual ends
-  turnin 3525 -- When the ritual ends, click the brazier
-
-step
   zone map 1413
   kill 7873 quest 6626.1 -- Kill 8 each of Razorfen Battleguards, Thornweavers and Death's Head…
   kill 7874 quest 6626.2
   kill 7872 quest 6626.3
-
-step
-  complete 3341 -- Kill the final boss Amnennar the Coldbringer and take his skull
 
 step
   zone map 1413
@@ -1441,7 +1387,3 @@ step
 step
   zone map 1458
   turnin 6521 npc 2425
-
-step
-  zone map 1458
-  turnin 3341 npc 2308

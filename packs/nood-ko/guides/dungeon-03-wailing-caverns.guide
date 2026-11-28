@@ -1,0 +1,36 @@
+guide nood-ko/dungeon-03-wailing-caverns
+title 던전: 통곡의 동굴
+levels 18-19
+zone map 1454
+faction Horde
+folder Nood 가이드
+why 18레벨에 Nood 가이드가 새 탭으로 엽니다: 통곡의 동굴 선행 퀘스트, 던전 퀘스트 수락, 입구까지, 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
+coords era
+# Written by tools/emit_guide.py from 05_12-25_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 914 npc 5770
+
+step
+  accept 1487 npc 5768
+
+step
+  complete 1487 -- 돌연변이 약탈자·독사·휘청괴물·공포송곳니 각 7마리
+
+step
+  complete 914 -- 드루이드 우두머리 4명의 보석
+
+step
+  accept 6981 item 10441
+
+step
+  zone map 1413
+  turnin 1487 npc 5768
+
+step
+  zone map 1413
+  turnin 6981 npc 8418
+
+step
+  zone map 1456
+  turnin 914 npc 5770

@@ -1,0 +1,65 @@
+guide nood-ko/dungeon-20-stratholme
+title 던전: 스트라솔름
+levels 58-59
+zone map 1454
+faction Horde
+folder Nood 가이드
+why 58레벨에 Nood 가이드가 새 탭으로 엽니다: 스트라솔름 선행 퀘스트, 던전 퀘스트 수락, 입구까지, 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
+coords era
+# Written by tools/emit_guide.py from 09_50-60_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 5212 npc 11035
+
+step
+  accept 5214 npc 11033
+
+step
+  accept 5243 npc 11036
+
+step
+  accept 5251 npc 11039
+
+step
+  accept 5848 npc 11936
+
+step
+  complete 5212 -- 스트라솔름 몹에게서 역병 걸린 살점 견본 10개를 모으세요
+  complete 5243 -- 거리의 보급품 상자에서 스트라솔름 성수 5개를 모으세요
+  complete 5214 -- 에즈라 그림의 담배 가게에서 그림 프리미엄 담배 상자를 찾으세요
+  complete 5251 -- 붉은십자군 성채에서 기록관 갈포드를 처치하고 기록 보관소를 불태우세요
+  complete 5848 -- 성채 안쪽에서 "가족과 사랑" 그림을 찾으세요
+
+step
+  accept 5122
+
+step
+  when complete 5122
+  turnin 5122
+
+step
+  accept 5125
+
+step
+  when onquest 5125
+  turnin 5125
+
+step
+  zone map 1423
+  turnin 5212 npc 11035
+
+step
+  zone map 1423
+  turnin 5214 npc 11033
+
+step
+  zone map 1423
+  turnin 5243 npc 11036
+
+step
+  zone map 1423
+  turnin 5251 npc 11039
+
+step
+  zone map 1423
+  turnin 5848 npc 1855

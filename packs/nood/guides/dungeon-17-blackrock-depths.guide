@@ -1,0 +1,67 @@
+guide nood/dungeon-17-blackrock-depths
+title Dungeon: Blackrock Depths (1st)
+levels 54-55
+zone map 1454
+faction Horde
+folder Nood Guide
+why Opened by Nood Guide in its own tab at level 54: the quests before Blackrock Depths, picking up its quests, the way in, the run and the hand-ins. Your leveling guide goes on in its own tab.
+coords era
+# Written by tools/emit_guide.py from 09_50-60_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 3906 npc 9084
+
+step
+  accept 3907 npc 9084
+
+step
+  accept 3981 npc 9081
+
+step
+  accept 4082 object 164868
+
+step
+  accept 7201 npc 9078
+
+step
+  fly "Thorium Point"
+
+step
+  zone map 1427
+  goto 34.8,83.9 r 20 map 1427 -- Enter Blackrock Mountain to the south and follow the chains down to…
+
+step
+  complete 3906 -- Kill Overmaster Pyron in the quarry near the entrance
+
+step
+  zone map 1418
+  turnin 3906 npc 9084
+
+step
+  turnin 3981 -- Turn in to Commander Gor'shak in the prison block: Commander Gor'sha…
+  accept 3982
+  complete 3982 -- Hold off the guards and protect Gor'shak
+  turnin 3982 -- Turn in to Gor'shak
+  accept 4001
+  complete 4001 -- Talk to Kharan Mighthammer in the next cell about the princess
+  complete 3907 -- Kill Lord Incendius and take the information he drops
+  complete 7201 -- Collect 10 Essence of the Elements from golems and golem makers
+
+step
+  complete 4082 -- Kill the high-ranking Dark Iron officials: KILL ON SIGHT
+
+step
+  zone map 1418
+  turnin 3907 npc 9084
+
+step
+  zone map 1418
+  turnin 7201 npc 9078
+
+step
+  zone map 1418
+  turnin 4082 npc 9077
+
+step
+  zone map 1454
+  turnin 4001 npc 4949

@@ -1,0 +1,32 @@
+guide nood-ko/dungeon-04-shadowfang-keep
+title 던전: 그림자송곳니 성채
+levels 22-23
+zone map 1454
+faction Horde
+folder Nood 가이드
+why 22레벨에 Nood 가이드가 새 탭으로 엽니다: 그림자송곳니 성채 선행 퀘스트, 던전 퀘스트 수락, 입구까지, 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
+coords era
+# Written by tools/emit_guide.py from 05_12-25_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 1013 npc 2934
+
+step
+  accept 1014 npc 1938
+
+step
+  accept 1098 npc 1952
+
+step
+  complete 1098 -- 죽음추적자 아다만트와 빈센트를 찾으세요
+  complete 1013 -- 우르의 책
+  complete 1014 -- 마지막 보스 대마법사 아루갈의 머리
+  turnin 1098 -- 던전 안 죽음추적자 빈센트에게 퀘스트 완료
+
+step
+  zone map 1421
+  turnin 1014 npc 1938
+
+step
+  zone map 1458
+  turnin 1013 npc 2934

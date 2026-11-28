@@ -265,7 +265,7 @@ step
 
 step
   zone map 1437
-  accept 95682 npc 13155
+  accept 95682 npc 13155 -- [Heads-up] Hearth to The Crossroads soon — keep your Hearthstone
 
 step
   along
@@ -274,14 +274,6 @@ step
 step
   along
   complete 95697 -- If you got "Changing Tastes" from Vorstan in Orgrimmar, collect the…
-
-step
-  task "[Dungeon] Excavation Site: Wetlands — the Polestar dungeon card opens by itself: press \"Pick up the quests\". Tick this when the run and hand-ins in the new tab are done."
-
-step
-  when complete 95682
-  zone map 1437
-  turnin 95682 npc 13155
 
 step
   hearth "The Crossroads"
@@ -304,10 +296,6 @@ step
   complete 25 -- Kill Tideress near the hut on the small island in the middle
 
 step
-  when level<31
-  accept 1918 item 16408
-
-step
   zone map 1440
   goto 40,65 r 20 map 1440
 
@@ -325,11 +313,6 @@ step
   when complete 25
   zone map 1440
   turnin 25 npc 12737
-
-step
-  when onquest 1918
-  zone map 1440
-  turnin 1918 npc 12737
 
 step
   fly "Camp Taurajo"
@@ -365,21 +348,12 @@ step
   goto 42,80 r 20 map 1413 -- At this point, look for Washte Pawne
 
 step
-  when level<29
-  accept 885 item 5103
-
-step
   zone map 1413
   goto 47.6,85.2 r 20 map 1413 -- Find Gann Stonespire, who patrols up and down the road
 
 step
   zone map 1413
   goto 48.4,84 r 20 map 1413 -- enter the dwarven fortress above the excavation
-
-step
-  when onquest 885
-  zone map 1413
-  turnin 885 npc 3387
 
 step
   fly "Orgrimmar"
@@ -419,11 +393,34 @@ step
   hearth "Orgrimmar"
 
 step
+  fly "Thunder Bluff"
+
+step
+  zone map 1456
+  accept 1131 npc 3441
+
+step
   fly "Camp Taurajo"
 
 step
   zone map 1441
   goto 32,22 r 20 map 1441 -- Go to the Great Lift at this point
+
+step
+  zone map 1441
+  accept 5151 npc 10941
+
+step
+  zone map 1441
+  collect 12946 quest 5151.1 @22.8,24.6 map 1441 -- Open the cage, kill the Enraged Panther and take the gizmo
+
+step
+  zone map 1441
+  collect 5837 quest 1131.1 @17.8,19.8 map 1441 -- Kill Steelsnap, the hyena roaming here
+
+step
+  zone map 1441
+  turnin 5151 npc 10941
 
 step
   zone map 1441
@@ -459,9 +456,6 @@ step
   kill 4104 quest 98070.3 @26.8,54.5 map 1441
 
 step
-  complete 98069 -- Collect 8 Stolen Freewind Supplies in the same area
-
-step
   zone map 1441
   goto 12,32 r 20 map 1441 -- Go to the Roguefeather Den at this point
 
@@ -469,19 +463,6 @@ step
   when level<33
   zone map 1441
   accept 4770 npc 10427
-
-step
-  when level<33
-  complete 4770 -- A simple escort quest
-
-step
-  when onquest 4770
-  zone map 1441
-  turnin 4770 npc 10428
-
-step
-  zone map 1441
-  turnin 98069 npc 4877
 
 step
   zone map 1441
@@ -677,16 +658,8 @@ step
 
 step
   label q96987
-  task "[Dungeon] City of Dalaran — the Polestar dungeon card opens by itself: press \"Pick up the quests\". Tick this when the run and hand-ins in the new tab are done."
-
-step
   zone map 1416
   complete 545 @21,80 map 1416 -- Leave the dungeon; outside Dalaran kill 6 Dalaran Summoners and 8 En…
-
-step
-  when complete 96986
-  zone map 1424
-  turnin 96986 npc 2278
 
 step
   zone map 1424
@@ -697,30 +670,11 @@ step
   accept 92434 npc 2410
 
 step
-  complete 92434 -- Find the way into Dalaran along Lordamere Lake
-
-step
-  zone map 1421
-  turnin 92434 npc 269127
-
-step
   zone map 1421
   accept 96984 npc 269127
 
 step
-  complete 96984 -- Collect the arcane motes inside Dalaran
-
-step
-  zone map 1424
-  turnin 96984 npc 2410
-
-step
   fly "Undercity"
-
-step
-  when complete 96988
-  zone map 1458
-  turnin 96988 npc 11044
 
 step
   zone map 1458

@@ -384,6 +384,31 @@ def main():
             dungeon_tabs.apply(g, log)
             print('\n'.join(log))
         guides.append(g)
+    dguides = []
+    if tabs:
+        import dungeon_tabs, types
+        log = []
+        dungeon_tabs.finish(guides, log)
+        print('\n'.join(log))
+        for d in dungeon_tabs.DUNGEONS:
+            dg = types.SimpleNamespace(
+                stem=d['stem'], slug=d['slug'], races=None, zone=d['zone'], next=None, steps=d['steps'],
+                min=d['min'], max=max(d['max'], d['min']),
+                title=T('Dungeon: %s' % d['title_en'], '던전: %s' % d['title_ko']),
+                desc=T('Opened by Nood Guide in its own tab at level %d: the quests before %s, picking up its quests, '
+                       'the way in, the run and the hand-ins. Your leveling guide goes on in its own tab.' % (d['min'], d['en']),
+                       '%d레벨에 Nood 가이드가 새 탭으로 엽니다: %s 선행 퀘스트, 던전 퀘스트 수락, 입구까지, 던전, 제출. '
+                       '레벨업 가이드는 원래 탭에서 그대로 이어집니다.' % (d['min'], d['title_ko'])))
+            dguides.append((d, dg))
+        setup = os.path.join(os.path.dirname(os.path.abspath(OUT)), 'setup', 'NoodGuide_Setup')
+        if os.path.isdir(setup):
+            L = ['-- Written by tools/emit_guide.py: the dungeon guides Nood offers in a new tab, in route order.',
+                 'NoodGuideDungeons = {']
+            for d, dg in dguides:
+                L.append('\t{ slug = "%s", en = "%s", ko = "%s", min = %d, max = %d },'
+                         % (d['slug'], d['title_en'].replace('"', '\\"'), d['title_ko'].replace('"', '\\"'), dg.min, dg.max))
+            L.append('}')
+            open(os.path.join(setup, 'Dungeons.lua'), 'w', encoding='utf-8', newline='\n').write('\n'.join(L) + '\n')
     for lang, pack in PACKS.items():
         stats = collections.Counter()
         d = '%s/%s' % (OUT, pack['id'])
@@ -394,6 +419,8 @@ def main():
         open(d + '/LICENSE', 'w', encoding='utf-8', newline='\n').write(LICENSE)
         for g in guides:
             open('%s/guides/%s.guide' % (d, g.slug), 'w', encoding='utf-8', newline='\n').write(guide_text(g, guides, lang, pack, stats))
+        for _, dg in dguides:
+            open('%s/guides/%s.guide' % (d, dg.slug), 'w', encoding='utf-8', newline='\n').write(guide_text(dg, guides, lang, pack, stats))
         print(pack['id'], dict(stats))
 
 

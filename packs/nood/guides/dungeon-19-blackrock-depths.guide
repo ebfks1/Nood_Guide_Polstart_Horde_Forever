@@ -1,0 +1,58 @@
+guide nood/dungeon-19-blackrock-depths
+title Dungeon: Blackrock Depths (2nd)
+levels 57-58
+zone map 1454
+faction Horde
+folder Nood Guide
+why Opened by Nood Guide in its own tab at level 57: the quests before Blackrock Depths, picking up its quests, the way in, the run and the hand-ins. Your leveling guide goes on in its own tab.
+coords era
+# Written by tools/emit_guide.py from 09_50-60_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 4003 npc 4949
+
+step
+  accept 4136 npc 9544
+
+step
+  accept 5149 npc 10926
+
+step
+  accept 6022 npc 11878
+
+step
+  complete 4136 -- Kill Ribbly Screwspigot in the Grim Guzzler kitchen and take his head
+
+step
+  complete 4003 -- Kill Emperor Dagran Thaurissan to free Princess Moira
+  turnin 4003 -- Turn in to Princess Moira Bronzebeard
+  accept 4004
+
+step
+  zone map 1428
+  turnin 4136 npc 9544
+
+step
+  when level<59
+  complete 5149 -- Now you need the three parts of Pamela's doll
+
+step
+  when level<59
+  zone map 1423
+  turnin 5149 npc 10926
+
+step
+  when level>=59
+  zone map 1423
+  turnin 5149 npc 10926
+
+step
+  complete 6022 -- Run southwest toward Corin's Crossing
+
+step
+  zone map 1423
+  turnin 6022 npc 11878
+
+step
+  zone map 1454
+  turnin 4004 npc 4949

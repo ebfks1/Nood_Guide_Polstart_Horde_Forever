@@ -1,0 +1,35 @@
+guide nood-ko/dungeon-08-razorfen-kraul
+title 던전: 가시덩굴 우리
+levels 30-31
+zone map 1456
+faction Horde
+folder Nood 가이드
+why 30레벨에 Nood 가이드가 새 탭으로 엽니다: 가시덩굴 우리 선행 퀘스트, 던전 퀘스트 수락, 입구까지, 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
+coords era
+# Written by tools/emit_guide.py from 07_30-40_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 1102 npc 4451
+
+step
+  accept 1109 npc 2055
+
+step
+  complete 1109 -- 가시덩굴 박쥐에게서 가시덩굴 조분석을 챙기세요
+  accept 1144 -- 수입업자 윌릭스에게 퀘스트 수락
+  complete 1144 -- 윌릭스를 입구까지 호위하세요
+  turnin 1144 -- 호위가 끝나면 바로 윌릭스에게 퀘스트 완료
+  complete 1102 -- 마지막 보스 샬가 레이저플랭크를 처치하고 레이저플랭크의 심장을 챙기세요
+  accept 6522 item 17008 -- 마지막 보스 샬가 레이저플랭크를 처치하고 "작은 두루마리"를 주워 퀘스트 수락
+
+step
+  zone map 1456
+  turnin 1102 npc 4451
+
+step
+  zone map 1458
+  turnin 6522 npc 2425
+
+step
+  zone map 1458
+  turnin 1109 npc 2055

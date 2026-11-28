@@ -1,0 +1,59 @@
+guide nood-ko/dungeon-06-excavation-site-wetlands
+title 던전: 발굴 현장: 저습지
+levels 26-27
+zone map 1440
+faction Horde
+folder Nood 가이드
+why 26레벨에 Nood 가이드가 새 탭으로 엽니다: 발굴 현장: 저습지 선행 퀘스트, 던전 퀘스트 수락, 입구까지, 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
+coords era
+# Written by tools/emit_guide.py from 06_25-30_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 4770 npc 10427
+
+step
+  accept 95682 npc 13155
+
+step
+  accept 98069 npc 4877
+
+step
+  complete 95682 -- 바로 아래 발굴 현장 던전 입구로 들어가세요
+
+step
+  zone map 1437
+  turnin 95682 npc 13155
+
+step
+  when level<31
+  accept 1918 item 16408
+
+step
+  when onquest 1918
+  zone map 1440
+  turnin 1918 npc 12737
+
+step
+  when level<29
+  accept 885 item 5103
+
+step
+  when onquest 885
+  zone map 1413
+  turnin 885 npc 3387
+
+step
+  complete 98069 -- 같은 곳에서 도둑맞은 보급품 8개를 모으세요
+
+step
+  when level<33
+  complete 4770 -- 단순한 호위 퀘스트입니다
+
+step
+  when onquest 4770
+  zone map 1441
+  turnin 4770 npc 10428
+
+step
+  zone map 1441
+  turnin 98069 npc 4877

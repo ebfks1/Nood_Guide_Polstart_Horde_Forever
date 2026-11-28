@@ -1,0 +1,46 @@
+guide nood-ko/dungeon-01-ragefire-chasm
+title 던전: 성난불길 협곡
+levels 13-14
+zone map 1454
+faction Horde
+folder Nood 가이드
+why 13레벨에 Nood 가이드가 새 탭으로 엽니다: 성난불길 협곡 선행 퀘스트, 던전 퀘스트 수락, 입구까지, 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
+coords era
+# Written by tools/emit_guide.py from 05_12-25_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 5722 npc 11833
+
+step
+  accept 5723 npc 11833
+
+step
+  accept 5728 npc 4949
+
+step
+  accept 5761 npc 3216
+
+step
+  complete 5723 -- 트로그·트로그 주술사 처치
+  complete 5722 -- 마우르 그림토템의 시체에서 가방
+  turnin 5722 -- 시체에서 바로 퀘스트 완료
+  accept 5724
+  complete 5728 -- 바잘란과 기도자 제로쉬를 처치하세요
+  complete 5761 -- 마지막 보스 굶주린 타라가만을 처치하고 심장을 획득하세요
+
+step
+  zone map 1454
+  turnin 5728 npc 4949
+
+step
+  zone map 1454
+  turnin 5761 npc 3216
+
+step
+  zone map 1456
+  turnin 5723 npc 11833
+
+step
+  when onquest 5724
+  zone map 1456
+  turnin 5724 npc 11833

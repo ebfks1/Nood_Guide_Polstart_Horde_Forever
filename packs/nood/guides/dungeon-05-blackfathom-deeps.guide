@@ -1,0 +1,35 @@
+guide nood/dungeon-05-blackfathom-deeps
+title Dungeon: Blackfathom Deeps
+levels 24-25
+zone map 1454
+faction Horde
+folder Nood Guide
+why Opened by Nood Guide in its own tab at level 24: the quests before Blackfathom Deeps, picking up its quests, the way in, the run and the hand-ins. Your leveling guide goes on in its own tab.
+coords era
+# Written by tools/emit_guide.py from 05_12-25_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 6921 npc 12736
+
+step
+  accept 6564 item 16790 -- Pick up the Damp Note near the entrance to accept Allegiance to the…
+  accept 6561 -- Accept from Argent Guard Thaelrid
+  complete 6921 -- Fathom Core
+  accept 6922 item 16782 -- Accept from Lord Aquanis's Strange Water Globe
+  complete 6561 -- Head of Twilight Lord Kelris
+
+step
+  zone map 1440
+  turnin 6921 npc 12736
+
+step
+  zone map 1440
+  turnin 6564 npc 12736
+
+step
+  zone map 1440
+  turnin 6922 npc 12736
+
+step
+  zone map 1456
+  turnin 6561 npc 9087

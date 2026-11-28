@@ -1,0 +1,64 @@
+guide nood/dungeon-02-ruins-of-lordaeron
+title Dungeon: Ruins of Lordaeron
+levels 16-17
+zone map 1454
+faction Horde
+folder Nood Guide
+why Opened by Nood Guide in its own tab at level 16: the quests before Ruins of Lordaeron, picking up its quests, the way in, the run and the hand-ins. Your leveling guide goes on in its own tab.
+coords era
+# Written by tools/emit_guide.py from 05_12-25_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 92401 npc 250686
+
+step
+  accept 92421 npc 266484
+
+step
+  accept 92422 npc 251001
+
+step
+  accept 95216 npc 11835
+
+step
+  accept 97292 npc 2055
+
+step
+  zone map 1420
+  goto 62,68 r 20 map 1420 -- Enter the Ruins of Lordaeron above the Undercity entrance
+
+step
+  complete 95216 -- Kill the Decayfangs patrolling the spider area at the entrance for t…
+  complete 92421 -- Every mob drops several Intact Limbs, collect 25
+  accept 97288 item 280438 -- Accept from the Baron's "Abominable Head"
+
+step
+  complete 92401 -- Investigate Edward Heartweaver's remains in the graveyard area where…
+  complete 92422 -- Kill the final boss Rath'mael, visible beyond the fence
+
+step
+  zone map 1420
+  turnin 92422 npc 251001
+
+step
+  zone map 1458
+  turnin 95216 npc 11835
+
+step
+  zone map 1458
+  turnin 97288 npc 2055
+
+step
+  complete 97292 -- Inject the Hissing Serum into the device on Osmar's body
+
+step
+  zone map 1458
+  turnin 97292 npc 2055
+
+step
+  zone map 1458
+  turnin 92421 npc 266484
+
+step
+  zone map 1421
+  turnin 92401 npc 250686

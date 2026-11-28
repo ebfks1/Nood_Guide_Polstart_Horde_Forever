@@ -1,0 +1,98 @@
+guide nood/dungeon-18-blackrock-spire
+title Dungeon: Lower Blackrock Spire
+levels 56-57
+zone map 1454
+faction Horde
+folder Nood Guide
+why Opened by Nood Guide in its own tab at level 56: the quests before Blackrock Spire, picking up its quests, the way in, the run and the hand-ins. Your leveling guide goes on in its own tab.
+coords era
+# Written by tools/emit_guide.py from 09_50-60_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 4724 npc 9081
+
+step
+  accept 4729 npc 10260
+
+step
+  accept 4742 npc 10299
+
+step
+  accept 4768 npc 9078
+
+step
+  accept 4862 npc 10260
+
+step
+  accept 4866 npc 9563
+
+step
+  accept 4903 npc 9077
+
+step
+  accept 4981 npc 9080
+
+step
+  zone map 1428
+  goto 29,38 r 20 map 1428 -- Go back west into Blackrock Mountain and enter Blackrock Spire on th…
+
+step
+  accept 4867
+
+step
+  complete 4729 -- Catch a Bloodaxe Worg Pup with the cage
+  complete 4724 -- Kill Halycon, the Bloodaxe pack mistress
+  complete 4862 -- Collect 15 Spire Spider Eggs
+  complete 4866 -- Get poisoned by Mother Smolderweb
+  turnin 4981 -- Turn in to Bijou near the prison
+  accept 4982
+  complete 4982 -- Find Bijou's belongings on the bottom floor
+  turnin 4982 -- Go back to Bijou and turn in Bijou's Belongings
+
+step
+  accept 4983 -- Then accept: Bijou's Reconnaissance Report — Dungeon chain
+  accept 5047 -- Accept from Pip Quickwit, who's held captive
+  accept 5160 -- Accept from Awbee by the eggs
+  complete 4768 -- Find the Darkstone Tablet
+  complete 4903 -- Kill Highlord Omokk, War Master Voone and Overlord Wyrmthalak, and r…
+  turnin 4867 -- Summon Urok Doomhowl as Warosh's scroll explains, kill him and turn…
+
+step
+  when complete 4742
+  turnin 4742
+
+step
+  zone map 1428
+  turnin 4866 npc 9563
+
+step
+  zone map 1428
+  turnin 4729 npc 10260
+
+step
+  zone map 1428
+  turnin 4862 npc 10260
+
+step
+  zone map 1418
+  turnin 4903 npc 9077
+
+step
+  zone map 1418
+  turnin 4724 npc 9081
+
+step
+  zone map 1418
+  turnin 4983 npc 9080
+
+step
+  zone map 1418
+  turnin 4768 npc 9078
+
+step
+  zone map 1452
+  turnin 5047 npc 10637
+
+step
+  zone map 1452
+  turnin 5160 npc 10929

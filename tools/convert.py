@@ -102,6 +102,30 @@ PATCHES = {
              '완료: [QT92693 Standing Our Ground] (아멜리아 윈드필드)[G46.6,81.8Zephras Isle]'),
         ]),
     ],
+    '06_25-30_BalCon': [
+        ('[G45.2,63.8 Orgrimmar][F Camp Taurajo]', [
+            ('[G45.2,63.8 Orgrimmar][F Thunder Bluff]Fly to Thunder Bluff first.[OC]',
+             '[G45.2,63.8 Orgrimmar][F 썬더 블러프]먼저 썬더 블러프로 비행하세요.[OC]'),
+            ('[G61.5,80.9 Thunder Bluff]On the Hunter Rise, accept from Melor Stonehoof: [QA1131 Steelsnap]',
+             '[G61.5,80.9 Thunder Bluff]사냥꾼의 봉우리 멜로르 스톤후프에게 퀘스트 수락: [QA1131 무쇠이빨]'),
+        ]),
+        ('[G45.6,50.6 Thousand Needles]Go to Freewind Post', [
+            ('[G21.4,32.6 Thousand Needles]Down the Great Lift, head west to Wizlo Bearingshiner and accept [QA5151 Hypercapacitor Gizmo]',
+             '[G21.4,32.6 Thousand Needles]거대 승강기로 내려와 서쪽 위즐로 베어링샤이너에게 퀘스트 수락: [QA5151 초전도 장치]'),
+            ('[G22.8,24.6 Thousand Needles]Open the cage, kill the Enraged Panther and take the gizmo: [QC5151 Hypercapacitor Gizmo]',
+             '[G22.8,24.6 Thousand Needles]우리를 열고 성난 표범을 처치해 장치를 회수하세요: [QC5151 초전도 장치]'),
+            ('[G17.8,19.8 Thousand Needles]Kill Steelsnap, the hyena roaming here: [QC1131 Steelsnap]',
+             '[G17.8,19.8 Thousand Needles]이 근처를 돌아다니는 하이에나 무쇠이빨을 처치하세요: [QC1131 무쇠이빨]'),
+            ('[G21.4,32.6 Thousand Needles]Turn in to Wizlo: [QT5151 Hypercapacitor Gizmo]',
+             '[G21.4,32.6 Thousand Needles]위즐로에게 퀘스트 완료: [QT5151 초전도 장치]'),
+        ]),
+    ],
+    '07_30-40_BalCon': [
+        ('[QA1102', [
+            ('[G61.5,80.9 Thunder Bluff]On the Hunter Rise, turn in to Melor Stonehoof: [QT1131 Steelsnap]',
+             '[G61.5,80.9 Thunder Bluff]사냥꾼의 봉우리 멜로르 스톤후프에게 퀘스트 완료: [QT1131 무쇠이빨]'),
+        ]),
+    ],
 }
 
 report = collections.Counter()
