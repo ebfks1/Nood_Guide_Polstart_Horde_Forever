@@ -101,16 +101,21 @@ def apply(g, log):
         if en in OFFER:
             hi = max(hi, OFFER[en] + 1)
             lo = OFFER[en]
+        qs = {x['quest'] for k in ins for x in steps[k]['goals'] if 'quest' in x}
+        # the section's pick-ups of those quests (the "take these inside" step, a giver at the door): with the run
+        picks = [k for k in range(h, end) if k not in ins
+                 and [x for x in steps[k]['goals'] if x['t'] != 'note']
+                 and all(x['t'] == 'accept' and x.get('quest') in qs for x in steps[k]['goals'] if x['t'] != 'note')]
         lead, k = [], ins[0] - 1
-        while k > h and (travel(steps[k]) or all(x['t'] == 'level' for x in steps[k]['goals'] if x['t'] != 'note')) \
-                and not steps[k].get('along') and len(lead) < 4:
+        while k > h and (k in picks or travel(steps[k]) or all(x['t'] == 'level' for x in steps[k]['goals'] if x['t'] != 'note')) \
+                and (k in picks or not steps[k].get('along')) and len([x for x in lead if x not in picks]) < 4:
             lead.insert(0, k)
             k -= 1
-        idx = lead + ins
+        idx = sorted(set(lead + ins + picks))
         n = len(DUNGEONS) + 1
         d = {'slug': slugify(en, n), 'en': en, 'ko': ko, 'title_ko': ko_title, 'title_en': en_title, 'min': lo, 'max': hi,
              'stem': g.stem, 'zone': g.zone, 'idx': idx,
-             'inside': {x['quest'] for k in ins for x in steps[k]['goals'] if x['t'] == 'accept'},
+             'inside': {x['quest'] for k in ins + picks for x in steps[k]['goals'] if x['t'] == 'accept'},
              'quests': {x['quest'] for k in ins for x in steps[k]['goals'] if 'quest' in x} | set(EXTRA.get(en, [])),
              'steps': []}
         DUNGEONS.append(d)
@@ -126,6 +131,9 @@ def apply(g, log):
         if k in take:
             d = next(x for x in DUNGEONS if k in x.get('idx', ()) and x['stem'] == g.stem)
             s2 = dict(st)
+            if s2.get('along'):  # an along pick-up of the run's quests: a plain step in the dungeon guide
+                s2.pop('along', None)
+                s2.pop('until', None)
             if s2.get('label'):
                 carry.append(s2.pop('label'))
             d['steps'].append(s2)
@@ -177,6 +185,7 @@ def finish(guides, log):
     """After every leveling guide: the dungeon guides' prerequisite chains and pick-ups."""
     main_accepts = {x['quest'] for g in guides for st in g.steps for x in st['goals'] if x['t'] == 'accept'}
     main_turnins = {x['quest'] for g in guides for st in g.steps for x in st['goals'] if x['t'] == 'turnin'}
+    main_acc_goal = {x['quest']: x for g in guides for st in g.steps for x in st['goals'] if x['t'] == 'accept'}
     for d in DUNGEONS:  # hand-ins an earlier dungeon guide does count as done
         main_turnins |= {x['quest'] for st in d['steps'] for x in st['goals'] if x['t'] == 'turnin'}
     for d in DUNGEONS:
@@ -216,6 +225,9 @@ def finish(guides, log):
             gv = _giver(q)
             if gv:
                 acc_steps.append({'goals': [{'t': 'accept', 'quest': q, gv[0]: gv[1]}]})
+                done.add(q)
+            elif q in main_acc_goal:  # no giver in the data: the leveling guide's own accept (its place)
+                acc_steps.append({'goals': [dict(main_acc_goal[q], optional=None)]})
                 done.add(q)
         d['steps'] = pre_steps + acc_steps + d['steps']
         log.append('%s: %d steps (%d prerequisite, %d pick-up)' % (d['slug'], len(d['steps']), len(pre_steps), len(acc_steps)))

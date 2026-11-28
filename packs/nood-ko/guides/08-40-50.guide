@@ -1030,24 +1030,6 @@ step
   accept 625 object 2553
 
 step
-  along until q94973
-  accept 94973 "크롤독 거푸집" optional -- 크롤독 거푸집을 주웠다면 퀘스트 수락
-
-step
-  along until q94974
-  accept 94974 "열쇠 재료" optional -- 이어서 크레자 다크쏜에게 퀘스트 수락
-
-step
-  along until q94975
-  accept 94975 "복수의 증표" optional -- ★ 던전 안 퀘스트 받기
-  accept 94972 "황혼의 고서" optional
-  accept 95056 "크롤독은 이제 그만!" optional
-
-step
-  along until q94968
-  accept 94968 "머그의 눈" optional -- 우두머리 머그를 처치하고 머그의 눈을 주우면 퀘스트 수락
-
-step
   label q94968
   fly "Kargath"
 
@@ -1785,11 +1767,7 @@ step
 
 step
   zone map 1446
-  turnin 3520 npc 8579
-
-step
-  zone map 1446
-  accept 3527 npc 8579 -- [알림] 곧 귀환석으로 가젯잔 — 귀환석 아껴 두기
+  turnin 3520 npc 8579 -- [알림] 곧 귀환석으로 가젯잔 — 귀환석 아껴 두기
 
 step
   when level<50
@@ -2139,18 +2117,6 @@ step
 step
   zone map 1443
   accept 7029 npc 11823
-
-step
-  zone map 1443
-  accept 7064 npc 13699
-
-step
-  zone map 1443
-  accept 7044 npc 13697
-
-step
-  zone map 1443
-  accept 7067 npc 13717
 
 step
   zone map 1443

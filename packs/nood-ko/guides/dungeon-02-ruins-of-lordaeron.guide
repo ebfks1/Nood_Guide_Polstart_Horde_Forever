@@ -15,13 +15,11 @@ step
   accept 92421 npc 266484
 
 step
-  accept 92422 npc 251001
-
-step
   accept 95216 npc 11835
 
 step
-  accept 97292 npc 2055
+  zone map 1420
+  accept 92422 npc 251001
 
 step
   zone map 1420
@@ -47,6 +45,10 @@ step
 step
   zone map 1458
   turnin 97288 npc 2055
+
+step
+  zone map 1458
+  accept 97292 npc 2055
 
 step
   complete 97292 -- 오스마르의 몸 위 장치에 쉭쉭거리는 혈청을 주입하세요

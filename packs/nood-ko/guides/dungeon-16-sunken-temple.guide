@@ -21,9 +21,6 @@ step
   accept 3528 npc 8579
 
 step
-  accept 3845 object 161504
-
-step
   complete 3446 -- 학카르의 제단을 찾으세요
   turnin 3446 -- 제단에서 바로 퀘스트 완료
   complete 3447 -- 석상 둘레를 돌아 돌무리의 비밀을 찾으세요
@@ -32,12 +29,19 @@ step
   complete 3528 -- 학카르의 화신을 불러내 처치한 뒤 고대의 알을 채우세요
 
 step
+  accept 3373 item 10454 optional -- 에라니쿠스의 정수가 나오면 눌러 퀘스트 수락
+
+step
   when onquest 3373
   turnin 3373
 
 step
   zone map 1446
   turnin 3528 npc 8579
+
+step
+  zone map 1449
+  accept 3845 object 161504
 
 step
   complete 3845 -- 인벤토리에 있는 작은 배낭을 여세요

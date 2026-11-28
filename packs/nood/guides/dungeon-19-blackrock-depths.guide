@@ -15,12 +15,6 @@ step
   accept 4136 npc 9544
 
 step
-  accept 5149 npc 10926
-
-step
-  accept 6022 npc 11878
-
-step
   complete 4136 -- Kill Ribbly Screwspigot in the Grim Guzzler kitchen and take his head
 
 step
@@ -31,6 +25,15 @@ step
 step
   zone map 1428
   turnin 4136 npc 9544
+
+step
+  zone map 1423
+  accept 6022 npc 11878
+
+step
+  when level<59
+  zone map 1423
+  accept 5149 npc 10926
 
 step
   when level<59

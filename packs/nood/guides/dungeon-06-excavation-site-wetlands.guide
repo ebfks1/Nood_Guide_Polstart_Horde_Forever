@@ -9,13 +9,8 @@ coords era
 # Written by tools/emit_guide.py from 06_25-30_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
 step
-  accept 4770 npc 10427
-
-step
+  zone map 1437
   accept 95682 npc 13155
-
-step
-  accept 98069 npc 4877
 
 step
   complete 95682 -- Enter the Excavation Site dungeon right below
@@ -43,7 +38,16 @@ step
   turnin 885 npc 3387
 
 step
+  zone map 1441
+  accept 98069 npc 4877
+
+step
   complete 98069 -- Collect 8 Stolen Freewind Supplies in the same area
+
+step
+  when level<33
+  zone map 1441
+  accept 4770 npc 10427
 
 step
   when level<33

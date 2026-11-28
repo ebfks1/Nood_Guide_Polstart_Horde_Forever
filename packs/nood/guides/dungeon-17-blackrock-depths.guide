@@ -9,19 +9,8 @@ coords era
 # Written by tools/emit_guide.py from 09_50-60_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
 step
+  zone map 1418
   accept 3906 npc 9084
-
-step
-  accept 3907 npc 9084
-
-step
-  accept 3981 npc 9081
-
-step
-  accept 4082 object 164868
-
-step
-  accept 7201 npc 9078
 
 step
   fly "Thorium Point"
@@ -36,6 +25,22 @@ step
 step
   zone map 1418
   turnin 3906 npc 9084
+
+step
+  zone map 1418
+  accept 3907 npc 9084
+
+step
+  zone map 1418
+  accept 3981 npc 9081
+
+step
+  zone map 1418
+  accept 7201 npc 9078
+
+step
+  zone map 1418
+  accept 4082 object 164868
 
 step
   turnin 3981 -- Turn in to Commander Gor'shak in the prison block: Commander Gor'sha…

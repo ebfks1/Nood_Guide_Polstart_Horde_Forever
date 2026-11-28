@@ -9,20 +9,18 @@ coords era
 # Written by tools/emit_guide.py from 06_25-30_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
 step
-  accept 92434 npc 2410
-
-step
-  accept 96984 npc 269127
-
-step
-  accept 96986 npc 2278
-
-step
   accept 96988 npc 11044
+
+step
+  zone map 1424
+  accept 96986 npc 2278
 
 step
   complete 96988 -- Enter the Dalaran dungeon and collect 6 Cracked Warden Cores from th…
   complete 96986 -- Kill the Grave Knight Atrexis
+
+step
+  accept 96987 optional -- If Lexi Copperclutch near the entrance offers it, accept Opportunist…
 
 step
   when complete 96987
@@ -33,11 +31,19 @@ step
   turnin 96986 npc 2278
 
 step
+  zone map 1424
+  accept 92434 npc 2410
+
+step
   complete 92434 -- Find the way into Dalaran along Lordamere Lake
 
 step
   zone map 1421
   turnin 92434 npc 269127
+
+step
+  zone map 1421
+  accept 96984 npc 269127
 
 step
   complete 96984 -- Collect the arcane motes inside Dalaran

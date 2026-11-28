@@ -21,9 +21,6 @@ step
   accept 3528 npc 8579
 
 step
-  accept 3845 object 161504
-
-step
   complete 3446 -- Find the Altar of Hakkar
   turnin 3446 -- Turn in right at the altar
   complete 3447 -- Walk the circle of statues to discover its secret
@@ -32,12 +29,19 @@ step
   complete 3528 -- Summon and kill the Avatar of Hakkar, then fill the Ancient Egg
 
 step
+  accept 3373 item 10454 optional -- If the Essence of Eranikus drops, click it to accept
+
+step
   when onquest 3373
   turnin 3373
 
 step
   zone map 1446
   turnin 3528 npc 8579
+
+step
+  zone map 1449
+  accept 3845 object 161504
 
 step
   complete 3845 -- Open the small pack in your bags

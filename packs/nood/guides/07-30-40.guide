@@ -20,10 +20,6 @@ step
   turnin 1131 npc 3441
 
 step
-  zone map 1456
-  accept 1102 npc 4451
-
-step
   fly "Ratchet"
 
 step
@@ -1191,11 +1187,6 @@ step
 step
   zone map 1434
   goto 21.4,27.9 r 20 map 1434 -- Swim west from Grom'gol past the Vile Reef and enter the underwater…
-
-step
-  along until q95775
-  accept 95775 optional -- * Get the dungeon quests inside: The Drowned City The Only Good Brin…
-  accept 95776 optional
 
 step
   label q95775

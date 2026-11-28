@@ -12,6 +12,7 @@ step
   accept 914 npc 5770
 
 step
+  zone map 1413
   accept 1487 npc 5768
 
 step

@@ -261,11 +261,7 @@ step
 
 step
   zone map 1437
-  turnin 95663 npc 13155
-
-step
-  zone map 1437
-  accept 95682 npc 13155 -- [알림] 곧 귀환석으로 크로스로드 — 귀환석 아껴 두기
+  turnin 95663 npc 13155 -- [알림] 곧 귀환석으로 크로스로드 — 귀환석 아껴 두기
 
 step
   along
@@ -432,10 +428,6 @@ step
 
 step
   zone map 1441
-  accept 98069 npc 4877
-
-step
-  zone map 1441
   accept 98070 npc 4877
 
 step
@@ -458,11 +450,6 @@ step
 step
   zone map 1441
   goto 12,32 r 20 map 1441 -- 지점의 마루둥지로 이동하세요
-
-step
-  when level<33
-  zone map 1441
-  accept 4770 npc 10427
 
 step
   zone map 1441
@@ -618,10 +605,6 @@ step
 
 step
   zone map 1424
-  accept 96986 npc 2278
-
-step
-  zone map 1424
   accept 93680 npc 2410
 
 step
@@ -650,10 +633,6 @@ step
 
 step
   along until q96987
-  accept 96987 optional -- 입구 근처 렉시 코퍼클러치에게 받을 수 있다면 퀘스트 수락
-
-step
-  along until q96987
   complete 96987 -- "달라란의 창건" 책
 
 step
@@ -664,14 +643,6 @@ step
 step
   zone map 1424
   turnin 545 npc 2410
-
-step
-  zone map 1424
-  accept 92434 npc 2410
-
-step
-  zone map 1421
-  accept 96984 npc 269127
 
 step
   fly "Undercity"

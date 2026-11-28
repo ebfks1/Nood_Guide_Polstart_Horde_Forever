@@ -9,28 +9,32 @@ coords era
 # Written by tools/emit_guide.py from 09_50-60_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
 step
-  accept 4724 npc 9081
-
-step
-  accept 4729 npc 10260
-
-step
-  accept 4742 npc 10299
-
-step
+  zone map 1418
   accept 4768 npc 9078
 
 step
-  accept 4862 npc 10260
-
-step
-  accept 4866 npc 9563
-
-step
+  zone map 1418
   accept 4903 npc 9077
 
 step
+  zone map 1418
+  accept 4724 npc 9081
+
+step
+  zone map 1418
   accept 4981 npc 9080
+
+step
+  zone map 1428
+  accept 4729 npc 10260
+
+step
+  zone map 1428
+  accept 4862 npc 10260
+
+step
+  zone map 1428
+  accept 4866 npc 9563
 
 step
   zone map 1428
@@ -38,6 +42,9 @@ step
 
 step
   accept 4867
+
+step
+  accept 4742 optional -- If you can, accept from the Scarshield spy near the entrance
 
 step
   complete 4729 -- Catch a Bloodaxe Worg Pup with the cage

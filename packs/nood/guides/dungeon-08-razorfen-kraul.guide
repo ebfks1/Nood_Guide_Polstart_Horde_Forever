@@ -9,10 +9,11 @@ coords era
 # Written by tools/emit_guide.py from 07_30-40_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
 step
-  accept 1102 npc 4451
+  accept 1109 npc 2055
 
 step
-  accept 1109 npc 2055
+  zone map 1456
+  accept 1102 npc 4451
 
 step
   complete 1109 -- Get the Kraul Guano from the Kraul bats

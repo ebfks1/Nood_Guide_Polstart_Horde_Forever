@@ -440,10 +440,6 @@ step
   turnin 99156 npc 1495
 
 step
-  zone map 1420
-  accept 92422 npc 251001
-
-step
   along until q95204
   accept 95204 item 275521 optional -- If a "Crest of Lordaeron" drops, pick it up and accept Crest of Lord…
 
@@ -475,11 +471,7 @@ step
 
 step
   zone map 1458
-  turnin 97291 npc 2055
-
-step
-  zone map 1458
-  accept 97292 npc 2055 -- [Heads-up] Hearth to The Crossroads soon — keep your Hearthstone
+  turnin 97291 npc 2055 -- [Heads-up] Hearth to The Crossroads soon — keep your Hearthstone
 
 step
   when onquest 95204
@@ -746,10 +738,6 @@ step
 step
   zone map 1413
   accept 1486 npc 5767
-
-step
-  zone map 1413
-  accept 1487 npc 5768
 
 step
   zone map 1413

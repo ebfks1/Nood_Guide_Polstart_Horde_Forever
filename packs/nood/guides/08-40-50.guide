@@ -1030,24 +1030,6 @@ step
   accept 625 object 2553
 
 step
-  along until q94973
-  accept 94973 "Krol'dok Moulding" optional -- If you looted a Krol'dok Moulding, accept
-
-step
-  along until q94974
-  accept 94974 "Key Ingredients" optional -- Then accept from Kreza Darkthorn
-
-step
-  along until q94975
-  accept 94975 "A Token of Vengeance" optional -- * Get the dungeon quests inside: A Token of Vengeance Tome of Twilig…
-  accept 94972 "Tome of Twilight" optional
-  accept 95056 "Krol'dok No More!" optional
-
-step
-  along until q94968
-  accept 94968 "Eye of Mugg" optional -- Kill Overlord Mugg; if you loot the Eye of Mugg, accept
-
-step
   label q94968
   fly "Kargath"
 
@@ -1785,11 +1767,7 @@ step
 
 step
   zone map 1446
-  turnin 3520 npc 8579
-
-step
-  zone map 1446
-  accept 3527 npc 8579 -- [Heads-up] Hearth to Gadgetzan soon — keep your Hearthstone
+  turnin 3520 npc 8579 -- [Heads-up] Hearth to Gadgetzan soon — keep your Hearthstone
 
 step
   when level<50
@@ -2139,18 +2117,6 @@ step
 step
   zone map 1443
   accept 7029 npc 11823
-
-step
-  zone map 1443
-  accept 7064 npc 13699
-
-step
-  zone map 1443
-  accept 7044 npc 13697
-
-step
-  zone map 1443
-  accept 7067 npc 13717
 
 step
   zone map 1443

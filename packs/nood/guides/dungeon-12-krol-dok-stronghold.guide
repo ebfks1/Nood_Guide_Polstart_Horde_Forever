@@ -9,12 +9,23 @@ coords era
 # Written by tools/emit_guide.py from 08_40-50_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
 step
+  accept 94973 "Krol'dok Moulding" optional -- If you looted a Krol'dok Moulding, accept
+
+step
   when onquest 94973
   turnin 94973 "Krol'dok Moulding"
 
 step
+  accept 94974 "Key Ingredients" optional -- Then accept from Kreza Darkthorn
+
+step
   when onquest 94974
   turnin 94974 "Key Ingredients"
+
+step
+  accept 94975 "A Token of Vengeance" optional -- * Get the dungeon quests inside: A Token of Vengeance Tome of Twilig…
+  accept 94972 "Tome of Twilight" optional
+  accept 95056 "Krol'dok No More!" optional
 
 step
   complete 94975 "A Token of Vengeance" -- Collect 15 Cultist Ears from the Twilight's Hammer
@@ -22,6 +33,9 @@ step
 step
   complete 94972 "Tome of Twilight" -- Kill Nar'gurk for the Tome of Twilight
   complete 95056 "Krol'dok No More!" -- Complete the dungeon quest
+
+step
+  accept 94968 "Eye of Mugg" optional -- Kill Overlord Mugg; if you loot the Eye of Mugg, accept
 
 step
   when onquest 94975

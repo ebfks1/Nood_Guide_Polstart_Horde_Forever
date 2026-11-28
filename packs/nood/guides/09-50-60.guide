@@ -808,10 +808,6 @@ step
   collect 6181 quest 1445.1 -- Collect 20 Fetishes of Hakkar from the Atal'ai trolls
 
 step
-  along until q3373
-  accept 3373 item 10454 optional -- If the Essence of Eranikus drops, click it to accept
-
-step
   label q3373
   zone map 1435
   turnin 1445 npc 1443 -- [Heads-up] Hearth to Orgrimmar soon — keep your Hearthstone
@@ -895,10 +891,6 @@ step
 step
   zone map 1449
   turnin 3844 object 161504
-
-step
-  zone map 1449
-  accept 3845 object 161504
 
 step
   when level<57
@@ -1441,10 +1433,6 @@ step
 
 step
   zone map 1418
-  accept 3906 npc 9084
-
-step
-  zone map 1418
   accept 4081 object 164867
 
 step
@@ -1462,23 +1450,7 @@ step
 
 step
   zone map 1418
-  accept 3907 npc 9084
-
-step
-  zone map 1418
-  accept 3981 npc 9081
-
-step
-  zone map 1418
-  accept 7201 npc 9078
-
-step
-  zone map 1418
-  turnin 4081 npc 9077
-
-step
-  zone map 1418
-  accept 4082 object 164868 -- [Heads-up] Hearth to Orgrimmar soon — keep your Hearthstone
+  turnin 4081 npc 9077 -- [Heads-up] Hearth to Orgrimmar soon — keep your Hearthstone
 
 step
   when complete 4134
@@ -1802,22 +1774,6 @@ step
   turnin 4769 npc 9078
 
 step
-  zone map 1418
-  accept 4768 npc 9078
-
-step
-  zone map 1418
-  accept 4903 npc 9077
-
-step
-  zone map 1418
-  accept 4724 npc 9081
-
-step
-  zone map 1418
-  accept 4981 npc 9080
-
-step
   fly "Thorium Point"
 
 step
@@ -1830,18 +1786,6 @@ step
 
 step
   zone map 1428
-  accept 4729 npc 10260
-
-step
-  zone map 1428
-  accept 4862 npc 10260
-
-step
-  zone map 1428
-  accept 4866 npc 9563
-
-step
-  zone map 1428
   accept 4123 npc 9536
 
 step
@@ -1851,10 +1795,6 @@ step
 step
   zone map 1428
   accept 4136 npc 9544
-
-step
-  along until q4742
-  accept 4742 optional -- If you can, accept from the Scarshield spy near the entrance
 
 step
   label q4742
@@ -1907,10 +1847,6 @@ step
 
 step
   zone map 1423
-  accept 6022 npc 11878
-
-step
-  zone map 1423
   accept 6042 npc 11878
 
 step
@@ -1921,11 +1857,6 @@ step
   when onquest 5601
   zone map 1423
   turnin 5601 npc 10926
-
-step
-  when level<59
-  zone map 1423
-  accept 5149 npc 10926
 
 step
   when level<60

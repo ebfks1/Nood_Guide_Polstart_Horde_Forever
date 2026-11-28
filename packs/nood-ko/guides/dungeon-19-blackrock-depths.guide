@@ -15,12 +15,6 @@ step
   accept 4136 npc 9544
 
 step
-  accept 5149 npc 10926
-
-step
-  accept 6022 npc 11878
-
-step
   complete 4136 -- 술집 그림 거즐러 부엌의 리블리 스크류스피곳을 처치하고 머리를 챙기세요
 
 step
@@ -31,6 +25,15 @@ step
 step
   zone map 1428
   turnin 4136 npc 9544
+
+step
+  zone map 1423
+  accept 6022 npc 11878
+
+step
+  when level<59
+  zone map 1423
+  accept 5149 npc 10926
 
 step
   when level<59
