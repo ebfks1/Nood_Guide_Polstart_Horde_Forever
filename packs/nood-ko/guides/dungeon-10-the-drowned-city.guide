@@ -9,8 +9,12 @@ coords era
 # Written by tools/emit_guide.py from 07_30-40_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
 step
-  accept 95775 optional -- ★ 던전 안 퀘스트 받기
-  accept 95776 optional
+  zone map 1434
+  goto 21.4,27.9 r 20 map 1434 -- 그롬골에서 서쪽 바다로 헤엄쳐 썩은내 산호초를 지나 바닷속 동굴로 들어가세요
+
+step
+  accept 95775 -- ★ 던전 안 퀘스트 받기
+  accept 95776
 
 step
   complete 95775 -- 던전 곳곳의 이랄라이 석판 4개를 받은 가죽과 목탄으로 탁본하세요

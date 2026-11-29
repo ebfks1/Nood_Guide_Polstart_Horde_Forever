@@ -1801,10 +1801,6 @@ step
   level 58
 
 step
-  zone map 1428
-  goto 29,38 r 20 map 1428 -- 검은바위 산으로 들어가 아래로 내려가 검은바위 나락 입구로 들어가세요
-
-step
   along until q4123
   complete 4123 -- 금고 구역에서 산의 정수를 찾으세요
 
@@ -2019,11 +2015,7 @@ step
   accept 5848 npc 11936
 
 step
-  level 59
-
-step
-  zone map 1423
-  goto 26.6,9.4 r 20 map 1423 -- [알림] 곧 귀환석으로 언더시티 — 귀환석 아껴 두기 · 동부 역병지대 북쪽 끝 스트라솔름 정문으로 들어가세요
+  level 59 -- [알림] 곧 귀환석으로 언더시티 — 귀환석 아껴 두기
 
 step
   label q5125

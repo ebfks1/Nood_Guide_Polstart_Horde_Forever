@@ -12,6 +12,10 @@ step
   accept 6921 npc 12736
 
 step
+  zone map 1440
+  goto 14.2,14 r 20 map 1440 -- Enter Blackfathom Deeps on the north coast
+
+step
   accept 6564 item 16790 -- Pick up the Damp Note near the entrance to accept Allegiance to the…
   accept 6561 -- Accept from Argent Guard Thaelrid
   complete 6921 -- Fathom Core

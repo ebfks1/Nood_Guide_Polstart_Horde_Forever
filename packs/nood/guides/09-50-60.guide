@@ -1801,10 +1801,6 @@ step
   level 58
 
 step
-  zone map 1428
-  goto 29,38 r 20 map 1428 -- Enter Blackrock Mountain and go down to the Blackrock Depths entrance
-
-step
   along until q4123
   complete 4123 -- Find the Heart of the Mountain in the Vault
 
@@ -2019,11 +2015,7 @@ step
   accept 5848 npc 11936
 
 step
-  level 59
-
-step
-  zone map 1423
-  goto 26.6,9.4 r 20 map 1423 -- [Heads-up] Hearth to Undercity soon — keep your Hearthstone · Enter Stratholme by the main gate at the northern end of the Eastern…
+  level 59 -- [Heads-up] Hearth to Undercity soon — keep your Hearthstone
 
 step
   label q5125

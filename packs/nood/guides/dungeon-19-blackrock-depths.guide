@@ -15,6 +15,10 @@ step
   accept 4136 npc 9544
 
 step
+  zone map 1428
+  goto 29,38 r 20 map 1428 -- Enter Blackrock Mountain and go down to the Blackrock Depths entrance
+
+step
   complete 4136 -- Kill Ribbly Screwspigot in the Grim Guzzler kitchen and take his head
 
 step

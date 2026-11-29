@@ -24,6 +24,10 @@ step
   accept 5848 npc 11936
 
 step
+  zone map 1423
+  goto 26.6,9.4 r 20 map 1423 -- Enter Stratholme by the main gate at the northern end of the Eastern…
+
+step
   complete 5212 -- Collect 10 Plagued Flesh Samples from creatures in Stratholme
   complete 5243 -- Collect 5 Stratholme Holy Water from the supply crates in the streets
   complete 5214 -- Find the box of Grimm's Premium Tobacco in Ezra Grimm's smoke shop

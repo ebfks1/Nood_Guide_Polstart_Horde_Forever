@@ -111,7 +111,7 @@ def apply(g, log):
                   and [x for x in steps[k]['goals'] if x['t'] != 'note']
                   and all(x.get('quest') in pq for x in steps[k]['goals'] if x['t'] != 'note')]
         lead, k = [], ins[0] - 1
-        while k > h and (k in picks or travel(steps[k]) or all(x['t'] == 'level' for x in steps[k]['goals'] if x['t'] != 'note')) \
+        while k >= h and (k in picks or travel(steps[k]) or all(x['t'] == 'level' for x in steps[k]['goals'] if x['t'] != 'note')) \
                 and (k in picks or not steps[k].get('along')) and len([x for x in lead if x not in picks]) < 4:
             lead.insert(0, k)
             k -= 1
@@ -135,6 +135,10 @@ def apply(g, log):
         if k in take:
             d = next(x for x in DUNGEONS if k in x.get('idx', ()) and x['stem'] == g.stem)
             s2 = dict(st)
+            # a pick-up inside the dungeon (no giver, no place) must wait for the player there: not optional in its tab,
+            # or the tab passes it at once and every later step of that quest with it (the player never had the quest)
+            s2['goals'] = [dict(x, optional=None) if x['t'] == 'accept' and x.get('optional')
+                           and not any(key in x for key in ('npc', 'object', 'item', 'map')) else x for x in s2['goals']]
             if s2.get('along'):  # an along pick-up of the run's quests: a plain step in the dungeon guide
                 s2.pop('along', None)
                 s2.pop('until', None)

@@ -21,6 +21,10 @@ step
   accept 5761 npc 3216
 
 step
+  zone map 1454
+  goto 52.6,49.2 r 20 map 1454 -- ── 성난불길 협곡 ── 성난불길 협곡 입구
+
+step
   complete 5723 -- 트로그·트로그 주술사 처치
   complete 5722 -- 마우르 그림토템의 시체에서 가방
   turnin 5722 -- 시체에서 바로 퀘스트 완료

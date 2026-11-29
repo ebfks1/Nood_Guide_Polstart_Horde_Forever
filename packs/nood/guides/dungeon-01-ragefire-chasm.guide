@@ -21,6 +21,10 @@ step
   accept 5761 npc 3216
 
 step
+  zone map 1454
+  goto 52.6,49.2 r 20 map 1454 -- == Ragefire Chasm == Ragefire Chasm entrance
+
+step
   complete 5723 -- Kill troggs and trogg shamans
   complete 5722 -- Loot the satchel from Maur Grimtotem's corpse
   turnin 5722 -- Turn it in right at the corpse

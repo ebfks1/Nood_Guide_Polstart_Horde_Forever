@@ -1185,10 +1185,6 @@ step
   accept 572 npc 2465
 
 step
-  zone map 1434
-  goto 21.4,27.9 r 20 map 1434 -- 그롬골에서 서쪽 바다로 헤엄쳐 썩은내 산호초를 지나 바닷속 동굴로 들어가세요
-
-step
   label q95775
   fly "Booty Bay"
 

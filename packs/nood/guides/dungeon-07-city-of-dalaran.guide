@@ -20,7 +20,7 @@ step
   complete 96986 -- Kill the Grave Knight Atrexis
 
 step
-  accept 96987 optional -- If Lexi Copperclutch near the entrance offers it, accept Opportunist…
+  accept 96987 -- If Lexi Copperclutch near the entrance offers it, accept Opportunist…
 
 step
   complete 96987 -- The book "The Founding of Dalaran"

@@ -18,6 +18,10 @@ step
   accept 1098 npc 1952
 
 step
+  zone map 1421
+  goto 44.8,67.8 r 20 map 1421 -- Enter Shadowfang Keep to the south
+
+step
   complete 1098 -- Find Deathstalkers Adamant and Vincent
   complete 1013 -- The Book of Ur
   complete 1014 -- Head of the final boss, Archmage Arugal

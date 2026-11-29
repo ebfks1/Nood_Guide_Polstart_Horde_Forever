@@ -254,10 +254,6 @@ step
   level 13
 
 step
-  zone map 1454
-  goto 52.6,49.2 r 20 map 1454 -- ── 성난불길 협곡 ── 성난불길 협곡 입구
-
-step
   along until q5725
   complete 5725 -- 책 두 권
 
@@ -970,7 +966,7 @@ step
 
 step
   zone map 1421
-  goto 60,74 r 20 map 1421 -- 지점에 있는
+  goto 60,74 r 20 map 1421 -- [알림] 곧 귀환석으로 크로스로드 — 귀환석 아껴 두기 · 지점에 있는
 
 step
   when level<25
@@ -988,10 +984,6 @@ step
 step
   along
   level 22
-
-step
-  zone map 1421
-  goto 44.8,67.8 r 20 map 1421 -- [알림] 곧 귀환석으로 크로스로드 — 귀환석 아껴 두기 · 남쪽 그림자송곳니 성채로 들어가세요
 
 step
   when level<25
@@ -1132,7 +1124,3 @@ step
 step
   along
   level 24
-
-step
-  zone map 1440
-  goto 14.2,14 r 20 map 1440 -- 북쪽 해안 검은심연의 나락으로 들어가세요

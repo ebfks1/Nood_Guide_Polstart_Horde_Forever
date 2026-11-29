@@ -12,6 +12,10 @@ step
   accept 6921 npc 12736
 
 step
+  zone map 1440
+  goto 14.2,14 r 20 map 1440 -- 북쪽 해안 검은심연의 나락으로 들어가세요
+
+step
   accept 6564 item 16790 -- 입구 근처 축축한 쪽지를 주워 퀘스트 수락
   accept 6561 -- 은빛경비병 타엘리드에게 퀘스트 수락
   complete 6921 -- 심연의 핵

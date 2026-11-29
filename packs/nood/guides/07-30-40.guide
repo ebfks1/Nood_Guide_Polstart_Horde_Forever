@@ -1185,10 +1185,6 @@ step
   accept 572 npc 2465
 
 step
-  zone map 1434
-  goto 21.4,27.9 r 20 map 1434 -- Swim west from Grom'gol past the Vile Reef and enter the underwater…
-
-step
   label q95775
   fly "Booty Bay"
 

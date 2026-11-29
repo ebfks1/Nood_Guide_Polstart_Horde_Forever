@@ -18,6 +18,10 @@ step
   accept 1098 npc 1952
 
 step
+  zone map 1421
+  goto 44.8,67.8 r 20 map 1421 -- 남쪽 그림자송곳니 성채로 들어가세요
+
+step
   complete 1098 -- 죽음추적자 아다만트와 빈센트를 찾으세요
   complete 1013 -- 우르의 책
   complete 1014 -- 마지막 보스 대마법사 아루갈의 머리
