@@ -1,5 +1,12 @@
 # Nood 가이드 — 변경 내역 / Changelog
 
+## 1.0.9
+- 던전 탭이 열자마자 "가이드 완료"로 끝나던 문제를 고쳤습니다 (가라앉은 도시 등). 던전 안에서 받는 퀘스트는 받을 때까지 탭이 기다립니다.
+- 던전 탭에 입구까지 가는 이동 단계가 더 들어갑니다.
+
+- Fixed dungeon tabs that finished the moment they opened (The Drowned City and others): quests given inside the dungeon now wait until you pick them up.
+- More dungeon tabs start with the way to the entrance.
+
 ## 1.0.8
 - 던전마다 별도 가이드를 만들었습니다 (20개). 던전 레벨이 되면 "던전 탭을 열까요?" 창이 뜨고, [탭 열기]를 누르면 새 탭에서 선행 퀘스트 → 던전 퀘스트 수락 → 입구 → 던전 → 제출을 안내합니다. 레벨업 가이드는 원래 탭에서 일반 퀘스트로 그대로 이어집니다.
 - 붉은십자군 수도원 탭에 인내의 시험부터 이어지는 지식의 시험 사슬을 넣었습니다.
