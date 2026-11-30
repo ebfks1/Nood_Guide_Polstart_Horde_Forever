@@ -1,5 +1,10 @@
 # Nood 가이드 — 변경 내역 / Changelog
 
+## 1.0.10
+- 던전 탭 안내를 게임 기본 대화창 대신 Polestar 알림 카드로 띄웁니다. 게임패드로 창을 닫을 때 나던 오류(ADDON_ACTION_FORBIDDEN, SetPreferredGamepadInteractTarget)를 고쳤습니다.
+
+- The dungeon tab offer is now a Polestar heads-up card instead of a game dialog. Fixes the error when closing it with a gamepad (ADDON_ACTION_FORBIDDEN, SetPreferredGamepadInteractTarget).
+
 ## 1.0.9
 - 던전 탭이 열자마자 "가이드 완료"로 끝나던 문제를 고쳤습니다 (가라앉은 도시 등). 던전 안에서 받는 퀘스트는 받을 때까지 탭이 기다립니다.
 - 던전 탭에 입구까지 가는 이동 단계가 더 들어갑니다.
