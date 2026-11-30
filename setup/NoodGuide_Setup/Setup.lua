@@ -76,7 +76,7 @@ end
 -- (선행 퀘스트 → 던전 퀘스트 수락 → 입구 → 던전 → 제출)를 Polestar 새 탭에 엽니다. 레벨업 가이드는 그대로.
 -- Dungeon tabs: at a dungeon's level, offer its Nood guide in a new Polestar tab. NoodGuideDungeons: Dungeons.lua.
 ---------------------------------------------------------------------------
-local waiting, offering = false, nil
+local waiting = false
 
 local function charDB()
 	NoodGuideCharDB = type(NoodGuideCharDB) == "table" and NoodGuideCharDB or {}
@@ -100,20 +100,6 @@ local function openTab(d)
 	end
 end
 
-StaticPopupDialogs["NOODGUIDE_DUNGEON"] = {
-	text = "%s",
-	button1 = KO and "탭 열기" or "Open the tab",
-	button2 = KO and "나중에" or "Later",
-	button3 = KO and "이 던전은 안 함" or "Skip this dungeon",
-	OnAccept = function(_, d) openTab(d) offering = nil end,
-	OnCancel = function(_, d, reason)
-		if reason == "clicked" and d then charDB()[d.slug] = "later:" .. UnitLevel("player") end
-		offering = nil
-	end,
-	OnAlt = function(_, d) if d then charDB()[d.slug] = "skip" end offering = nil end,
-	timeout = 0, whileDead = true, hideOnEscape = true, preferredIndex = 3,
-}
-
 local function nextDungeon(force)
 	if type(NoodGuideDungeons) ~= "table" then return nil end
 	local lv, db = UnitLevel("player") or 1, charDB()
@@ -126,21 +112,54 @@ local function nextDungeon(force)
 	end
 end
 
+-- The offer is a Polestar heads-up card (UI.ClassToast.ShowCard), the same card as its class-quest and dungeon
+-- heads-ups. Not a StaticPopup: a dialog an addon defines taints the gamepad's dialog controls, and closing it
+-- with a gamepad then makes the game block SetPreferredGamepadInteractTarget (ADDON_ACTION_FORBIDDEN).
+local function hideCard()
+	local CT = Polestar.UI and Polestar.UI.ClassToast
+	if CT and CT.Hide then pcall(CT.Hide) end
+end
+
+local function cardModel(d)
+	local Dg = Polestar.Dungeons
+	local key = Dg and Dg.Find and Dg.Find(d.en)
+	local m = {
+		head = KO and ("%d레벨 · 던전"):format(d.min) or ("LEVEL %d · DUNGEON"):format(d.min),
+		facts = KO and ("%d레벨 · 던전"):format(d.min) or ("Level %d · Dungeon"):format(d.min),
+		title = KO and ("%s 던전 탭을 열까요?"):format(d.ko) or ("Open the %s tab?"):format(d.en),
+		giver = KO and ("권장 %d~%d레벨 · 선행 퀘스트 → 던전 퀘스트 수락 → 입구 → 던전 → 제출\n레벨업 가이드는 원래 탭에서 그대로 이어집니다."):format(d.min, d.max)
+			or ("Best at %d-%d · prerequisites → pick up → the way in → the run → hand-ins\nYour leveling guide goes on in its own tab."):format(d.min, d.max),
+		titleColor = "text", iconColor = "dungeon",
+		act = { label = KO and "탭 열기" or "Open the tab", run = function() openTab(d) hideCard() return true end },
+		more = { label = KO and "이 던전은 안 함" or "Skip this dungeon", run = function() charDB()[d.slug] = "skip" hideCard() return true end },
+		later = { label = KO and "나중에" or "Later", run = function() charDB()[d.slug] = "later:" .. (UnitLevel("player") or 0) end },
+		nood = d.slug,
+	}
+	local Theme = Polestar.UI and Polestar.UI.Theme
+	if key and Dg.Art then m.art = Dg.Art(key) end
+	if Theme and Theme.Media then m.icon = Theme.Media("icon-dungeon") end
+	return m
+end
+
 local function offer(force)
-	if not ready() or offering then return end
+	if not ready() then return end
 	local d = nextDungeon(force)
 	if not d then
 		if force then print(TAG .. (KO and "지금 레벨에 열 던전 탭이 없습니다." or "no dungeon tab for your level right now.")) end
 		return
 	end
 	if InCombatLockdown() then waiting = true return end
-	local text = KO and ("|cffffd200Nood 가이드|r\n\n%s 던전 레벨이 되었습니다 (권장 %d~%d).\n\n던전 탭을 열까요?\n선행 퀘스트 → 던전 퀘스트 수락 → 입구 → 던전 → 제출 순서로 새 탭에서 안내합니다.\n레벨업 가이드는 원래 탭에서 그대로 이어집니다.")
-		:format(d.ko, d.min, d.max)
-		or ("|cffffd200Nood Guide|r\n\nYou're at the level for %s (best at %d-%d).\n\nOpen its dungeon tab?\nA new tab guides the quests before it, picking up its quests, the way in, the run and the hand-ins.\nYour leveling guide goes on in its own tab.")
-		:format(d.en, d.min, d.max)
-	offering = d
-	local popup = StaticPopup_Show("NOODGUIDE_DUNGEON", text, nil, d)
-	if popup then popup.data = d else offering = nil end
+	local CT = Polestar.UI and Polestar.UI.ClassToast
+	if CT and CT.current and CT.current.nood == d.slug and CT.frame and CT.frame:IsShown() then return end
+	local ok, shown = false, false
+	if CT and CT.ShowCard then ok, shown = pcall(CT.ShowCard, cardModel(d)) end
+	if not (ok and shown) then
+		-- No card (another one is up, or the guide window is hidden): say it in chat; the tab is also in the "+" menu.
+		print(TAG .. (KO and ("%s 던전 레벨이 되었습니다. 던전 탭은 Polestar 창 위쪽 \"+\"에서 \"던전: %s\"를 고르면 열립니다.")
+			:format(d.ko, d.ko) or ("you're at the level for %s. Open its tab from the \"+\" at the top of the Polestar window: \"Dungeon: %s\".")
+			:format(d.en, d.en)))
+		if not ok or CT == nil then charDB()[d.slug] = "later:" .. (UnitLevel("player") or 0) end
+	end
 end
 
 local function soon(sec) C_Timer.After(sec or 2, function() offer(false) end) end
