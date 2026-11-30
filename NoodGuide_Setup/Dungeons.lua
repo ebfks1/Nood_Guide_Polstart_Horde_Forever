@@ -1,0 +1,23 @@
+-- Written by tools/emit_guide.py: the dungeon guides Nood offers in a new tab, in route order.
+NoodGuideDungeons = {
+	{ slug = "dungeon-01-ragefire-chasm", en = "Ragefire Chasm", ko = "성난불길 협곡", min = 13, max = 14 },
+	{ slug = "dungeon-02-ruins-of-lordaeron", en = "Ruins of Lordaeron", ko = "로데론의 폐허", min = 16, max = 17 },
+	{ slug = "dungeon-03-wailing-caverns", en = "Wailing Caverns", ko = "통곡의 동굴", min = 18, max = 19 },
+	{ slug = "dungeon-04-shadowfang-keep", en = "Shadowfang Keep", ko = "그림자송곳니 성채", min = 22, max = 23 },
+	{ slug = "dungeon-05-blackfathom-deeps", en = "Blackfathom Deeps", ko = "검은심연의 나락", min = 24, max = 25 },
+	{ slug = "dungeon-06-excavation-site-wetlands", en = "Excavation Site: Wetlands", ko = "발굴 현장: 저습지", min = 26, max = 27 },
+	{ slug = "dungeon-07-city-of-dalaran", en = "Dalaran", ko = "달라란", min = 30, max = 30 },
+	{ slug = "dungeon-08-razorfen-kraul", en = "Razorfen Kraul", ko = "가시덩굴 우리", min = 30, max = 31 },
+	{ slug = "dungeon-09-scarlet-monastery", en = "Scarlet Monastery (Graveyard and Library together)", ko = "붉은십자군 수도원 (묘지·도서관 함께)", min = 31, max = 32 },
+	{ slug = "dungeon-10-the-drowned-city", en = "The Drowned City", ko = "가라앉은 도시", min = 35, max = 40 },
+	{ slug = "dungeon-11-razorfen-downs", en = "Razorfen Downs", ko = "가시덩굴 구릉", min = 40, max = 41 },
+	{ slug = "dungeon-12-krol-dok-stronghold", en = "Krol'dok Stronghold", ko = "크롤독 보루", min = 40, max = 45 },
+	{ slug = "dungeon-13-uldaman", en = "Uldaman", ko = "울다만", min = 42, max = 43 },
+	{ slug = "dungeon-14-zul-farrak", en = "Zul'Farrak", ko = "줄파락", min = 45, max = 46 },
+	{ slug = "dungeon-15-maraudon", en = "Maraudon", ko = "마라우돈", min = 48, max = 49 },
+	{ slug = "dungeon-16-sunken-temple", en = "Sunken Temple", ko = "아탈학카르 신전", min = 51, max = 52 },
+	{ slug = "dungeon-17-blackrock-depths", en = "Blackrock Depths (1st)", ko = "검은바위 나락 (1차)", min = 54, max = 55 },
+	{ slug = "dungeon-18-blackrock-spire", en = "Lower Blackrock Spire", ko = "검은바위 첨탑 하층", min = 56, max = 57 },
+	{ slug = "dungeon-19-blackrock-depths", en = "Blackrock Depths (2nd)", ko = "검은바위 나락 (2차)", min = 57, max = 58 },
+	{ slug = "dungeon-20-stratholme", en = "Stratholme", ko = "스트라솔름", min = 58, max = 59 },
+}
