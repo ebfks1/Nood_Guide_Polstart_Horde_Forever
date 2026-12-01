@@ -292,6 +292,10 @@ step
   complete 25 -- Kill Tideress near the hut on the small island in the middle
 
 step
+  when level<31
+  accept 1918 item 16408
+
+step
   zone map 1440
   goto 40,65 r 20 map 1440
 
@@ -309,6 +313,11 @@ step
   when complete 25
   zone map 1440
   turnin 25 npc 12737
+
+step
+  when onquest 1918
+  zone map 1440
+  turnin 1918 npc 12737
 
 step
   fly "Camp Taurajo"
@@ -344,12 +353,21 @@ step
   goto 42,80 r 20 map 1413 -- At this point, look for Washte Pawne
 
 step
+  when level<29
+  accept 885 item 5103
+
+step
   zone map 1413
   goto 47.6,85.2 r 20 map 1413 -- Find Gann Stonespire, who patrols up and down the road
 
 step
   zone map 1413
   goto 48.4,84 r 20 map 1413 -- enter the dwarven fortress above the excavation
+
+step
+  when onquest 885
+  zone map 1413
+  turnin 885 npc 3387
 
 step
   fly "Orgrimmar"
@@ -428,6 +446,10 @@ step
 
 step
   zone map 1441
+  accept 98069 npc 4877
+
+step
+  zone map 1441
   accept 98070 npc 4877
 
 step
@@ -448,8 +470,29 @@ step
   kill 4104 quest 98070.3 @26.8,54.5 map 1441
 
 step
+  complete 98069 -- Collect 8 Stolen Freewind Supplies in the same area
+
+step
   zone map 1441
   goto 12,32 r 20 map 1441 -- Go to the Roguefeather Den at this point
+
+step
+  when level<33
+  zone map 1441
+  accept 4770 npc 10427
+
+step
+  when level<33
+  complete 4770 -- A simple escort quest
+
+step
+  when onquest 4770
+  zone map 1441
+  turnin 4770 npc 10428
+
+step
+  zone map 1441
+  turnin 98069 npc 4877
 
 step
   zone map 1441
@@ -639,6 +682,17 @@ step
 step
   zone map 1424
   turnin 545 npc 2410
+
+step
+  zone map 1424
+  accept 92434 npc 2410
+
+step
+  complete 92434 -- Find the way into Dalaran along Lordamere Lake
+
+step
+  zone map 1421
+  turnin 92434 npc 269127
 
 step
   fly "Undercity"

@@ -467,7 +467,18 @@ step
 
 step
   zone map 1458
-  turnin 97291 npc 2055 -- [알림] 곧 귀환석으로 크로스로드 — 귀환석 아껴 두기
+  turnin 97291 npc 2055
+
+step
+  zone map 1458
+  accept 97292 npc 2055
+
+step
+  complete 97292 -- 오스마르의 몸 위 장치에 쉭쉭거리는 혈청을 주입하세요
+
+step
+  zone map 1458
+  turnin 97292 npc 2055 -- [알림] 곧 귀환석으로 크로스로드 — 귀환석 아껴 두기
 
 step
   when onquest 95204

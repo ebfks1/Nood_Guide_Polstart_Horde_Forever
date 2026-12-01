@@ -34,17 +34,6 @@ step
   turnin 96986 npc 2278
 
 step
-  zone map 1424
-  accept 92434 npc 2410
-
-step
-  complete 92434 -- 로더미어 호수를 따라 달라란으로 들어가는 길을 찾으세요
-
-step
-  zone map 1421
-  turnin 92434 npc 269127
-
-step
   zone map 1421
   accept 96984 npc 269127
 

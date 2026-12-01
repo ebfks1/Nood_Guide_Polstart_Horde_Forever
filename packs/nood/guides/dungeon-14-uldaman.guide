@@ -1,4 +1,4 @@
-guide nood/dungeon-13-uldaman
+guide nood/dungeon-14-uldaman
 title Dungeon: Uldaman
 levels 42-43
 zone map 1458
@@ -13,15 +13,6 @@ step
   complete 2278
   turnin 2278 -- Talk to the Stone Watcher again to turn in The Platinum Discs — *Rew…
   accept 2280 -- Click the discs again for the follow-up
-
-step
-  when level<47
-  accept 2978 item 9370
-
-step
-  when onquest 2978
-  zone map 1444
-  turnin 2978 npc 7777
 
 step
   zone map 1456

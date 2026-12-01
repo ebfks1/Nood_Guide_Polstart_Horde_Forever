@@ -1,0 +1,77 @@
+guide nood/dungeon-11-scarlet-monastery
+title Dungeon: Scarlet Monastery (Armory + Cathedral together)
+levels 38-39
+zone map 1456
+faction Horde
+folder Nood Guide
+why Opened by Nood Guide in its own tab at level 38: the quests before Scarlet Monastery, picking up its quests, the way in, the run and the hand-ins. Your leveling guide goes on in its own tab.
+coords era
+# Written by tools/emit_guide.py from 07_30-40_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+
+step
+  accept 1150 npc 2986
+
+step
+  complete 1150
+
+step
+  turnin 1150 npc 2986
+
+step
+  accept 1151 npc 2986
+
+step
+  complete 1151
+
+step
+  turnin 1151 npc 2986
+
+step
+  accept 1152 npc 2986
+
+step
+  turnin 1152 npc 4489
+
+step
+  accept 1154 npc 4489
+
+step
+  complete 1154
+
+step
+  turnin 1154 npc 4489
+
+step
+  accept 6627 npc 4489
+
+step
+  turnin 6627 npc 4489
+
+step
+  accept 1159 npc 4489
+
+step
+  turnin 1159 npc 4488
+
+step
+  accept 1048 npc 2425
+
+step
+  accept 1160 npc 4488
+
+step
+  zone map 1420
+  goto 82.6,33.8 r 20 map 1420 -- Enter the Scarlet Monastery Armory wing first
+
+step
+  kill 3975 quest 1048.3 -- Kill Herod, the Scarlet Champion at the end of the Armory
+
+step
+  kill 3976 quest 1048.2 -- Kill Scarlet Commander Mograine
+
+step
+  kill 3977 quest 1048.1 -- Kill High Inquisitor Whitemane
+
+step
+  zone map 1458
+  turnin 1048 npc 2425

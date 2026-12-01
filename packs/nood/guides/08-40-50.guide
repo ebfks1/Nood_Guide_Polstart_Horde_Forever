@@ -1556,6 +1556,10 @@ step
   goto 75.1,29.8 r 20 map 1444 -- *Find* and take the Gordunni Scroll
 
 step
+  when level<47
+  accept 2978 item 9370
+
+step
   when level<49
   zone map 1444
   collect 9369 quest 2973.1 @67.8,48 map 1444 -- Kill Sprite Darters to complete
@@ -1585,6 +1589,11 @@ step
   when level<48
   zone map 1444
   accept 2980 npc 7777
+
+step
+  when onquest 2978
+  zone map 1444
+  turnin 2978 npc 7777
 
 step
   when level<50

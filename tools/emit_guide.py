@@ -419,6 +419,9 @@ def main():
         open(d + '/LICENSE', 'w', encoding='utf-8', newline='\n').write(LICENSE)
         for g in guides:
             open('%s/guides/%s.guide' % (d, g.slug), 'w', encoding='utf-8', newline='\n').write(guide_text(g, guides, lang, pack, stats))
+        for old in os.listdir('%s/guides' % d):  # dungeon guides of an earlier run (their numbers can move)
+            if old.startswith('dungeon-') and old.endswith('.guide'):
+                os.remove('%s/guides/%s' % (d, old))
         for _, dg in dguides:
             open('%s/guides/%s.guide' % (d, dg.slug), 'w', encoding='utf-8', newline='\n').write(guide_text(dg, guides, lang, pack, stats))
         print(pack['id'], dict(stats))

@@ -60,6 +60,10 @@ step
   accept 1160 npc 4488
 
 step
+  zone map 1458
+  accept 1048 npc 2425
+
+step
   zone map 1420
   goto 82.6,33.8 r 20 map 1420 -- Scarlet Monastery Graveyard entrance
 
@@ -69,6 +73,9 @@ step
 step
   zone map 1416
   collect 5538 quest 1051.1 -- Clear the Graveyard up to Bloodmage Thalnos
+
+step
+  kill 3974 quest 1048.4 -- Kill Houndmaster Loksey
 
 step
   only Orc,Troll,Tauren

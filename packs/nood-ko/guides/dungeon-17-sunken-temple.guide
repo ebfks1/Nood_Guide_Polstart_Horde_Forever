@@ -1,4 +1,4 @@
-guide nood-ko/dungeon-16-sunken-temple
+guide nood-ko/dungeon-17-sunken-temple
 title 던전: 아탈학카르 신전
 levels 51-52
 zone map 1454
@@ -38,14 +38,3 @@ step
 step
   zone map 1446
   turnin 3528 npc 8579
-
-step
-  zone map 1449
-  accept 3845 object 161504
-
-step
-  complete 3845 -- 인벤토리에 있는 작은 배낭을 여세요
-
-step
-  zone map 1449
-  turnin 3845 npc 8737

@@ -37,14 +37,125 @@ def star_info(st):
     return None
 
 
-def inside(st):
-    if st.get('along') or not st['goals']:
+def _placed(rec):
+    return bool(rec) and ';' in rec  # a record with a map and coordinates; a bare name lives inside an instance
+
+
+def _bare(rec):
+    return bool(rec) and ';' not in rec  # a known record with no place: it lives inside an instance
+
+
+def _obj_inside(o):
+    """True when an objective's targets are known and only inside an instance (none unknown, none outdoors)."""
+    t, i = o[0], o[1]
+    if t == 1:
+        return _bare(db.n.get(i))
+    if t == 2:
+        it = db.item(i)
+        srcs = [db.n.get(n) for n, _ in (it[1] if it else [])] + \
+               [db.o.get(abs(x[0] if isinstance(x, tuple) else x)) for x in (it[2] if it and len(it) > 2 else [])]
+        return bool(srcs) and all(_bare(r) for r in srcs)
+    if t == 3:
+        return _bare(db.o.get(i))
+    return False
+
+
+def _goal_inside(g):
+    if 'map' in g:
         return False
-    work = [g for g in st['goals'] if g['t'] != 'note']
+    q = db.quest(g.get('quest')) if g.get('quest') else None
+    if g['t'] in ('accept', 'turnin'):
+        if 'item' in g:
+            return _obj_inside((2, g['item'], 1))  # a quest item that drops only inside
+        if 'npc' in g:
+            return _bare(db.n.get(g['npc']))
+        if 'object' in g:
+            return _bare(db.o.get(g['object']))
+        return True  # no giver at all: given inside
+    if not q or not q['objs']:
+        return False
+    objs = q['objs']
+    if g.get('obj'):  # one objective of a split quest
+        k = g['obj'] - 1
+        objs = objs[k:k + 1] or objs
+    return all(_obj_inside(o) for o in objs)
+
+
+def _obj_out(o):
+    """True when an objective's target is placed outdoors."""
+    t, i = o[0], o[1]
+    if t == 1:
+        return _placed(db.n.get(i))
+    if t == 2:
+        it = db.item(i)
+        return bool(it) and (any(_placed(db.n.get(n)) for n, _ in it[1]) or any(_placed(db.o.get(abs(x[0] if isinstance(x, tuple) else x))) for x in it[2]))
+    if t == 3:
+        return _placed(db.o.get(i))
+    return False
+
+
+def _goal_out(g):
+    """Clearly done outdoors: a place on the map, a giver standing outside, or targets that spawn outside."""
+    if 'map' in g:
+        return True
+    if g['t'] in ('accept', 'turnin'):
+        if 'npc' in g:
+            return _placed(db.n.get(g['npc']))
+        if 'object' in g:
+            return _placed(db.o.get(g['object']))
+        return False
+    q = db.quest(g.get('quest')) if g.get('quest') else None
+    return bool(q and q['objs']) and all(_obj_out(o) for o in q['objs'])
+
+
+def _work(st):
+    return [g for g in st['goals'] if g['t'] != 'note']
+
+
+def weak_inside(st):
+    """Could be inside a dungeon: no place on the map, no giver outside, no targets that spawn only outside,
+    and not just an item that starts a quest."""
+    work = _work(st)
     if not work or any(g['t'] not in INSIDE_T for g in work):
         return False
-    return not any(('map' in g) or ('npc' in g) or ('object' in g) or ('item' in g and g['t'] == 'accept' and 'map' in g)
-                   for g in work)
+    if any(('map' in g) or _goal_out(g) for g in work):
+        return False
+    return not all(g['t'] == 'accept' and 'item' in g and not _goal_inside(g) for g in work)
+
+
+def strong_inside(st):
+    """Surely inside: some goal's giver or targets exist only inside an instance."""
+    return weak_inside(st) and any(_goal_inside(g) for g in _work(st))
+
+
+def inside(st):
+    return not st.get('along') and strong_inside(st)
+
+
+def clusters(steps, h, end):
+    """The runs of a dungeon section: stretches of could-be-inside steps (along steps and up to two travel or
+    level steps in between allowed) holding at least one surely-inside step. -> list of the inside indices."""
+    out, k = [], h
+    while k < end:
+        if not (weak_inside(steps[k]) and not steps[k].get('along')) and not (steps[k].get('along') and strong_inside(steps[k])):
+            k += 1
+            continue
+        run, j, gap = [], k, []
+        while j < end:
+            st = steps[j]
+            if weak_inside(st) or (st.get('along') and run):
+                run.extend(gap)
+                gap = []
+                run.append(j)
+            elif run and len(gap) < 2 and (travel(st) or all(x['t'] == 'level' for x in _work(st))):
+                gap.append(j)
+            else:
+                break
+            j += 1
+        if any(strong_inside(steps[x]) for x in run):
+            out.extend(x for x in run if not steps[x].get('along') and weak_inside(steps[x]))
+        k = max(j, k + 1)
+    return out
 
 
 def travel(st):
@@ -90,7 +201,7 @@ def apply(g, log):
     take = set()  # indices that go to a dungeon guide
     for h_i, h in enumerate(heads):
         end = heads[h_i + 1] if h_i + 1 < len(heads) else len(steps)
-        ins = [k for k in range(h, end) if inside(steps[k])]
+        ins = clusters(steps, h, end)
         if not ins:
             continue
         en, ko, full = star_info(steps[h])

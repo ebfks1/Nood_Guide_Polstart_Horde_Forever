@@ -1,4 +1,4 @@
-guide nood-ko/dungeon-13-uldaman
+guide nood-ko/dungeon-14-uldaman
 title 던전: 울다만
 levels 42-43
 zone map 1458
@@ -13,15 +13,6 @@ step
   complete 2278
   turnin 2278 -- 바위감시자와 다시 대화해 퀘스트 완료
   accept 2280 -- 원반을 다시 클릭해 이어서 퀘스트 수락
-
-step
-  when level<47
-  accept 2978 item 9370
-
-step
-  when onquest 2978
-  zone map 1444
-  turnin 2978 npc 7777
 
 step
   zone map 1456

@@ -467,7 +467,18 @@ step
 
 step
   zone map 1458
-  turnin 97291 npc 2055 -- [Heads-up] Hearth to The Crossroads soon — keep your Hearthstone
+  turnin 97291 npc 2055
+
+step
+  zone map 1458
+  accept 97292 npc 2055
+
+step
+  complete 97292 -- Inject the Hissing Serum into the device on Osmar's body
+
+step
+  zone map 1458
+  turnin 97292 npc 2055 -- [Heads-up] Hearth to The Crossroads soon — keep your Hearthstone
 
 step
   when onquest 95204
