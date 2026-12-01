@@ -231,7 +231,8 @@ def apply(g, log):
         d = {'slug': slugify(en, n), 'en': en, 'ko': ko, 'title_ko': ko_title, 'title_en': en_title, 'min': lo, 'max': hi,
              'stem': g.stem, 'zone': g.zone, 'idx': idx,
              'inside': {x['quest'] for k in ins + picks for x in steps[k]['goals'] if x['t'] == 'accept'},
-             'quests': {x['quest'] for k in ins for x in steps[k]['goals'] if 'quest' in x} | set(EXTRA.get(en, [])),
+             'quests': {x['quest'] for k in ins for x in steps[k]['goals'] if 'quest' in x}
+                       | (set(EXTRA.get(en, [])) if not any(x['en'] == en for x in DUNGEONS) else set()),
              'steps': []}
         DUNGEONS.append(d)
         starts[ins[0]] = d

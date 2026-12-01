@@ -15,7 +15,6 @@ step
   complete 1150
 
 step
-  when complete 1150
   turnin 1150 npc 2986
 
 step
@@ -25,7 +24,6 @@ step
   complete 1151
 
 step
-  when complete 1151
   turnin 1151 npc 2986
 
 step
@@ -41,7 +39,6 @@ step
   complete 1154
 
 step
-  when complete 1154
   turnin 1154 npc 4489
 
 step

@@ -9,58 +9,7 @@ coords era
 # Written by tools/emit_guide.py from 07_30-40_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
 step
-  accept 1150 npc 2986
-
-step
-  complete 1150
-
-step
-  when complete 1150
-  turnin 1150 npc 2986
-
-step
-  accept 1151 npc 2986
-
-step
-  complete 1151
-
-step
-  when complete 1151
-  turnin 1151 npc 2986
-
-step
-  accept 1152 npc 2986
-
-step
-  turnin 1152 npc 4489
-
-step
-  accept 1154 npc 4489
-
-step
-  complete 1154
-
-step
-  when complete 1154
-  turnin 1154 npc 4489
-
-step
-  accept 6627 npc 4489
-
-step
-  turnin 6627 npc 4489
-
-step
-  accept 1159 npc 4489
-
-step
-  turnin 1159 npc 4488
-
-step
   accept 1048 npc 2425
-
-step
-  accept 1160 npc 4488
 
 step
   zone map 1420
