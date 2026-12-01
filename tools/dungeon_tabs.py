@@ -349,4 +349,19 @@ def finish(guides, log):
                 acc_steps.append({'goals': [dict(main_acc_goal[q], optional=None)]})
                 done.add(q)
         d['steps'] = pre_steps + acc_steps + d['steps']
+    # a quest worked in two dungeon tabs (Into the Scarlet Monastery: Library, then Armory and Cathedral): its
+    # hand-in in the later tab waits for the quest to be done, as the earlier tab may not have been run
+    worked = {}
+    for d in DUNGEONS:
+        for st in d['steps']:
+            for x in st['goals']:
+                if x['t'] in WORK_T and x.get('quest'):
+                    worked.setdefault(x['quest'], set()).add(d['slug'])
+    for d in DUNGEONS:
+        for i, st in enumerate(d['steps']):
+            ti = [x['quest'] for x in st['goals'] if x['t'] == 'turnin' and len(worked.get(x['quest'], ())) > 1]
+            if ti:
+                have = {w.get('q') for w in (st.get('when') or []) if w.get('k') == 'complete'}
+                d['steps'][i] = dict(st, when=list(st.get('when') or []) + [{'k': 'complete', 'q': q} for q in ti if q not in have])
+                log.append('%s: hand-in of %s waits for the quest (worked in two tabs)' % (d['slug'], ti))
         log.append('%s: %d steps (%d prerequisite, %d pick-up)' % (d['slug'], len(d['steps']), len(pre_steps), len(acc_steps)))
