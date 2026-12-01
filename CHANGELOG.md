@@ -1,5 +1,12 @@
 # Nood 가이드 — 변경 내역 / Changelog
 
+## 1.0.11
+- 던전 탭에 바깥 퀘스트가 잘못 들어가던 문제를 고쳤습니다 (저습지 발굴 현장 탭의 타락한 정령·워시트 포우니·도둑맞은 보급품·귀향 등). 이 퀘스트들은 레벨업 가이드의 원래 자리로 돌아갔습니다.
+- 붉은십자군 수도원 무기고·대성당(38-39레벨)을 별도 던전 탭으로 나눴습니다 (던전 탭 21개).
+
+- Fixed dungeon tabs that took in quests done outside the dungeon (the Excavation Site: Wetlands tab had The Befouled Element, Washte Pawne, Stolen Freewind Supplies, Homeward Bound and more). They are back in the leveling guide where they belong.
+- Scarlet Monastery Armory and Cathedral (levels 38-39) got a dungeon tab of their own (21 tabs).
+
 ## 1.0.10
 - 던전 탭 안내를 게임 기본 대화창 대신 Polestar 알림 카드로 띄웁니다. 게임패드로 창을 닫을 때 나던 오류(ADDON_ACTION_FORBIDDEN, SetPreferredGamepadInteractTarget)를 고쳤습니다.
 
