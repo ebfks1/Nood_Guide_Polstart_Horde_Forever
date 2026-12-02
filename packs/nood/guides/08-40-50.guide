@@ -227,28 +227,28 @@ step
   goto 47,76.4 r 20 map 1432 -- Follow the tunnel into Loch Modan
 
 step
-  when level<41
+  when level<46
   zone map 1418
   accept 710 npc 2921
 
 step
-  when level<41
+  when level<46
   zone map 1418
   collect 4626 quest 710.1 @20.2,46.2 map 1418 -- Kill elementals to complete: Study of the Elements
 
 step
-  when level<41
+  when level<46
   zone map 1418
   turnin 710 npc 2921
 
 step
-  when level>=41
+  when level>=46
   when complete 710
   zone map 1418
   turnin 710 npc 2921
 
 step
-  when level<43
+  when level<46
   zone map 1418
   accept 711 npc 2921
 
@@ -315,12 +315,12 @@ step
   turnin 703 npc 2817
 
 step
-  when level<43
+  when level<46
   zone map 1418
   turnin 711 npc 2921
 
 step
-  when level>=43
+  when level>=46
   when complete 711
   zone map 1418
   turnin 711 npc 2921
@@ -394,7 +394,7 @@ step
   accept 1424 npc 1443
 
 step
-  when level<44
+  when level<49
   zone map 1435
   accept 698 npc 5591
 
@@ -404,7 +404,7 @@ step
   accept 1430 npc 5591
 
 step
-  when level<44
+  when level<49
   zone map 1435
   collect 6169 quest 698.1 -- Kill Sawtooth Snappers around Stonard to complete
 
@@ -413,33 +413,33 @@ step
   collect 6175 quest 1424.1 -- Finish collecting the artifacts around the Pool of Tears
 
 step
-  when level<44
+  when level<49
   zone map 1435
   turnin 698 npc 5592
 
 step
-  when level>=44
+  when level>=49
   when complete 698
   zone map 1435
   turnin 698 npc 5592
 
 step
-  when level<46
+  when level<49
   zone map 1435
   accept 699 npc 5592
 
 step
-  when level<46
+  when level<49
   zone map 1435
   complete 699 @83.2,70.2 map 1435 -- Kill Sawtooth Crocolisks to complete
 
 step
-  when level<46
+  when level<49
   zone map 1435
   turnin 699 npc 5592
 
 step
-  when level>=46
+  when level>=49
   when complete 699
   zone map 1435
   turnin 699 npc 5592
@@ -455,12 +455,12 @@ step
   turnin 1422 npc 5593
 
 step
-  when level<47
+  when level<49
   zone map 1435
   accept 1426 npc 5593
 
 step
-  when level<47
+  when level<49
   zone map 1435
   kill 747 quest 1426.1 -- Kill the nearby murlocs to complete
   kill 750 quest 1426.2
@@ -472,18 +472,18 @@ step
   collect 6184 quest 1430.1 @95,58 map 1435 -- Kill Monstrous Crawlers on the east coast for 10 legs
 
 step
-  when level<47
+  when level<49
   zone map 1435
   turnin 1426 npc 5593
 
 step
-  when level>=47
+  when level>=49
   when complete 1426
   zone map 1435
   turnin 1426 npc 5593
 
 step
-  when level<47
+  when level<49
   zone map 1435
   accept 1427 npc 5593
 
@@ -562,7 +562,7 @@ step
   accept 617 npc 2494
 
 step
-  when level<45
+  when level<48
   zone map 1434
   accept 606 npc 2501
 
@@ -572,7 +572,7 @@ step
   accept 2872 npc 2501
 
 step
-  when level<45
+  when level<49
   zone map 1434
   accept 595 npc 2490
 
@@ -582,7 +582,7 @@ step
   turnin 595 object 2083
 
 step
-  when level<45
+  when level<49
   zone map 1434
   accept 597 object 2083
 
@@ -592,17 +592,17 @@ step
   collect 4029 quest 617.1 @27.2,63 map 1434 -- Kill naga to complete
 
 step
-  when level<45
+  when level<48
   zone map 1434
   collect 3919 quest 606.1 @33.2,65.8 map 1434 -- Kill gorillas to complete
 
 step
-  when level<45
+  when level<48
   zone map 1434
   turnin 606 npc 2502
 
 step
-  when level>=45
+  when level>=48
   when complete 606
   zone map 1434
   turnin 606 npc 2502
@@ -619,7 +619,7 @@ step
   turnin 617 npc 2494
 
 step
-  when level<45
+  when level<48
   zone map 1434
   accept 607 npc 2502
 
@@ -629,7 +629,7 @@ step
   turnin 597 npc 2490
 
 step
-  when level<45
+  when level<49
   zone map 1434
   accept 599 npc 2490
 
@@ -649,7 +649,7 @@ step
   turnin 599 npc 2487
 
 step
-  when level<47
+  when level<49
   zone map 1434
   accept 604 npc 2487
 
@@ -664,17 +664,17 @@ step
   accept 576 npc 2493
 
 step
-  when level<47
+  when level<49
   zone map 1434
   collect 3920 quest 604.2 @27.7,83.1 map 1434 -- Get the charts
 
 step
-  when level<47
+  when level<49
   zone map 1434
   collect 3921 quest 604.3 -- Get the orders
 
 step
-  when level<47
+  when level<49
   zone map 1434
   kill 1563 quest 604.1 -- Kill the Swashbucklers to complete
 
@@ -692,12 +692,12 @@ step
   hearth "Booty Bay"
 
 step
-  when level<47
+  when level<49
   zone map 1434
   turnin 604 npc 2487
 
 step
-  when level>=47
+  when level>=49
   when complete 604
   zone map 1434
   turnin 604 npc 2487
@@ -758,7 +758,7 @@ step
   goto 23,9 r 20 map 1434 -- A group is recommended
 
 step
-  when level<45
+  when level<50
   zone map 1434
   collect 3904 quest 584.1 -- Find and kill Gan'zulah and Nezzliok
   collect 3905 quest 584.2
@@ -797,18 +797,18 @@ step
   turnin 572 npc 2465
 
 step
-  when level<45
+  when level<50
   zone map 1434
   turnin 584 object 2076
 
 step
-  when level>=45
+  when level>=50
   when complete 584
   zone map 1434
   turnin 584 object 2076
 
 step
-  when level<44
+  when level<49
   zone map 1434
   accept 585 object 2076
 
@@ -823,17 +823,17 @@ step
   accept 598 npc 2519
 
 step
-  when level<44
+  when level<49
   zone map 1434
   collect 3907 quest 585.2 @42.2,36.1 map 1434 -- Get the trophy skull
 
 step
-  when level<44
+  when level<49
   zone map 1434
   collect 3906 quest 585.1 @46.1,32.4 map 1434 -- Get the trophy skull
 
 step
-  when level<44
+  when level<49
   zone map 1434
   collect 3908 quest 585.3 @47.6,39.5 map 1434 -- Get the trophy skull
 
@@ -872,12 +872,12 @@ step
   turnin 598 npc 2519
 
 step
-  when level<44
+  when level<49
   zone map 1434
   turnin 585 object 2076
 
 step
-  when level>=44
+  when level>=49
   when complete 585
   zone map 1434
   turnin 585 object 2076
@@ -1031,21 +1031,21 @@ step
 
 step
   along until q94973
-  accept 94973 "Krol'dok Moulding" optional -- If you looted a Krol'dok Moulding, accept
+  accept 94973 item 267137 optional -- If you looted a Krol'dok Moulding, accept
 
 step
   when onquest 94973
   label q94973
-  turnin 94973 "Krol'dok Moulding"
+  turnin 94973
 
 step
   along until q94974
-  accept 94974 "Key Ingredients" optional -- Then accept from Kreza Darkthorn
+  accept 94974 optional -- Then accept from Kreza Darkthorn
 
 step
   when onquest 94974
   label q94974
-  turnin 94974 "Key Ingredients"
+  turnin 94974
 
 step
   label q94968
@@ -1055,7 +1055,7 @@ step
   when level<47
   label q95056
   zone map 1418
-  complete 782 @62,72 map 1418 -- *Find* and kill Boss Tho'grun
+  collect 4640 quest 782.1 @12.6,75.5 map 1418 -- *Find* and kill Boss Tho'grun
 
 step
   when level<47
@@ -1264,7 +1264,7 @@ step
   accept 1707 npc 7408
 
 step
-  when level<50
+  when level<57
   zone map 1446
   accept 992 npc 7724
 
@@ -1451,17 +1451,17 @@ step
   accept 2987 npc 8021
 
 step
-  when level<46
+  when level<57
   zone map 1444
   accept 2862 npc 7875
 
 step
-  when level<50
+  when level<52
   zone map 1444
   accept 2822 npc 7854
 
 step
-  when level<47
+  when level<48
   zone map 1444
   accept 2975 npc 7777
 
@@ -1475,49 +1475,49 @@ step
   accept 3380 npc 8115
 
 step
-  when level<46
+  when level<57
   zone map 1444
   collect 9237 quest 2862.1 @76,54 map 1444 -- Kill Woodpaw gnolls
 
 step
-  when level<46
+  when level<57
   zone map 1444
   turnin 2862 npc 7875
 
 step
-  when level>=46
+  when level>=57
   when complete 2862
   zone map 1444
   turnin 2862 npc 7875
 
 step
-  when level<47
+  when level<57
   zone map 1444
   accept 2863 npc 7875
 
 step
-  when level<47
+  when level<57
   zone map 1444
   kill 5258 quest 2863.1 @71.6,55.2 map 1444 -- Kill all the leaders before the time runs out
 
 step
-  when level<47
+  when level<57
   zone map 1444
   turnin 2863 npc 7875
 
 step
-  when level>=47
+  when level>=57
   when complete 2863
   zone map 1444
   turnin 2863 npc 7875
 
 step
-  when level<47
+  when level<57
   zone map 1444
   accept 2902 npc 7875
 
 step
-  when level<47
+  when level<48
   zone map 1444
   complete 2975 @75,36 map 1444 -- Kill ogres to complete
 
@@ -1531,7 +1531,7 @@ step
   goto 75.1,29.8 r 20 map 1444 -- *Find* and take the Gordunni Scroll
 
 step
-  when level<47
+  when level<51
   accept 2978 item 9370
 
 step
@@ -1545,17 +1545,17 @@ step
   turnin 2902 object 142195
 
 step
-  when level<47
+  when level<57
   zone map 1444
   accept 2903 object 142195
 
 step
-  when level<47
+  when level<48
   zone map 1444
   turnin 2975 npc 7777
 
 step
-  when level>=47
+  when level>=48
   when complete 2975
   zone map 1444
   turnin 2975 npc 7777
@@ -1571,7 +1571,7 @@ step
   turnin 2978 npc 7777
 
 step
-  when level<50
+  when level<51
   zone map 1444
   accept 2979 npc 7777
 
@@ -1592,12 +1592,12 @@ step
   turnin 2903 npc 7875
 
 step
-  when level<49
+  when level<57
   zone map 1444
   accept 7730 npc 7875
 
 step
-  when level<51
+  when level<57
   zone map 1444
   accept 7731 npc 7875
 
@@ -1618,12 +1618,12 @@ step
   accept 2974 npc 4544
 
 step
-  when level<51
+  when level<57
   zone map 1444
   complete 7731 @75,62.6 map 1444 -- *Find* and kill Stinglasher
 
 step
-  when level<49
+  when level<57
   zone map 1444
   collect 18961 quest 7730.1 @74,62 map 1444 -- Kill Zukk'ash to complete
 
@@ -1635,12 +1635,12 @@ step
   kill 5234 quest 2980.3 @59.4,62.8 map 1444
 
 step
-  when level<50
+  when level<51
   zone map 1444
   collect 9371 quest 2979.1 @59.2,73.6 map 1444 -- Kill the ogre mage-lord to complete
 
 step
-  when level<50
+  when level<52
   zone map 1444
   collect 8973 quest 2822.1 @55,56 map 1444 -- Go here and kill Rage Scar Yetis
 
@@ -1658,40 +1658,40 @@ step
   collect 9460 quest 2974.1 @68.8,47 map 1444 -- Kill the Grimtotem at the Grimtotem camp just west of Camp Mojache t…
 
 step
-  when level<49
+  when level<57
   zone map 1444
   turnin 7730 npc 7875
 
 step
-  when level>=49
+  when level>=57
   when complete 7730
   zone map 1444
   turnin 7730 npc 7875
 
 step
-  when level<50
+  when level<52
   zone map 1444
   turnin 2822 npc 7854
 
 step
-  when level>=50
+  when level>=52
   when complete 2822
   zone map 1444
   turnin 2822 npc 7854
 
 step
-  when level<51
+  when level<57
   zone map 1444
   turnin 7731 npc 7875
 
 step
-  when level>=51
+  when level>=57
   when complete 7731
   zone map 1444
   turnin 7731 npc 7875
 
 step
-  when level<52
+  when level<57
   zone map 1444
   accept 7732 npc 7875
 
@@ -1712,12 +1712,12 @@ step
   turnin 2980 npc 7777
 
 step
-  when level<50
+  when level<51
   zone map 1444
   turnin 2979 npc 7777
 
 step
-  when level>=50
+  when level>=51
   when complete 2979
   zone map 1444
   turnin 2979 npc 7777
@@ -1754,7 +1754,7 @@ step
   turnin 3520 npc 8579 -- [Heads-up] Hearth to Gadgetzan soon — keep your Hearthstone
 
 step
-  when level<50
+  when level<57
   zone map 1446
   collect 8585 quest 992.1 @39,30 map 1446 -- On the way to Zul'Farrak, click the surveying equipment to fill it
 
@@ -1766,18 +1766,18 @@ step
   hearth "Gadgetzan"
 
 step
-  when level<50
+  when level<57
   zone map 1446
   turnin 992 npc 7724
 
 step
-  when level>=50
+  when level>=57
   when complete 992
   zone map 1446
   turnin 992 npc 7724
 
 step
-  when level<51
+  when level<57
   zone map 1446
   accept 82 npc 7724
 

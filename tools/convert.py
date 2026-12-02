@@ -34,6 +34,55 @@ QLV = {int(a): int(b) for a, b in re.findall(r'\[(\d+)\]=(\d+)', re.search(r'G\.
 KEEP = {int(a) for a in re.findall(r'\[(\d+)\]=true', re.search(r'G\.KEEP = \{(.*?)\}\n', auto, re.S).group(1))}
 CLEAN = [(int(q), int(l)) for q, l in re.findall(r'\{q = (\d+), lvl = (\d+)', auto)]
 
+def _base_gate(qid):
+    if qid in KEEP or qid not in QLV:
+        return None
+    n = QLV[qid] + MARGIN
+    return n if n <= 60 else None  # past the level cap the rule never leaves a quest out
+
+
+# The level rule leaves out a quest the player has outlevelled, but not one that a later quest of the route needs
+# (game data chains): "The Gordunni Scroll" stays while "Dark Ceremony" and "The Gordunni Orb" are still taken.
+ROUTE_ACCEPTS = set()
+for _p in glob.glob(SRC + '/0[5-9]_*_en.lua'):
+    ROUTE_ACCEPTS |= {int(x) for x in re.findall(r'\[QA(\d+)', open(_p, encoding='utf-8').read())}
+_DEPS = collections.defaultdict(set)
+
+
+def _fill_deps():
+    from psdata import DB as _DB
+    _d = _DB()
+    for y in ROUTE_ACCEPTS:
+        r = _d.quest(y)
+        seen, todo = set(), list((r['pre'] + r['preAll']) if r else [])
+        while todo:
+            x = todo.pop()
+            if x in seen:
+                continue
+            seen.add(x)
+            _DEPS[x].add(y)
+            rx = _d.quest(x)
+            if rx:
+                todo += rx['pre'] + rx['preAll']
+
+
+_GATE = {}
+
+
+def chain_gate(qid):
+    if not _DEPS:
+        _fill_deps()
+    if qid not in _GATE:
+        n = _base_gate(qid)
+        for y in _DEPS.get(qid, ()):
+            if n is None:
+                break
+            gy = _base_gate(y)
+            n = None if gy is None else max(n, gy)
+        _GATE[qid] = n
+    return _GATE[qid]
+
+
 TAG = re.compile(r'\[(QA|QT|QC|QS|OC|XP|GA|NX|Q|O|N|D|G|L|A|F|P|H|S|T|V|R)([^\]]*)\]')
 COORD = re.compile(r'^\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*(.*)$')
 IMPORTANT = re.compile(r'^\s*(──|==|★|\*|※|!|▶|>>)')
@@ -65,6 +114,12 @@ for _q in CI.get('race_blocked', []) if 'CI' in globals() else []:
 # level a quest asks for. (English line, Korean line), in BalCon's own notation.
 PATCHES = {
     '01_1-12_Durotar': [
+        # Game data: Razor Hill's priest trainer Tai'jin gives Hex of Weakness 5654 (5655 is Var'jun's, in Mulgore);
+        # the voidwalker quests Creature of the Void / The Binding are offered to Orcs only
+        ('[QA5655 Hex of Weakness]', ('sub', '5655', '5654')), ('[QT5655 Hex of Weakness]', ('sub', '5655', '5654')),
+        ('[QA1501 ', ('sub', '[A Warlock]', '[A Orc, Warlock]')), ('[QC1501 ', ('sub', '[A Warlock]', '[A Orc, Warlock]')),
+        ('[QT1501 ', ('sub', '[A Warlock]', '[A Orc, Warlock]')), ('[QA1504 ', ('sub', '[A Warlock]', '[A Orc, Warlock]')),
+        ('[QC1504 ', ('sub', '[A Warlock]', '[A Orc, Warlock]')), ('[QT1504 ', ('sub', '[A Warlock]', '[A Orc, Warlock]')),
         # Vile Familiars is a Warlock quest; its two hand-ins were listed for everyone
         ('[G42.6,69]Turn in [QT1485 Vile Familiars]', None),
         ('[G42.8,69.1]Turn in to the NPC next to him: [QT1499', None),
@@ -102,8 +157,8 @@ PATCHES = {
              '마을 옆 구름벌레를 사냥해서 레벨 [XP2 2]로 올리세요 (직업 퀘스트는 2레벨부터 받을 수 있습니다).'),
         ]),
         ('[QA94978', [
-            ('Grind to [XP10 level 10] (the taming quests need level 10).[A Hunter]',
-             '사냥해서 레벨 [XP10 10]으로 올리세요 (야수 길들이기는 10레벨부터 받을 수 있습니다).[A Hunter]'),
+            ('Grind to [XP10 level 10] (the class quests here need level 10).[A Hunter, Warrior, Druid, Shaman]',
+             '사냥해서 레벨 [XP10 10]으로 올리세요 (여기 직업 퀘스트는 10레벨부터 받을 수 있습니다).[A Hunter, Warrior, Druid, Shaman]'),
         ]),
         ('[QA92703', [
             ('Accept [QA92693 Standing Our Ground] (Aamelia Windfield)[G46.6,81.8Zephras Isle]',
@@ -115,6 +170,8 @@ PATCHES = {
         ]),
     ],
     '05_12-25_BalCon': [
+        # Watching the Roads needs Dalaran's Intentions (game data), a chain the guide does not do
+        ('[QA95981 ', None), ('[QC95981 ', None), ('[QT95981 ', None),
         # Orc/Troll/Undead reach this from Orgrimmar on foot: the Crossroads and Camp Taurajo flight paths and the
         # Crossroads hearth (the guide hearths there after the Ruins of Lordaeron) were only in the optional Barrens part
         ('[F Thunder Bluff]Fly to Thunder Bluff (no flight path yet', [
@@ -126,6 +183,10 @@ PATCHES = {
              '[G44.4,59 The Barrens]남쪽 큰길로 내려가며 [P 타우라조 야영지] 비행 지점을 발견하세요.[A Undead, Orc, Troll][OC]'),
         ]),
     ],
+    '08_40-50_BalCon': [
+        # Boss Tho'grun stands at Camp Cagg in the southwest (game data), not in the southeast
+        ("[G62,72 Badlands]*Find* and kill Boss Tho'grun", ('sub', '[G62,72 Badlands]', '[G12.6,75.5 Badlands]')),
+    ],
     '09_50-60_BalCon': [
         ('[QA5213 ', None),  # The Active Agent: "next run" — no later run in the guide, it would sit in the log
     ],
@@ -136,8 +197,8 @@ PATCHES = {
         ('[QC545 Dalaran Patrols]', None),
         ('[QT545 Dalaran Patrols]', None),
         ('Find the way into Dalaran along Lordamere Lake', [
-            ('[G21,80 Alterac Mountains]Go back to the walls of Dalaran and kill 6 Dalaran Summoners and 8 Enslaved Earth Elementals: [QC545 Dalaran Patrols]',
-             '[G21,80 Alterac Mountains]달라란 성벽 앞으로 돌아가 달라란 소환사 6명과 노예 바위 정령 8마리를 처치하세요: [QC545 달라란 순찰]'),
+            ('[G22.4,56.6 Alterac Mountains]Go to the east side of Dalaran\'s walls and kill 6 Dalaran Summoners and 8 Enslaved Earth Elementals: [QC545 Dalaran Patrols]',
+             '[G22.4,56.6 Alterac Mountains]달라란 성벽 동쪽으로 가서 달라란 소환사 6명과 노예 바위 정령 8마리를 처치하세요: [QC545 달라란 순찰]'),
             ('[G61.6,20.8 Hillsbrad Foothills]Back in Tarren Mill, turn in [QT545 Dalaran Patrols] — Dungeon chain (Dalaran)',
              '[G61.6,20.8 Hillsbrad Foothills]타렌 밀로 돌아가 퀘스트 완료: [QT545 달라란 순찰] — ◆던전 연계(달라란)'),
             ('[G61.6,20.8 Hillsbrad Foothills]Then accept [QA92434 Blood in the Streets] — Dungeon prereq (Dalaran)',
@@ -461,6 +522,11 @@ class Guide:
                     del en[at], ko[at]
                     report['lines taken out'] += 1
                     continue
+                if isinstance(lines, tuple):  # ('sub', old, new): the same text change in both languages
+                    _, a, b = lines
+                    en[at], ko[at] = en[at].replace(a, b), ko[at].replace(a, b)
+                    report['lines corrected from the game data'] += 1
+                    continue
                 en[at:at] = [a for a, _ in lines]
                 ko[at:at] = [b for _, b in lines]
                 report['lines added for the official quest order'] += len(lines)
@@ -517,10 +583,9 @@ class Guide:
         return (self.cur_map, x, y)
 
     def gate(self, qid):
-        if not self.autoskip or qid in KEEP or qid not in QLV:
+        if not self.autoskip:
             return None
-        n = QLV[qid] + MARGIN
-        return n if n <= 60 else None  # past the level cap the rule never leaves a quest out
+        return chain_gate(qid)
 
     def emit(self, step, holding=True, block=None):
         """block: the level of the "before level N" stretch the step belongs to, or None."""

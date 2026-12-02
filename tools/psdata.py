@@ -2,6 +2,11 @@
 import re, glob, collections, math
 
 P = '/home/claude/polestar'
+try:
+    import json as _json, os as _os
+    QDATA = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'ci_data.json'))).get('qdata', {})
+except (OSError, ValueError):
+    QDATA = {}
 
 
 def _records(path):
@@ -56,6 +61,25 @@ class DB:
 
     def quest(self, id):
         r = self._get('q', id)
+        g = QDATA.get(str(id)) if id is not None else None
+        if not r and g:  # a quest only the game data (QuestieDB Forever) knows
+            return dict(title=g['name'], level=g['lvl'], min=g['min'], start=g['start']['npc'] + [-o for o in g['start']['object']],
+                        finish=g['finish']['npc'] + [-o for o in g['finish']['object']],
+                        startItem=(g['start']['item'] or [None])[0], objs=[], zone=None, pre=list(g['any']), preAll=list(g['all']),
+                        races=g['races'], classes=g['classes'], excl=g['excl'], max=g['max'])
+        if not r:
+            return None
+        out = self._quest(r)
+        if g:  # prerequisites, levels and who may take it: the game data wins over the old addon tables
+            out.update(pre=list(g['any']), preAll=list(g['all']), min=g['min'] or out['min'], races=g['races'],
+                       classes=g['classes'], excl=g['excl'], max=g['max'])
+            if not out['start']:
+                out['start'] = g['start']['npc'] + [-o for o in g['start']['object']]
+            if not out['finish']:
+                out['finish'] = g['finish']['npc'] + [-o for o in g['finish']['object']]
+        return out
+
+    def _quest(self, r):
         if not r:
             return None
         r = r + [None] * (20 - len(r))

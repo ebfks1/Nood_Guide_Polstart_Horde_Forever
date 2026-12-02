@@ -16,11 +16,11 @@ step
 
 step
   zone map 1413
-  goto 49,93 r 20 map 1413 -- Follow the road south to the Razorfen Downs entrance at the southern…
+  accept 6626 npc 12866
 
 step
   zone map 1413
-  accept 6626 npc 12866
+  goto 49,93 r 20 map 1413 -- Follow the road south to the Razorfen Downs entrance at the southern…
 
 step
   zone map 1413

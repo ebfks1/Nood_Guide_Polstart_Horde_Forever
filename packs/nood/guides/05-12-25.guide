@@ -99,13 +99,12 @@ step
 
 step
   when level<13
-  when level<16
+  when level<19
   zone map 1413
   accept 844 npc 3338
 
 step
   when level<13
-  when level<17
   zone map 1413
   accept 869 npc 3464
 
@@ -116,7 +115,7 @@ step
 
 step
   when level<13
-  when level<16
+  when level<19
   zone map 1413
   collect 5087 quest 844.1 -- Don't finish Raptor Thieves in one go; work on it whenever you're ar…
 
@@ -128,13 +127,12 @@ step
 
 step
   when level<13
-  when level<17
+  when level<19
   zone map 1413
   accept 845 npc 3338
 
 step
   when level<13
-  when level<20
   zone map 1413
   accept 850 npc 3389
 
@@ -156,7 +154,6 @@ step
 
 step
   when level<13
-  when level<20
   zone map 1413
   collect 5022 quest 850.1 @42.8,23.4 map 1413 -- Kill Barak Kodobane
 
@@ -173,7 +170,7 @@ step
 
 step
   when level<13
-  when level<17
+  when level<19
   zone map 1413
   collect 5086 quest 845.1
 
@@ -202,7 +199,6 @@ step
 
 step
   when level<13
-  when level<17
   zone map 1413
   collect 5062 quest 869.1 -- Finish the raptor heads
 
@@ -532,7 +528,6 @@ step
   turnin 870 npc 3448
 
 step
-  when level<20
   zone map 1413
   accept 850 npc 3389
 
@@ -541,18 +536,10 @@ step
   accept 855 npc 3389
 
 step
-  when level<20
   zone map 1413
   collect 5022 quest 850.1 @42.8,23.4 map 1413 -- Kill Barak Kodobane
 
 step
-  when level<20
-  zone map 1413
-  turnin 850 npc 3389
-
-step
-  when level>=20
-  when complete 850
   zone map 1413
   turnin 850 npc 3389
 
@@ -930,12 +917,6 @@ step
   accept 516 npc 2121
 
 step
-  only Orc,Undead,Tauren
-  when level<24
-  zone map 1421
-  accept 95981 npc 2121
-
-step
   zone map 1421
   accept 1098 npc 1952
 
@@ -958,13 +939,6 @@ step
   kill 1973 quest 516.2
 
 step
-  only Orc,Undead,Tauren
-  when level<24
-  zone map 1421
-  kill 1888 quest 95981.1 @57,77.4 map 1421 -- Kill 8 Dalaran Conjurers and 8 Watchers south of the cave
-  kill 1889 quest 95981.2 @57,77.4 map 1421
-
-step
   along
   level 22 -- You need to be level 22
 
@@ -978,19 +952,6 @@ step
   when complete 516
   zone map 1421
   turnin 516 npc 2121
-
-step
-  only Orc,Undead,Tauren
-  when level<24
-  zone map 1421
-  turnin 95981 npc 2121
-
-step
-  only Orc,Undead,Tauren
-  when level>=24
-  when complete 95981
-  zone map 1421
-  turnin 95981 npc 2121
 
 step
   fly "Undercity" -- No flight path yet? Run there

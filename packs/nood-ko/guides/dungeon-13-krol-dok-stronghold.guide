@@ -9,27 +9,27 @@ coords era
 # Written by tools/emit_guide.py from 08_40-50_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
 step
-  accept 94975 "복수의 증표" optional -- ★ 던전 안 퀘스트 받기
-  accept 94972 "황혼의 고서" optional
-  accept 95056 "크롤독은 이제 그만!"
+  accept 94975 optional -- ★ 던전 안 퀘스트 받기
+  accept 94972 optional
+  accept 95056 "크롤독은 이제 그만!" lvl 42
 
 step
-  complete 94975 "복수의 증표" -- 황혼의 망치단 신도에게서 귀 15개를 모으세요
+  complete 94975 -- 황혼의 망치단 신도에게서 귀 15개를 모으세요
 
 step
-  complete 94972 "황혼의 고서" -- 나르구르크를 처치해 황혼의 고서를 얻으세요
+  complete 94972 -- 나르구르크를 처치해 황혼의 고서를 얻으세요
   complete 95056 "크롤독은 이제 그만!" -- 던전 퀘스트를 완수하세요
 
 step
-  accept 94968 "머그의 눈" optional -- 우두머리 머그를 처치하고 머그의 눈을 주우면 퀘스트 수락
+  accept 94968 optional -- 우두머리 머그를 처치하고 머그의 눈을 주우면 퀘스트 수락
 
 step
   when onquest 94975
-  turnin 94975 "복수의 증표"
+  turnin 94975
 
 step
   when onquest 94972
-  turnin 94972 "황혼의 고서"
+  turnin 94972
 
 step
   when onquest 95056
@@ -37,4 +37,4 @@ step
 
 step
   when onquest 94968
-  turnin 94968 "머그의 눈"
+  turnin 94968

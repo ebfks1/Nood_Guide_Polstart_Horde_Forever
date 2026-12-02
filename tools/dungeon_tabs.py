@@ -566,6 +566,28 @@ def finish(guides, log):
             log.append('%s: hand-in added for %d %s (nothing handed it in)' % (d['slug'], q, r['title']))
         earlier_tabs |= {x['quest'] for st in d['steps'] for x in st['goals'] if x['t'] == 'turnin'}
         log.append('%s: %d steps (%d prerequisite, %d pick-up)' % (d['slug'], len(d['steps']), len(pre_steps), len(acc_steps)))
+    # the run's quests given by someone standing outside (The Drowned City: Kin'weelay and Aggro'gosh in Grom'gol, where
+    # BalCon said "inside"): picked up before the way in, and not optional (an all-optional step passes at once)
+    for d in DUNGEONS:
+        steps = d['steps']
+        door = next((i for i, st in enumerate(steps) if any(x['t'] == 'goto' for x in st['goals'])), None)
+        if door is None:
+            continue
+        worked = {x['quest'] for st in steps[door:] for x in st['goals'] if x['t'] in WORK_T and x.get('quest')}
+        moved = []
+        for st in steps[door + 1:]:
+            if any(x['t'] == 'level' for x in st['goals']):
+                break  # past "level 33" (Scarlet Monastery Library): a pick-up there waits for that level
+            keep = []
+            for x in st['goals']:
+                if x['t'] == 'accept' and x.get('quest') in worked and _outdoor_giver(x):
+                    moved.append(dict(x, optional=None))
+                else:
+                    keep.append(x)
+            st['goals'] = keep
+        if moved:
+            d['steps'] = [st for st in steps[:door]] + [{'goals': moved}] + [st for st in steps[door:] if st['goals']]
+            log.append('%s: %s picked up before the way in (their givers stand outside)' % (d['slug'], [x['quest'] for x in moved]))
     # an inside pick-up the route can't unlock (Krol'dok: "Tome of Twilight" wants a long Forever chain the guide
     # never does) stays optional, or the tab would wait for it forever
     for d in DUNGEONS:

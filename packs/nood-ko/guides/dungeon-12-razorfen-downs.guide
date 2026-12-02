@@ -16,11 +16,11 @@ step
 
 step
   zone map 1413
-  goto 49,93 r 20 map 1413 -- 남쪽 길을 따라 불모의 땅 남쪽 끝 가시덩굴 구릉 입구로 가세요
+  accept 6626 npc 12866
 
 step
   zone map 1413
-  accept 6626 npc 12866
+  goto 49,93 r 20 map 1413 -- 남쪽 길을 따라 불모의 땅 남쪽 끝 가시덩굴 구릉 입구로 가세요
 
 step
   zone map 1413

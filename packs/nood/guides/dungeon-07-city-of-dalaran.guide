@@ -45,7 +45,8 @@ step
 
 step
   zone map 1416
-  complete 545 @21,80 map 1416 -- Go back to the walls of Dalaran and kill 6 Dalaran Summoners and 8 E…
+  kill 2358 quest 545.1 @22.4,56.6 map 1416 -- Go to the east side of Dalaran's walls and kill 6 Dalaran Summoners…
+  kill 2359 quest 545.2 @22.4,56.6 map 1416
 
 step
   zone map 1424

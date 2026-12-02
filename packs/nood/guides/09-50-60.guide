@@ -168,7 +168,7 @@ step
   collect 8428 quest 2605.1 -- Collect the Laden Dew
 
 step
-  when level<51
+  when level<57
   zone map 1446
   complete 82 @36,50 map 1446 -- Kill Centipaar to complete
 
@@ -233,18 +233,18 @@ step
   turnin 3362 npc 7876
 
 step
-  when level<51
+  when level<57
   zone map 1446
   turnin 82 npc 5594
 
 step
-  when level>=51
+  when level>=57
   when complete 82
   zone map 1446
   turnin 82 npc 5594
 
 step
-  when level<52
+  when level<57
   zone map 1446
   accept 10 npc 7724
 
@@ -261,23 +261,23 @@ step
   goto 55,69 r 20 map 1446 -- Go down the spiral and enter the second tunnel heading north here
 
 step
-  when level<52
+  when level<57
   zone map 1446
   complete 10 @55,71 map 1446 -- At the first fork in the tunnel go right and pass the round room
 
 step
-  when level<52
+  when level<57
   zone map 1446
   turnin 10 npc 7724
 
 step
-  when level>=52
+  when level>=57
   when complete 10
   zone map 1446
   turnin 10 npc 7724
 
 step
-  when level<52
+  when level<57
   zone map 1446
   accept 110 npc 7724
 
@@ -287,7 +287,7 @@ step
   turnin 110 npc 5594
 
 step
-  when level<52
+  when level<57
   zone map 1446
   accept 113 npc 5594
 
@@ -297,7 +297,7 @@ step
   turnin 113 npc 7724
 
 step
-  when level<52
+  when level<57
   zone map 1446
   accept 32 npc 7724
 
@@ -455,7 +455,7 @@ step
   goto 3,61 r 20 map 1418 -- At the far southwest corner here
 
 step
-  when level<52
+  when level<56
   zone map 1427
   accept 3441 npc 8479
 
@@ -465,7 +465,7 @@ step
   turnin 3441 npc 8479
 
 step
-  when level<52
+  when level<56
   zone map 1427
   accept 3442 npc 8479
 
@@ -519,12 +519,12 @@ step
   kill 5854 quest 7723.1 @37.2,45.1 map 1427 -- Kill golems to complete
 
 step
-  when level<52
+  when level<56
   zone map 1427
   collect 10511 quest 3442.2 @37.2,45.1 map 1427 -- Finish collecting the golem oil
 
 step
-  when level<52
+  when level<56
   zone map 1427
   collect 10509 quest 3442.1 @57,46 map 1427 -- Kill elementals to complete
 
@@ -570,18 +570,18 @@ step
   goto 40,54 r 20 map 1427 -- Go up the ramp again, but this time pass the Slag Pit entrance
 
 step
-  when level<52
+  when level<56
   zone map 1427
   turnin 3442 npc 8479
 
 step
-  when level>=52
+  when level>=56
   when complete 3442
   zone map 1427
   turnin 3442 npc 8479
 
 step
-  when level<52
+  when level<56
   zone map 1427
   accept 3443 npc 8479
 
@@ -651,44 +651,44 @@ step
   collect 18960 quest 7728.2 -- Kill Dark Iron Lookouts to get it: STOLEN
 
 step
-  when level<52
+  when level<56
   zone map 1427
   collect 10551 quest 3443.1 -- Kill Steamsmiths and Slavers to complete
 
 step
-  when level<52
+  when level<56
   zone map 1427
   turnin 3443 npc 8479
 
 step
-  when level>=52
+  when level>=56
   when complete 3443
   zone map 1427
   turnin 3443 npc 8479
 
 step
-  when level<54
+  when level<56
   zone map 1427
   accept 3452 npc 8479
 
 step
-  when level<54
+  when level<56
   zone map 1427
   collect 10552 quest 3452.1 -- Kill the Twilight's Hammer to complete
 
 step
-  when level<54
+  when level<56
   zone map 1427
   turnin 3452 npc 8479
 
 step
-  when level>=54
+  when level>=56
   when complete 3452
   zone map 1427
   turnin 3452 npc 8479
 
 step
-  when level<54
+  when level<56
   zone map 1427
   accept 3453 npc 8479
 
@@ -698,7 +698,7 @@ step
   turnin 3453 npc 8479
 
 step
-  when level<54
+  when level<56
   zone map 1427
   accept 3454 npc 8479
 
@@ -708,7 +708,7 @@ step
   turnin 3454 object 149047
 
 step
-  when level<54
+  when level<56
   zone map 1427
   accept 3462 npc 8479
 
@@ -859,7 +859,7 @@ step
   goto 27,57 r 20 map 1446 -- Head southwest toward this spot
 
 step
-  when level<57
+  when level<60
   zone map 1449
   accept 4290 npc 9619
 
@@ -881,23 +881,23 @@ step
   accept 3845 object 161504
 
 step
-  when level<57
+  when level<60
   zone map 1449
   collect 11504 quest 4290.1 @68.6,56.7 map 1449 -- Click a threshadon carcass to get a chunk
 
 step
-  when level<57
+  when level<60
   zone map 1449
   turnin 4290 npc 9619
 
 step
-  when level>=57
+  when level>=60
   when complete 4290
   zone map 1449
   turnin 4290 npc 9619
 
 step
-  when level<57
+  when level<60
   zone map 1449
   accept 4291 npc 9619
 
@@ -906,17 +906,17 @@ step
   goto 67,73 r 20 map 1449
 
 step
-  when level<57
+  when level<60
   zone map 1449
   collect 11509 quest 4291.1 -- kill all the dinosaurs around the eggs and stay there
 
 step
-  when level<57
+  when level<60
   zone map 1449
   turnin 4291 npc 9619
 
 step
-  when level>=57
+  when level>=60
   when complete 4291
   zone map 1449
   turnin 4291 npc 9619
@@ -1191,7 +1191,7 @@ step
   turnin 3504 npc 8576
 
 step
-  when level<57
+  when level<60
   zone map 1447
   accept 3505 npc 8576
 
@@ -1222,7 +1222,7 @@ step
   collect 10718 quest 3601.4
 
 step
-  when level<57
+  when level<60
   zone map 1447
   kill 6199 quest 3505.1 @57,30.6 map 1447
   kill 6198 quest 3505.2 @57,30.6 map 1447
@@ -1232,12 +1232,12 @@ step
   goto 59,31 r 20 map 1447 -- Go to the stone structure and click the altar
 
 step
-  when level<57
+  when level<60
   zone map 1447
   turnin 3505 object 151286
 
 step
-  when level>=57
+  when level>=60
   when complete 3505
   zone map 1447
   turnin 3505 object 151286
@@ -1885,21 +1885,21 @@ step
   turnin 5601 npc 10926
 
 step
-  when level<59
+  when level<60
   zone map 1423
   accept 5149 npc 10926
 
 step
-  when level<59
+  when level<60
   complete 5149 -- Now you need the three parts of Pamela's doll
 
 step
-  when level<59
+  when level<60
   zone map 1423
   turnin 5149 npc 10926
 
 step
-  when level>=59
+  when level>=60
   when complete 5149
   zone map 1423
   turnin 5149 npc 10926

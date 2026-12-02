@@ -248,12 +248,12 @@ step
   turnin 676 npc 2771
 
 step
-  when level<36
+  when level<42
   zone map 1417
   accept 677 npc 2771
 
 step
-  when level<38
+  when level<41
   zone map 1417
   accept 655 npc 2792
 
@@ -263,44 +263,44 @@ step
   turnin 655 npc 2706
 
 step
-  when level<38
+  when level<41
   zone map 1417
   accept 672 npc 2706
 
 step
-  when level<36
+  when level<42
   zone map 1417
   complete 677 @67,63.4 map 1417 -- Kill trolls to complete
 
 step
-  when level<38
+  when level<41
   zone map 1417
   collect 4512 quest 672.1 -- Kill raptors on the way back to Hammerfall to finish collecting the…
 
 step
-  when level<36
+  when level<42
   zone map 1417
   turnin 677 npc 2771
 
 step
-  when level>=36
+  when level>=42
   when complete 677
   zone map 1417
   turnin 677 npc 2771
 
 step
-  when level<38
+  when level<41
   zone map 1417
   turnin 672 npc 2706
 
 step
-  when level>=38
+  when level>=41
   when complete 672
   zone map 1417
   turnin 672 npc 2706
 
 step
-  when level<38
+  when level<41
   zone map 1417
   accept 674 npc 2706
 
@@ -310,7 +310,7 @@ step
   turnin 674 npc 2792
 
 step
-  when level<38
+  when level<41
   zone map 1417
   accept 675 npc 2792
 
@@ -350,17 +350,16 @@ step
   getfp "Grom'gol"
 
 step
-  when level<38
+  when level<50
   zone map 1434
   accept 581 npc 2497
 
 step
-  when level<41
+  when level<46
   zone map 1434
   accept 596 npc 2519
 
 step
-  when level<41
   zone map 1434
   accept 629 npc 2519
 
@@ -406,7 +405,7 @@ step
   turnin 185 npc 717
 
 step
-  when level<37
+  when level<41
   zone map 1434
   accept 186 npc 717
 
@@ -415,17 +414,17 @@ step
   turnin 190 npc 718
 
 step
-  when level<37
+  when level<44
   zone map 1434
   accept 191 npc 718
 
 step
-  when level<37
+  when level<41
   zone map 1434
   kill 682 quest 186.1 @31,14.4 map 1434 -- Kill Stranglethorn Tigers to complete
 
 step
-  when level<37
+  when level<44
   zone map 1434
   kill 736 quest 191.1 -- Kill Panthers to complete
 
@@ -438,49 +437,48 @@ step
   goto 24,22 r 20 map 1434 -- Swim to this spot
 
 step
-  when level<41
   zone map 1434
   collect 4094 quest 629.1 -- If the mobs around here worry you, group up or ask for help
 
 step
-  when level<41
+  when level<46
   zone map 1434
   collect 3915 quest 596.1 @29.8,21.4 map 1434 -- Kill Bloodscalp trolls to complete
 
 step
-  when level<38
+  when level<50
   zone map 1434
   collect 3901 quest 581.1 -- The trolls elsewhere are level 36-37 and harder
 
 step
-  when level<37
+  when level<41
   zone map 1434
   turnin 186 npc 717
 
 step
-  when level>=37
+  when level>=41
   when complete 186
   zone map 1434
   turnin 186 npc 717
 
 step
-  when level<39
+  when level<41
   zone map 1434
   accept 187 npc 717
 
 step
-  when level<37
+  when level<44
   zone map 1434
   turnin 191 npc 718
 
 step
-  when level>=37
+  when level>=44
   when complete 191
   zone map 1434
   turnin 191 npc 718
 
 step
-  when level<42
+  when level<44
   zone map 1434
   accept 192 npc 718
 
@@ -489,22 +487,22 @@ step
   turnin 194 npc 715
 
 step
-  when level<40
+  when level<45
   zone map 1434
   accept 195 npc 715
 
 step
-  when level<39
+  when level<41
   zone map 1434
   kill 1085 quest 187.1 @33,19 map 1434 -- Kill Elder Stranglethorn Tigers
 
 step
-  when level<39
+  when level<41
   zone map 1434
   turnin 187 npc 717
 
 step
-  when level>=39
+  when level>=41
   when complete 187
   zone map 1434
   turnin 187 npc 717
@@ -515,17 +513,17 @@ step
   accept 188 npc 717
 
 step
-  when level<40
+  when level<45
   zone map 1434
   kill 686 quest 195.1 @32.2,22.8 map 1434 -- Kill Lashtail Raptors to complete
 
 step
-  when level<40
+  when level<45
   zone map 1434
   turnin 195 npc 715
 
 step
-  when level>=40
+  when level>=45
   when complete 195
   zone map 1434
   turnin 195 npc 715
@@ -536,40 +534,33 @@ step
   accept 196 npc 715
 
 step
-  when level<38
+  when level<50
   zone map 1434
   turnin 581 npc 2497
 
 step
-  when level>=38
+  when level>=50
   when complete 581
   zone map 1434
   turnin 581 npc 2497
 
 step
-  when level<41
   zone map 1434
   turnin 629 npc 2519
 
 step
-  when level>=41
-  when complete 629
-  zone map 1434
-  turnin 629 npc 2519
-
-step
-  when level<41
+  when level<46
   zone map 1434
   turnin 596 npc 2519
 
 step
-  when level>=41
+  when level>=46
   when complete 596
   zone map 1434
   turnin 596 npc 2519
 
 step
-  when level<41
+  when level<50
   zone map 1434
   accept 582 npc 2497
 
@@ -612,7 +603,7 @@ step
   accept 5501 npc 11438
 
 step
-  when level<37
+  when level<42
   zone map 1443
   accept 5741 npc 11863
 
@@ -771,7 +762,7 @@ step
   goto 56,29 r 20 map 1443 -- Go to Thunder Axe Fortress and enter through the front gate
 
 step
-  when level<37
+  when level<42
   zone map 1443
   collect 15750 quest 5741.1 @55,30 map 1443 -- Put the "Burning Gem" from your bags on your action bar
 
@@ -790,12 +781,12 @@ step
   accept 1480 item 20310 optional -- If a *Demon Hide* drops, click it in your bags to accept
 
 step
-  when level<37
+  when level<42
   zone map 1443
   turnin 5741 npc 11863
 
 step
-  when level>=37
+  when level>=42
   when complete 5741
   zone map 1443
   turnin 5741 npc 11863
@@ -979,12 +970,12 @@ step
   getfp "Booty Bay"
 
 step
-  when level<39
+  when level<45
   zone map 1434
   accept 605 npc 2498
 
 step
-  when level<39
+  when level<46
   zone map 1434
   accept 189 npc 737
 
@@ -997,7 +988,7 @@ step
   fly "Grom'gol"
 
 step
-  when level<42
+  when level<45
   zone map 1434
   accept 570 npc 2465
 
@@ -1011,28 +1002,28 @@ step
   accept 95748 npc 2519
 
 step
-  when level<42
+  when level<44
   zone map 1434
   kill 684 quest 192.1 @39.8,36.8 map 1434 -- Kill Shadowmaw Panthers and Tigresses to complete
 
 step
-  when level<42
+  when level<45
   zone map 1434
   collect 3838 quest 570.1 -- Collect the Shadowmaw Claws and the Pristine Tigress Fang there too
   collect 3839 quest 570.2
 
 step
-  when level<39
+  when level<45
   zone map 1434
   collect 3918 quest 605.1 @24,16 map 1434 -- Kill basilisks to complete
 
 step
-  when level<39
+  when level<46
   zone map 1434
   collect 1519 quest 189.1 @29.8,21.4 map 1434 -- Kill Bloodscalp trolls to finish collecting the ears
 
 step
-  when level<41
+  when level<50
   zone map 1434
   complete 582 @21.4,11.4 map 1434 -- Kill trolls to complete
 
@@ -1057,12 +1048,12 @@ step
   turnin 188 npc 717
 
 step
-  when level<42
+  when level<44
   zone map 1434
   turnin 192 npc 718
 
 step
-  when level>=42
+  when level>=44
   when complete 192
   zone map 1434
   turnin 192 npc 718
@@ -1083,18 +1074,18 @@ step
   kill 686 quest 568.1 @32.2,22.8 map 1434 -- Finish it around Grom'gol
 
 step
-  when level<41
+  when level<50
   zone map 1434
   turnin 582 npc 2497
 
 step
-  when level>=41
+  when level>=50
   when complete 582
   zone map 1434
   turnin 582 npc 2497
 
 step
-  when level<45
+  when level<50
   zone map 1434
   accept 584 npc 2497
 
@@ -1110,12 +1101,12 @@ step
   turnin 568 npc 2464
 
 step
-  when level<42
+  when level<45
   zone map 1434
   turnin 570 npc 2465
 
 step
-  when level>=42
+  when level>=45
   when complete 570
   zone map 1434
   turnin 570 npc 2465
@@ -1135,7 +1126,7 @@ step
 
 step
   zone map 1434
-  accept 95773 @32.2,28.9 map 1434
+  accept 95773 npc 2464
 
 step
   zone map 1434
@@ -1151,20 +1142,20 @@ step
 
 step
   zone map 1434
-  turnin 95773 @32.2,28.9 map 1434
+  turnin 95773 npc 2464
 
 step
   label q95775
   fly "Booty Bay"
 
 step
-  when level<39
+  when level<45
   label q95776
   zone map 1434
   turnin 605 npc 2498
 
 step
-  when level>=39
+  when level>=45
   when complete 605
   zone map 1434
   turnin 605 npc 2498
@@ -1175,12 +1166,12 @@ step
   accept 600 npc 2498
 
 step
-  when level<39
+  when level<46
   zone map 1434
   turnin 189 npc 737
 
 step
-  when level>=39
+  when level>=46
   when complete 189
   zone map 1434
   turnin 189 npc 737

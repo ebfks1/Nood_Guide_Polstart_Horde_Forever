@@ -168,7 +168,7 @@ step
   collect 8428 quest 2605.1 -- 이슬샘을 획득하세요
 
 step
-  when level<51
+  when level<57
   zone map 1446
   complete 82 @36,50 map 1446 -- 센티파르들을 처치해 완수하세요
 
@@ -233,18 +233,18 @@ step
   turnin 3362 npc 7876
 
 step
-  when level<51
+  when level<57
   zone map 1446
   turnin 82 npc 5594
 
 step
-  when level>=51
+  when level>=57
   when complete 82
   zone map 1446
   turnin 82 npc 5594
 
 step
-  when level<52
+  when level<57
   zone map 1446
   accept 10 npc 7724
 
@@ -261,23 +261,23 @@ step
   goto 55,69 r 20 map 1446 -- 나선을 내려가며 북쪽을 향하는 두 번째 터널로 들어가세요
 
 step
-  when level<52
+  when level<57
   zone map 1446
   complete 10 @55,71 map 1446 -- 터널 안에서의 첫 갈림길에서는 오른쪽으로, 원형 공간을 지나쳐 가세요
 
 step
-  when level<52
+  when level<57
   zone map 1446
   turnin 10 npc 7724
 
 step
-  when level>=52
+  when level>=57
   when complete 10
   zone map 1446
   turnin 10 npc 7724
 
 step
-  when level<52
+  when level<57
   zone map 1446
   accept 110 npc 7724
 
@@ -287,7 +287,7 @@ step
   turnin 110 npc 5594
 
 step
-  when level<52
+  when level<57
   zone map 1446
   accept 113 npc 5594
 
@@ -297,7 +297,7 @@ step
   turnin 113 npc 7724
 
 step
-  when level<52
+  when level<57
   zone map 1446
   accept 32 npc 7724
 
@@ -455,7 +455,7 @@ step
   goto 3,61 r 20 map 1418 -- 지점에서 남서쪽 끝 지점에 있는
 
 step
-  when level<52
+  when level<56
   zone map 1427
   accept 3441 npc 8479
 
@@ -465,7 +465,7 @@ step
   turnin 3441 npc 8479
 
 step
-  when level<52
+  when level<56
   zone map 1427
   accept 3442 npc 8479
 
@@ -519,12 +519,12 @@ step
   kill 5854 quest 7723.1 @37.2,45.1 map 1427 -- 골렘들을 처치해 완수하세요
 
 step
-  when level<52
+  when level<56
   zone map 1427
   collect 10511 quest 3442.2 @37.2,45.1 map 1427 -- 기름 획득을 완수하세요
 
 step
-  when level<52
+  when level<56
   zone map 1427
   collect 10509 quest 3442.1 @57,46 map 1427 -- 정령들을 처치해 완수하세요
 
@@ -570,18 +570,18 @@ step
   goto 40,54 r 20 map 1427 -- 이번에도 경사로를 올라가면서 잿가루 채석장으로 들어가는 입구는 넘어가세요
 
 step
-  when level<52
+  when level<56
   zone map 1427
   turnin 3442 npc 8479
 
 step
-  when level>=52
+  when level>=56
   when complete 3442
   zone map 1427
   turnin 3442 npc 8479
 
 step
-  when level<52
+  when level<56
   zone map 1427
   accept 3443 npc 8479
 
@@ -651,44 +651,44 @@ step
   collect 18960 quest 7728.2 -- 검은무쇠단 망꾼을 처치해 획득하세요
 
 step
-  when level<52
+  when level<56
   zone map 1427
   collect 10551 quest 3443.1 -- 증기기술자와 노예상인을 처치해 완수하세요
 
 step
-  when level<52
+  when level<56
   zone map 1427
   turnin 3443 npc 8479
 
 step
-  when level>=52
+  when level>=56
   when complete 3443
   zone map 1427
   turnin 3443 npc 8479
 
 step
-  when level<54
+  when level<56
   zone map 1427
   accept 3452 npc 8479
 
 step
-  when level<54
+  when level<56
   zone map 1427
   collect 10552 quest 3452.1 -- 황혼의망치단을 처치하여 완수하세요
 
 step
-  when level<54
+  when level<56
   zone map 1427
   turnin 3452 npc 8479
 
 step
-  when level>=54
+  when level>=56
   when complete 3452
   zone map 1427
   turnin 3452 npc 8479
 
 step
-  when level<54
+  when level<56
   zone map 1427
   accept 3453 npc 8479
 
@@ -698,7 +698,7 @@ step
   turnin 3453 npc 8479
 
 step
-  when level<54
+  when level<56
   zone map 1427
   accept 3454 npc 8479
 
@@ -708,7 +708,7 @@ step
   turnin 3454 object 149047
 
 step
-  when level<54
+  when level<56
   zone map 1427
   accept 3462 npc 8479
 
@@ -859,7 +859,7 @@ step
   goto 27,57 r 20 map 1446 -- 지점을 향해 남서쪽으로 이동하세요
 
 step
-  when level<57
+  when level<60
   zone map 1449
   accept 4290 npc 9619
 
@@ -881,23 +881,23 @@ step
   accept 3845 object 161504
 
 step
-  when level<57
+  when level<60
   zone map 1449
   collect 11504 quest 4290.1 @68.6,56.7 map 1449 -- 트레샤돈 시체를 눌러 시체덩이를 획득하세요
 
 step
-  when level<57
+  when level<60
   zone map 1449
   turnin 4290 npc 9619
 
 step
-  when level>=57
+  when level>=60
   when complete 4290
   zone map 1449
   turnin 4290 npc 9619
 
 step
-  when level<57
+  when level<60
   zone map 1449
   accept 4291 npc 9619
 
@@ -906,17 +906,17 @@ step
   goto 67,73 r 20 map 1449
 
 step
-  when level<57
+  when level<60
   zone map 1449
   collect 11509 quest 4291.1 -- 알 주변에 있는 모든 공룡들을 처치하고 그 자리에 있으세요
 
 step
-  when level<57
+  when level<60
   zone map 1449
   turnin 4291 npc 9619
 
 step
-  when level>=57
+  when level>=60
   when complete 4291
   zone map 1449
   turnin 4291 npc 9619
@@ -1191,7 +1191,7 @@ step
   turnin 3504 npc 8576
 
 step
-  when level<57
+  when level<60
   zone map 1447
   accept 3505 npc 8576
 
@@ -1222,7 +1222,7 @@ step
   collect 10718 quest 3601.4
 
 step
-  when level<57
+  when level<60
   zone map 1447
   kill 6199 quest 3505.1 @57,30.6 map 1447
   kill 6198 quest 3505.2 @57,30.6 map 1447
@@ -1232,12 +1232,12 @@ step
   goto 59,31 r 20 map 1447 -- 돌 구조물로 이동하여, 제단을 클릭하세요
 
 step
-  when level<57
+  when level<60
   zone map 1447
   turnin 3505 object 151286
 
 step
-  when level>=57
+  when level>=60
   when complete 3505
   zone map 1447
   turnin 3505 object 151286
@@ -1885,21 +1885,21 @@ step
   turnin 5601 npc 10926
 
 step
-  when level<59
+  when level<60
   zone map 1423
   accept 5149 npc 10926
 
 step
-  when level<59
+  when level<60
   complete 5149 -- 이제 파멜라의 인형 세 부위를 구해야 합니다
 
 step
-  when level<59
+  when level<60
   zone map 1423
   turnin 5149 npc 10926
 
 step
-  when level>=59
+  when level>=60
   when complete 5149
   zone map 1423
   turnin 5149 npc 10926
