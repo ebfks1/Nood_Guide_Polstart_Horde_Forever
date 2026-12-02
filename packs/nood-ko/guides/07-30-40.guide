@@ -13,13 +13,6 @@ step
   hearth "Orgrimmar"
 
 step
-  fly "Thunder Bluff"
-
-step
-  zone map 1456
-  turnin 1131 npc 3441
-
-step
   fly "Thunder Bluff" -- 비행 지점이 없으면 달려가세요
 
 step
@@ -44,6 +37,128 @@ step
   label q98823
   zone map 1412
   turnin 98823 npc 259118
+
+step
+  zone map 1456
+  accept 1131 npc 3441
+
+step
+  fly "Camp Taurajo"
+
+step
+  zone map 1441
+  goto 32,22 r 20 map 1441 -- 지점에 있는 구름 승강장으로 이동하세요
+
+step
+  zone map 1441
+  accept 5151 npc 10941
+
+step
+  zone map 1441
+  collect 12946 quest 5151.1 @22.8,24.6 map 1441 -- 우리를 열고 성난 표범을 처치해 장치를 회수하세요
+
+step
+  zone map 1441
+  collect 5837 quest 1131.1 @17.8,19.8 map 1441 -- 이 근처를 돌아다니는 하이에나 무쇠이빨을 처치하세요
+
+step
+  zone map 1441
+  turnin 5151 npc 10941
+
+step
+  zone map 1441
+  goto 45.6,50.6 r 20 map 1441 -- 지점에 있는 높새바람 봉우리로 이동하세요
+
+step
+  zone map 1441
+  getfp "Freewind Post"
+
+step
+  zone map 1441
+  accept 98069 npc 4877
+
+step
+  zone map 1441
+  accept 98070 npc 4877
+
+step
+  zone map 1441
+  accept 1149 npc 2986
+
+step
+  zone map 1441
+  complete 1149
+  turnin 1149 npc 2986
+
+step
+  zone map 1441
+  accept 1150 npc 2986
+
+step
+  zone map 1441
+  kill 4100 quest 98070.1 @26.8,54.5 map 1441 -- 서쪽 마루둥지로 가는 길의 비명 하피 5마리씩 처치
+  kill 4101 quest 98070.2 @26.8,54.5 map 1441
+  kill 4104 quest 98070.3 @26.8,54.5 map 1441
+
+step
+  complete 98069 -- 같은 곳에서 도둑맞은 보급품 8개를 모으세요
+
+step
+  zone map 1441
+  collect 5843 quest 1150.1 @26.5,55.5 map 1441 -- 같은 하피 야영지에서 그렌카 블러드스크리치를 불러내 처치하고 그렌카의 발톱을 얻으세요
+
+step
+  zone map 1441
+  goto 12,32 r 20 map 1441 -- 지점의 마루둥지로 이동하세요
+
+step
+  when level<33
+  zone map 1441
+  accept 4770 npc 10427
+
+step
+  when level<33
+  complete 4770 -- 단순한 호위 퀘스트입니다
+
+step
+  when onquest 4770
+  zone map 1441
+  turnin 4770 npc 10428
+
+step
+  zone map 1441
+  turnin 98069 npc 4877
+
+step
+  zone map 1441
+  turnin 98070 npc 4877
+
+step
+  zone map 1441
+  turnin 1150 npc 2986
+
+step
+  zone map 1441
+  accept 1151 npc 2986
+
+step
+  zone map 1441
+  collect 5844 quest 1151.1 @17.1,38.1 map 1441 -- 높새바람 서쪽을 돌아다니는 바위 정령 강타자 록알림을 찾아 록알림의 조각을 얻으세요
+
+step
+  zone map 1441
+  turnin 1151 npc 2986
+
+step
+  zone map 1441
+  accept 1152 npc 2986
+
+step
+  fly "Thunder Bluff"
+
+step
+  zone map 1456
+  turnin 1131 npc 3441
 
 step
   fly "Ratchet" -- 비행 지점이 없으면 달려가세요

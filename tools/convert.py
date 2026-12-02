@@ -52,6 +52,11 @@ _DEPS = collections.defaultdict(set)
 def _fill_deps():
     from psdata import DB as _DB
     _d = _DB()
+    for _stem, _items in PATCHES.items():  # the lines the converter adds take part too (Test of Endurance, 1150)
+        if _stem[:2] in ('05', '06', '07', '08', '09'):
+            for _a, _lines in _items:
+                for _l in (_lines if isinstance(_lines, list) else []):
+                    ROUTE_ACCEPTS.update(int(x) for x in re.findall(r'\[QA(\d+)', _l[0]))
     for y in ROUTE_ACCEPTS:
         r = _d.quest(y)
         seen, todo = set(), list((r['pre'] + r['preAll']) if r else [])
@@ -204,13 +209,30 @@ PATCHES = {
             ('[G61.6,20.8 Hillsbrad Foothills]Then accept [QA92434 Blood in the Streets] — Dungeon prereq (Dalaran)',
              '[G61.6,20.8 Hillsbrad Foothills]이어서 퀘스트 수락: [QA92434 Blood in the Streets] — ◆던전 선행(달라란)'),
         ]),
-        ('[G45.2,63.8 Orgrimmar][F Camp Taurajo]', [
-            ('[G45.2,63.8 Orgrimmar][F Thunder Bluff]Fly to Thunder Bluff first.[OC]',
-             '[G45.2,63.8 Orgrimmar][F 썬더 블러프]먼저 썬더 블러프로 비행하세요.[OC]'),
+        # Thousand Needles moves to the start of 30-40 (user, 12-02): Hillsbrad -> Dalaran stay together at 29-30 (the
+        # Dalaran quests need level 30), and Freewind Post is done once, with the Test of Endurance and Strength the
+        # Scarlet Monastery tab would otherwise send you back for
+        ('! Order changed: since you hearthed to Orgrimmar', None),
+        ('[G45.2,63.8 Orgrimmar][F Camp Taurajo]Fly to Camp Taurajo.', None),
+        ('[G32,22 Thousand Needles]Go to the Great Lift', None), ('[G45.6,50.6 Thousand Needles]Go to Freewind Post', None),
+        ('Discover the [P Freewind Post] flight path.', None), ('[QA98069 ', None), ('[QA98070 ', None),
+        ('[QA1149 Test of Faith]', None), ('[QT1149 Test of Faith]', None), ('Also check these spots for eggs.', None),
+        ('[QC98070 ', None), ('[QC98069 ', None), ('[G12,32 Thousand Needles]Go to the Roguefeather Den', None),
+        ('[QA4770 ', None), ('[QC4770 ', None), ('[QT4770 ', None), ('[QT98069 ', None), ('[QT98070 ', None),
+        ('[F Orgrimmar]Fly to Orgrimmar.[OC]', None),
+    ],
+    '07_30-40_BalCon': [
+        # after the Razorfen Kraul turn-ins in Thunder Bluff: Camp Taurajo -> Thousand Needles -> back to Thunder Bluff
+        # for Steelsnap -> Ratchet (Blueleaf Tubers) -> Orgrimmar, as before
+        ("[F Ratchet]Fly to Ratchet (if you don't have the flight path, run).", [
             ('[G61.5,80.9 Thunder Bluff]On the Hunter Rise, accept from Melor Stonehoof: [QA1131 Steelsnap]',
              '[G61.5,80.9 Thunder Bluff]사냥꾼의 봉우리 멜로르 스톤후프에게 퀘스트 수락: [QA1131 무쇠이빨]'),
-        ]),
-        ('[G45.6,50.6 Thousand Needles]Go to Freewind Post', [
+            ("! Thousand Needles now, after the Razorfen Kraul turn-ins: Freewind Post once, with the Tests of Faith, Endurance and Strength (the Scarlet Monastery's Test of Lore chain). (click to close)[O]",
+             '※ 가시덩굴 우리 제출을 마친 김에 지금 버섯구름 봉우리를 합니다: 높새바람 봉우리 한 번에 믿음·인내·힘의 시험까지 (붉은십자군 수도원 지식의 시험 연계). (확인했으면 눌러 닫기)[O]'),
+            ('[G46.8,50 Thunder Bluff][F Camp Taurajo]Fly to Camp Taurajo.[OC]',
+             '[G46.8,50 Thunder Bluff][F 타우라조 야영지]로 비행하세요.[OC]'),
+            ('[G32,22 Thousand Needles]Go to the Great Lift at this point.[OC]',
+             '[G32,22 Thousand Needles]지점에 있는 구름 승강장으로 이동하세요.[OC]'),
             ('[G21.4,32.6 Thousand Needles]Down the Great Lift, head west to Wizlo Bearingshiner and accept [QA5151 Hypercapacitor Gizmo]',
              '[G21.4,32.6 Thousand Needles]거대 승강기로 내려와 서쪽 위즐로 베어링샤이너에게 퀘스트 수락: [QA5151 초전도 장치]'),
             ('[G22.8,24.6 Thousand Needles]Open the cage, kill the Enraged Panther and take the gizmo: [QC5151 Hypercapacitor Gizmo]',
@@ -219,9 +241,55 @@ PATCHES = {
              '[G17.8,19.8 Thousand Needles]이 근처를 돌아다니는 하이에나 무쇠이빨을 처치하세요: [QC1131 무쇠이빨]'),
             ('[G21.4,32.6 Thousand Needles]Turn in to Wizlo: [QT5151 Hypercapacitor Gizmo]',
              '[G21.4,32.6 Thousand Needles]위즐로에게 퀘스트 완료: [QT5151 초전도 장치]'),
+            ('[G45.6,50.6 Thousand Needles]Go to Freewind Post at this point.[OC]',
+             '[G45.6,50.6 Thousand Needles]지점에 있는 높새바람 봉우리로 이동하세요.[OC]'),
+            ('Discover the [P Freewind Post] flight path.[OC]',
+             '새로운 비행 지점을 발견하세요. [P 높새바람 봉우리][OC]'),
+            ('[G46.2,51.5 Thousand Needles]Accept from Jandia: [QA98069 Stolen Freewind Supplies] (new in Forever)',
+             '[G46.2,51.5 Thousand Needles]잔디아에게 퀘스트 수락: [QA98069 도둑맞은 높새바람 보급품] (포에버 신규)'),
+            ('[G46.2,51.5 Thousand Needles]Accept from Jandia: [QA98070 Stop the Screeching] (new in Forever)',
+             '[G46.2,51.5 Thousand Needles]잔디아에게 퀘스트 수락: [QA98070 비명소리를 멈춰라] (포에버 신규)'),
+            ('[G53.9,41.5 Thousand Needles]Accept from Dorn Plainstalker: [QA1149 Test of Faith]',
+             '[G53.9,41.5 Thousand Needles]도른 플레인스토커에게 퀘스트 수락: [QA1149 믿음의 시험]'),
+            ("After you're teleported, jump off. Turn in [QT1149 Test of Faith]",
+             '순간이동한 뒤에 뛰어내리세요. 퀘스트 완료: [QT1149 믿음의 시험]'),
+            ('[G53.9,41.5 Thousand Needles]Accept from Dorn Plainstalker: [QA1150 Test of Endurance] — Scarlet Monastery chain (Test of Lore)',
+             '[G53.9,41.5 Thousand Needles]도른 플레인스토커에게 퀘스트 수락: [QA1150 인내의 시험] — ◆붉은십자군 수도원 연계(지식의 시험)'),
+            ('Also check these spots for eggs. ([L 52.4,55.2][L 37.7,56.2])[OC]',
+             '알은 다음 위치도 확인하세요. ([L 52.4,55.2][L 37.7,56.2])[OC]'),
+            ('[G26.8,54.5 Thousand Needles]On the way west to Roguefeather Den, kill 5 each of Screeching Harpies, Roguefeathers and Windcallers: [QC98070 Stop the Screeching]',
+             '[G26.8,54.5 Thousand Needles]서쪽 마루둥지로 가는 길의 비명 하피(하피·도적깃털·바람술사) 5마리씩 처치: [QC98070 비명소리를 멈춰라]'),
+            ('Collect 8 Stolen Freewind Supplies in the same area: [QC98069 Stolen Freewind Supplies]',
+             '같은 곳에서 도둑맞은 보급품 8개를 모으세요: [QC98069 도둑맞은 높새바람 보급품]'),
+            ("[G26.5,55.5 Thousand Needles]In the same harpy camp, summon and kill Grenka Bloodscreech for Grenka's Claw: [QC1150 Test of Endurance]",
+             '[G26.5,55.5 Thousand Needles]같은 하피 야영지에서 그렌카 블러드스크리치를 불러내 처치하고 그렌카의 발톱을 얻으세요: [QC1150 인내의 시험]'),
+            ('[G12,32 Thousand Needles]Go to the Roguefeather Den at this point.[OC]',
+             '[G12,32 Thousand Needles]지점의 마루둥지로 이동하세요.[OC]'),
+            ('Pick up eggs while killing wind serpents. [G17.8,40.6 Thousand Needles]Accept [QA4770 Homeward Bound]',
+             '알을 주우면서 와이번들을 사냥하세요. [G17.8,40.6 Thousand Needles]퀘스트 수락: [QA4770 집으로]'),
+            ('A simple escort quest. Escort to finish: [QC4770 Homeward Bound]',
+             '단순한 호위 퀘스트입니다. 호위하여 완수하세요: [QC4770 집으로]'),
+            ('[G21.6,32.2 Thousand Needles]Turn in [QT4770 Homeward Bound]',
+             '[G21.6,32.2 Thousand Needles]퀘스트 완료: [QT4770 집으로]'),
+            ('[G46.2,51.5 Thousand Needles]Back at Freewind Post, turn in to Jandia: [QT98069 Stolen Freewind Supplies]',
+             '[G46.2,51.5 Thousand Needles]높새바람 봉우리로 돌아와 잔디아에게 퀘스트 완료: [QT98069 도둑맞은 높새바람 보급품]'),
+            ('[G46.2,51.5 Thousand Needles]Turn in to Jandia: [QT98070 Stop the Screeching]',
+             '[G46.2,51.5 Thousand Needles]잔디아에게 퀘스트 완료: [QT98070 비명소리를 멈춰라]'),
+            ('[G53.9,41.5 Thousand Needles]Turn in to Dorn Plainstalker: [QT1150 Test of Endurance]',
+             '[G53.9,41.5 Thousand Needles]도른 플레인스토커에게 퀘스트 완료: [QT1150 인내의 시험]'),
+            ('[G53.9,41.5 Thousand Needles]Then accept [QA1151 Test of Strength] — Scarlet Monastery chain (Test of Lore)',
+             '[G53.9,41.5 Thousand Needles]이어서 퀘스트 수락: [QA1151 힘의 시험] — ◆붉은십자군 수도원 연계(지식의 시험)'),
+            ("[G17.1,38.1 Thousand Needles]Find Rok'Alim the Pounder (a rock elemental wandering west of Freewind, also seen near 10.6,23.1) and take his Fragments: [QC1151 Test of Strength]",
+             '[G17.1,38.1 Thousand Needles]높새바람 서쪽을 돌아다니는 바위 정령 강타자 록알림을 찾아(10.6,23.1 근처에도 나타남) 록알림의 조각을 얻으세요: [QC1151 힘의 시험]'),
+            ('[G53.9,41.5 Thousand Needles]Back to Dorn Plainstalker: [QT1151 Test of Strength]',
+             '[G53.9,41.5 Thousand Needles]도른 플레인스토커에게 퀘스트 완료: [QT1151 힘의 시험]'),
+            ('[G53.9,41.5 Thousand Needles]Then accept [QA1152 Test of Lore] (taken to Parqual Fintallas in Undercity — the Scarlet Monastery tab goes on from there)',
+             '[G53.9,41.5 Thousand Needles]이어서 퀘스트 수락: [QA1152 지식의 시험] (언더시티 파쿠알 핀탈라스에게 — 이후는 붉은십자군 수도원 탭이 이어 갑니다)'),
+            ('[G53.9,41.5 Thousand Needles][F Thunder Bluff]Fly back to Thunder Bluff from Freewind Post.[OC]',
+             '[G53.9,41.5 Thousand Needles][F 썬더 블러프]높새바람 봉우리에서 썬더 블러프로 돌아가세요.[OC]'),
+            ('[G61.5,80.9 Thunder Bluff]On the Hunter Rise, turn in to Melor Stonehoof: [QT1131 Steelsnap]',
+             '[G61.5,80.9 Thunder Bluff]사냥꾼의 봉우리 멜로르 스톤후프에게 퀘스트 완료: [QT1131 무쇠이빨]'),
         ]),
-    ],
-    '07_30-40_BalCon': [
         ('enter the Library wing (keep collecting', [
             ('[G56.2,92.2 Undercity]Level 33 now and no "Into The Scarlet Monastery" yet? Accept it from Varimathras in the Royal Quarter before the Library (its Houndmaster Loksey objective is only there): [QA1048 Into The Scarlet Monastery]',
              '[G56.2,92.2 Undercity]33레벨이 됐는데 "붉은십자군 수도원으로"가 없다면 도서관 전에 왕실 지구 바리마트라스에게 받으세요 (사냥개조련사 록시는 도서관에만 있습니다): [QA1048 붉은십자군 수도원으로]'),
@@ -261,10 +329,6 @@ PATCHES = {
              '[G32.3,27.7 Stranglethorn Vale]그롬골로 돌아가 킨윌레이에게 퀘스트 완료 (던전 안 퀘스트를 받으려면 필요합니다): [QT95770 잃어버린 도시 찾기]'),
             ("[G32.2,28.9 Stranglethorn Vale]Turn in to Commander Aggro'gosh: [QT95773 Enemies in the Water]",
              '[G32.2,28.9 Stranglethorn Vale]사령관 아그로고쉬에게 퀘스트 완료: [QT95773 물속의 적]'),
-        ]),
-        ('[QA1102', [
-            ('[G61.5,80.9 Thunder Bluff]On the Hunter Rise, turn in to Melor Stonehoof: [QT1131 Steelsnap]',
-             '[G61.5,80.9 Thunder Bluff]사냥꾼의 봉우리 멜로르 스톤후프에게 퀘스트 완료: [QT1131 무쇠이빨]'),
         ]),
     ],
 }
