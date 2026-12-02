@@ -12,6 +12,21 @@ step
   accept 3341 npc 2308
 
 step
+  accept 6521 npc 2425
+
+step
+  zone map 1413
+  accept 6626 npc 12866
+
+step
+  zone map 1413
+  goto 49,93 r 20 map 1413 -- 남쪽 길을 따라 불모의 땅 남쪽 끝 가시덩굴 구릉 입구로 가세요
+
+step
+  zone map 1413
+  complete 6521 @47.8,92 map 1413 -- 입구 바깥 언덕을 도는 사절 말킨을 처치하고 머리카락을 챙기세요
+
+step
   accept 3523 -- 던전 안 벨리스트라즈에게 퀘스트 수락
   turnin 3523 -- 서약의 돌을 돌려주며 바로 퀘스트 완료
   accept 3525
@@ -19,7 +34,21 @@ step
   turnin 3525 -- 의식이 끝나면 화로를 클릭해 퀘스트 완료
 
 step
+  zone map 1413
+  kill 7873 quest 6626.1 -- 가시덩굴일족 전투호위병·가시마술사·죽음의 머리교 신도를 8마리씩 처치하세요
+  kill 7874 quest 6626.2
+  kill 7872 quest 6626.3
+
+step
   complete 3341 -- 마지막 보스 혹한의 암네나르를 처치하고 해골을 챙기세요
+
+step
+  zone map 1413
+  turnin 6626 npc 12866
+
+step
+  zone map 1458
+  turnin 6521 npc 2425
 
 step
   zone map 1458

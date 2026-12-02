@@ -9,6 +9,13 @@ coords era
 # Written by tools/emit_guide.py from 07_30-40_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
 step
+  accept 1149 npc 2986
+
+step
+  complete 1149
+  turnin 1149 npc 2986
+
+step
   accept 1150 npc 2986
 
 step
@@ -54,6 +61,7 @@ step
   turnin 1159 npc 4488
 
 step
+  only Orc,Troll,Tauren
   accept 1049 npc 3978
 
 step
@@ -75,11 +83,22 @@ step
   collect 5538 quest 1051.1 -- Clear the Graveyard up to Bloodmage Thalnos
 
 step
+  level 33
+
+step
+  zone map 1458
+  accept 1048 npc 2425
+
+step
   kill 3974 quest 1048.4 -- Kill Houndmaster Loksey
 
 step
   only Orc,Troll,Tauren
   complete 1049 -- Find the "Compendium of the Fallen" on a bookshelf in the hall befor…
+
+step
+  when onquest 1160
+  complete 1160 -- Find the book "The Beginnings of the Undead Threat" on a shelf in th…
 
 step
   zone map 1424
@@ -89,3 +108,7 @@ step
   only Orc,Troll,Tauren
   zone map 1456
   turnin 1049 npc 3978
+
+step
+  when complete 1160
+  turnin 1160 npc 4488

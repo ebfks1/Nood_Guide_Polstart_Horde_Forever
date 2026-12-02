@@ -76,6 +76,7 @@ step
   level 2.72 -- 3레벨 도달에 250XP가 남게 될 때까지 사냥하세요
 
 step
+  only Warlock
   zone map 1411
   turnin 1485 npc 5765
 
@@ -85,6 +86,7 @@ step
   accept 1499 npc 5765
 
 step
+  only Warlock
   zone map 1411
   turnin 1499 npc 3145
 
@@ -818,7 +820,7 @@ step
 step
   only Priest
   zone map 1411
-  accept 5655 @54.3,42.9 map 1411
+  accept 5654 npc 3706
 
 step
   only Rogue,Orc
@@ -1049,7 +1051,7 @@ step
 step
   only Priest
   zone map 1454
-  turnin 5655 npc 6018
+  turnin 5654 npc 6018
 
 step
   only Hunter
@@ -1079,7 +1081,7 @@ step
   turnin 1506 npc 5875
 
 step
-  only Warlock
+  only Warlock,Orc
   zone map 1454
   accept 1501 npc 5875
 
@@ -1182,7 +1184,7 @@ step
   accept 832 item 4903
 
 step
-  only Warlock
+  only Warlock,Orc
   zone map 1411
   collect 6535 quest 1501.1 @51.61,9.74 map 1411 -- 공허의 존재를 완수하세요
 
@@ -1227,22 +1229,22 @@ step
   complete 5727 -- 네루 파이어블레이드와 대화하여 퀘스트 완료
 
 step
-  only Warlock
+  only Warlock,Orc
   zone map 1454
   turnin 1501 npc 5875
 
 step
-  only Warlock
+  only Warlock,Orc
   zone map 1454
   accept 1504 npc 5875
 
 step
-  only Warlock
+  only Warlock,Orc
   zone map 1454
   kill 5676 quest 1504.1 @49.43,50.21 map 1454
 
 step
-  only Warlock
+  only Warlock,Orc
   zone map 1454
   turnin 1504 npc 5875
 

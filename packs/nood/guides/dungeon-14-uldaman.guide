@@ -9,11 +9,83 @@ coords era
 # Written by tools/emit_guide.py from 08_40-50_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
 step
+  accept 2258 npc 6868
+
+step
+  zone map 1418
+  collect 7846 quest 2258.2
+  collect 7847 quest 2258.1
+  collect 7848 quest 2258.3 @40,78 map 1418
+
+step
+  turnin 2258 npc 6868
+
+step
+  accept 709 npc 2785
+
+step
+  accept 2202 npc 6868
+
+step
+  accept 2283 npc 6986
+
+step
+  accept 2342 npc 5651
+
+step
+  accept 2418 npc 2817
+
+step
+  zone map 1418
+  goto 44.4,12.2 r 20 map 1418 -- Enter Uldaman in northern Badlands
+
+step
+  zone map 1418
+  collect 8009 quest 2418.1 -- Collect 8 Dentrium and 8 An'Alleum Power Stones from Shadowforge dwa…
+  collect 8052 quest 2418.2
+
+step
+  zone map 1418
+  collect 8026 quest 2342.1 -- Take the Garrett family treasure from the chest in the South Common…
+
+step
+  zone map 1418
+  collect 7666 quest 2283.1 -- Find the valuable necklace inside
+
+step
+  zone map 1418
+  collect 8047 quest 2202.1 -- Collect 12 Magenta Fungus Caps inside
+
+step
+  zone map 1418
+  collect 4631 quest 709.1 -- Find the Tablet of Ryun'eh
+
+step
   accept 2278 -- Speak with the stone watcher in front of the Discs of Norgannon, the…
   complete 2278
   turnin 2278 -- Talk to the Stone Watcher again to turn in The Platinum Discs — *Rew…
   accept 2280 -- Click the discs again for the follow-up
 
 step
+  zone map 1418
+  turnin 2418 npc 2817
+
+step
+  zone map 1418
+  turnin 709 npc 2785
+
+step
+  zone map 1418
+  turnin 2202 npc 6868
+
+step
+  zone map 1454
+  turnin 2283 npc 6986
+
+step
   zone map 1456
   turnin 2280 npc 3978
+
+step
+  when complete 2342
+  turnin 2342 npc 5651

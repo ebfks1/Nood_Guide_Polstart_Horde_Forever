@@ -12,6 +12,21 @@ step
   accept 3341 npc 2308
 
 step
+  accept 6521 npc 2425
+
+step
+  zone map 1413
+  accept 6626 npc 12866
+
+step
+  zone map 1413
+  goto 49,93 r 20 map 1413 -- Follow the road south to the Razorfen Downs entrance at the southern…
+
+step
+  zone map 1413
+  complete 6521 @47.8,92 map 1413 -- Kill Ambassador Malcin, who walks the hills outside the entrance, an…
+
+step
   accept 3523 -- Accept from Belnistrasz inside the dungeon: Scourge of the Downs — *…
   turnin 3523 -- Hand the Oathstone back to him right away: Scourge of the Downs — *R…
   accept 3525
@@ -19,7 +34,21 @@ step
   turnin 3525 -- When the ritual ends, click the brazier
 
 step
+  zone map 1413
+  kill 7873 quest 6626.1 -- Kill 8 each of Razorfen Battleguards, Thornweavers and Death's Head…
+  kill 7874 quest 6626.2
+  kill 7872 quest 6626.3
+
+step
   complete 3341 -- Kill the final boss Amnennar the Coldbringer and take his skull
+
+step
+  zone map 1413
+  turnin 6626 npc 12866
+
+step
+  zone map 1458
+  turnin 6521 npc 2425
 
 step
   zone map 1458

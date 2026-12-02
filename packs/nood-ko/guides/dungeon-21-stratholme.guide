@@ -9,6 +9,70 @@ coords era
 # Written by tools/emit_guide.py from 09_50-60_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
 step
+  accept 5542 npc 1855
+
+step
+  zone map 1423
+  kill 8596 quest 5542.1
+  kill 8597 quest 5542.2
+  kill 8598 quest 5542.3
+
+step
+  turnin 5542 npc 1855
+
+step
+  accept 5543 npc 1855
+
+step
+  zone map 1423
+  kill 8600 quest 5543.1
+
+step
+  turnin 5543 npc 1855
+
+step
+  accept 5544 npc 1855
+
+step
+  zone map 1423
+  collect 13853 quest 5544.1
+
+step
+  turnin 5544 npc 1855
+
+step
+  accept 5742 npc 1855
+
+step
+  turnin 5742 npc 1855
+
+step
+  accept 5781 npc 1855
+
+step
+  zone map 1423
+  collect 14613 quest 5781.1
+
+step
+  turnin 5781 npc 1855
+
+step
+  accept 5845 npc 1855
+
+step
+  zone map 1423
+  collect 14625 quest 5845.1
+
+step
+  turnin 5845 npc 1855
+
+step
+  accept 5846 npc 1855
+
+step
+  turnin 5846 npc 11936
+
+step
   accept 5212 npc 11035
 
 step

@@ -9,6 +9,13 @@ coords era
 # Written by tools/emit_guide.py from 08_40-50_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
 step
+  accept 7068 npc 7311
+
+step
+  zone map 1443
+  accept 7029 npc 11823
+
+step
   zone map 1443
   accept 7064 npc 13699
 
@@ -19,6 +26,27 @@ step
 step
   zone map 1443
   accept 7067 npc 13717
+
+step
+  zone map 1443
+  accept 7028 npc 13656
+
+step
+  zone map 1443
+  goto 29.1,62.5 r 20 map 1443 -- 잊혀진 땅 서쪽 마라우돈 입구로 들어가세요
+
+step
+  zone map 1443
+  collect 17756 quest 7068.1 -- 음영석 조각 10개를 모으세요
+
+step
+  zone map 1443
+  collect 17684 quest 7028.1 -- 테라드릭 수정 조각품 15개를 모으세요
+
+step
+  zone map 1443
+  kill 13696 quest 7029.1 -- 주황색 수정 웅덩이에서 코팅된 하늘빛 약병을 채우세요
+  collect 17696 quest 7029.2
 
 step
   complete 7067 -- 켄타우로스 칸의 영혼들에게서 결합의 부적을 모으세요
@@ -36,8 +64,20 @@ step
 
 step
   zone map 1443
+  turnin 7029 npc 11823
+
+step
+  zone map 1443
+  turnin 7028 npc 13656
+
+step
+  zone map 1443
   turnin 7067 npc 13717
 
 step
   zone map 1450
   turnin 7066 npc 11832
+
+step
+  when complete 7068
+  turnin 7068 npc 7311

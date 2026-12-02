@@ -5,7 +5,7 @@
 #                   (BalCon's steps inside) -> the hand-ins after it (taken out of the leveling guides).
 #   leveling guide = the questing route, without the run and its hand-ins; it goes on while the tab is open.
 import re
-from convert import T, db
+from convert import T, db, PREREQ
 
 STAR = re.compile(r'★\s*(.+?)\s+—\s+(?:약\s*)?Lv')
 STAR_EN = re.compile(r'^\*\s*(.+?)\s+—\s+(?:about\s*)?Lv')
@@ -82,13 +82,15 @@ def _goal_inside(g):
 
 
 def _obj_out(o):
-    """True when an objective's target is placed outdoors."""
+    """True when an objective's targets are all placed outdoors (a drop also found inside is not outdoors only)."""
     t, i = o[0], o[1]
     if t == 1:
         return _placed(db.n.get(i))
     if t == 2:
         it = db.item(i)
-        return bool(it) and (any(_placed(db.n.get(n)) for n, _ in it[1]) or any(_placed(db.o.get(abs(x[0] if isinstance(x, tuple) else x))) for x in it[2]))
+        srcs = [db.n.get(n) for n, _ in (it[1] if it else [])] + \
+               [db.o.get(abs(x[0] if isinstance(x, tuple) else x)) for x in (it[2] if it and len(it) > 2 else [])]
+        return bool(srcs) and any(_placed(r) for r in srcs) and not any(_bare(r) for r in srcs)
     if t == 3:
         return _placed(db.o.get(i))
     return False
@@ -132,6 +134,99 @@ def inside(st):
     return not st.get('along') and strong_inside(st)
 
 
+ENTER = re.compile(r'\b[Ee]nter\b|\bentrance\b|입장|들어가|입구')
+
+
+def _texts(st):
+    out = []
+    for g in st['goals']:
+        for key in ('note', 'text'):
+            v = g.get(key)
+            if v is not None:
+                out.extend(text_of(v))
+    if st.get('note'):
+        out.extend(text_of(st['note']))
+    return [x for x in out if x]
+
+
+def _outdoor_giver(g):
+    return g['t'] in ('accept', 'turnin') and (('npc' in g and _placed(db.n.get(g['npc'])))
+                                               or ('object' in g and _placed(db.o.get(g['object']))))
+
+
+DOOR_NAMES = {  # words in BalCon's "enter" line that name the dungeon, beyond its own name
+    'Excavation Site: Wetlands': ['Excavation Site', '발굴 현장'], 'City of Dalaran': ['Dalaran dungeon', '달라란 던전'],
+    'The Drowned City': ['Drowned', '가라앉은'], 'Sunken Temple': ['sunken temple', 'Atal', '아탈'],
+    'Blackrock Depths': ['Blackrock Mountain', '검은바위 산'], 'Blackrock Spire': ['Blackrock Mountain', '검은바위 산'],
+    "Krol'dok Stronghold": ['fortress gates', '요새'], 'Scarlet Monastery': ['Scarlet Monastery', '붉은십자군'],
+}
+
+
+def _at_door(g, dg):
+    """A goal done at a dungeon's door: its giver stands within a few yards of it, or it has no place at all."""
+    if g['t'] not in ('accept', 'turnin', 'complete') or g.get('optional'):
+        return False
+    if 'map' in g:
+        return g['map'] == dg['map'] and ((g['x'] - dg['x']) ** 2 + (g['y'] - dg['y']) ** 2) ** 0.5 < 6
+    rec = db.n.get(g['npc']) if 'npc' in g else db.o.get(g['object']) if 'object' in g else None
+    if rec is None:
+        return g['t'] == 'complete'
+    p = rec.split(';')
+    try:
+        return int(p[1]) == dg['map'] and ((float(p[4]) - dg['x']) ** 2 + (float(p[5]) - dg['y']) ** 2) ** 0.5 < 6
+    except (ValueError, IndexError):
+        return False
+
+
+def _is_door(st, names):
+    t = ' '.join(_texts(st))
+    if not any(n.lower() in t.lower() for n in names):
+        return False
+    if re.search(r'\b[Ee]nter\b|입장|들어가', t):
+        return True
+    # "… entrance" names a door only on a plain walk there ("Hezrul Bloodmark near the Wailing Caverns
+    # entrance" is a quest outside)
+    return bool(re.search(r'\bentrance\b|입구', t)) and all(x['t'] == 'goto' for x in _work(st))
+
+
+def door_run(steps, h, end, en='', ko=''):
+    """BalCon's own shape: a line that takes the player into this dungeon ("Enter Uldaman in northern Badlands"),
+    then the steps done inside, up to the first one back outside (a quest giver standing outdoors, a flight, a
+    hearth, another walk). A section can go in more than once (Graveyard, then the Library at level 33).
+    -> the inside indices, or [] when no line in the section takes the player into this dungeon."""
+    names = [n for n in [en, ko] + DOOR_NAMES.get(en, []) if n]
+    out, k0 = [], h
+
+    def is_door(st):
+        return _is_door(st, names)
+    while True:
+        door = next((k for k in range(k0, end) if is_door(steps[k]) and not steps[k].get('along')), None)
+        if door is None:
+            return out
+        dg = next((x for x in _work(steps[door]) if x['t'] == 'goto' and 'map' in x), None)
+        k = door if dg is None else door + 1
+        got = False
+        while k < end:
+            st = steps[k]
+            w = _work(st)
+            if not (st.get('along') or not w):
+                if any(x['t'] in TRAVEL_T or x['t'] in ('getfp', 'sethome', 'level') for x in w) \
+                        or any(_outdoor_giver(x) for x in w) or any(x['t'] not in INSIDE_T for x in w):
+                    # quests at the door, before going in (Razorfen Downs: Myriam Moonsinger, Ambassador Malcin)
+                    if not (dg and not got and all(_at_door(x, dg) for x in w)):
+                        break
+                else:
+                    got = True
+                out.append(k)
+            k += 1
+        k0 = max(k, door + 1)
+        # going back in (Scarlet Monastery: "the Library at level 33", the Into The Scarlet Monastery pick-up once
+        # 33): the few steps between leaving and the next door of this dungeon belong to the run
+        nxt = next((j for j in range(k0, min(end, k0 + 5)) if is_door(steps[j]) and not steps[j].get('along')), None)
+        if out and nxt is not None:
+            out += [j for j in range(k0, nxt) if _work(steps[j]) and not steps[j].get('along')]
+
+
 def clusters(steps, h, end):
     """The runs of a dungeon section: stretches of could-be-inside steps (along steps and up to two travel or
     level steps in between allowed) holding at least one surely-inside step. -> list of the inside indices."""
@@ -152,7 +247,13 @@ def clusters(steps, h, end):
             else:
                 break
             j += 1
-        if any(strong_inside(steps[x]) for x in run):
+        # a run counts when the data puts one of its steps inside, or it starts right at the dungeon: at its
+        # header, or just after the step that takes the player in ("Enter Uldaman", "입구로 들어가세요")
+        prev = k - 1
+        while prev > h and (steps[prev].get('along') or not _work(steps[prev])):
+            prev -= 1
+        at_door = (k - h) <= 2 or bool(ENTER.search(' '.join(str(x) for x in _texts(steps[prev]))))
+        if any(strong_inside(steps[x]) for x in run) or at_door:
             out.extend(x for x in run if not steps[x].get('along') and weak_inside(steps[x]))
         k = max(j, k + 1)
     return out
@@ -181,7 +282,8 @@ def slugify(en, n):
 
 
 # the level the tab is offered at, where the author's own runs differ from BalCon's recommendation
-OFFER = {'Ruins of Lordaeron': 16, 'Wailing Caverns': 18, 'Shadowfang Keep': 22, 'Blackfathom Deeps': 24}
+OFFER = {'Ruins of Lordaeron': 16, 'Wailing Caverns': 18, 'Shadowfang Keep': 22, 'Blackfathom Deeps': 24,
+         'Blackrock Spire': 57}  # Spire: The Darkstone Tablet and The Matron Protectorate need level 57 (game data)
 EXTRA = {'Scarlet Monastery': [1160]}  # dungeon quests BalCon leaves out whose chains Nood's tab does (Test of Faith...)
 
 
@@ -201,7 +303,9 @@ def apply(g, log):
     take = set()  # indices that go to a dungeon guide
     for h_i, h in enumerate(heads):
         end = heads[h_i + 1] if h_i + 1 < len(heads) else len(steps)
-        ins = clusters(steps, h, end)
+        en0, ko0, _ = star_info(steps[h])
+        ko0 = re.sub(r'\s*\(.*?\)\s*$', '', ko0).strip()
+        ins = door_run(steps, h, end, EN_NAME.get(ko0, en0), ko0) or clusters(steps, h, end)
         if not ins:
             continue
         en, ko, full = star_info(steps[h])
@@ -226,10 +330,25 @@ def apply(g, log):
                 and (k in picks or not steps[k].get('along')) and len([x for x in lead if x not in picks]) < 4:
             lead.insert(0, k)
             k -= 1
+        if not any(x['t'] == 'goto' for k in lead + ins for x in steps[k]['goals']):
+            # no way in on the tab (Razorfen Downs: quests at the door come first): the section's walk to the door
+            names = [n for n in [EN_NAME.get(ko0, en0), ko0] + DOOR_NAMES.get(EN_NAME.get(ko0, en0), []) if n]
+            door = next((k for k in range(ins[0] - 1, h, -1) if _is_door(steps[k], names)
+                         and all(x['t'] == 'goto' for x in _work(steps[k]))), None)
+            if door is not None:
+                lead.append(door)
         idx = sorted(set(lead + ins + picks))
+        # the section's own prerequisite work before the door (Dalaran: the key, the bloodstones, the patrols, the
+        # way along the lake): copied into the tab in BalCon's order; the leveling guide keeps it too (same quests,
+        # so either tab ticks them off). Only steps that are all about the run's prerequisite chains.
+        closure = _closure(pq)
+        copies = [k for k in range(h + 1, ins[0]) if k not in idx and not steps[k].get('along')
+                  and [x for x in steps[k]['goals'] if x['t'] != 'note']
+                  and all(x['t'] in ('accept', 'turnin') + WORK_T and x.get('quest') in closure
+                          for x in steps[k]['goals'] if x['t'] != 'note')]
         n = len(DUNGEONS) + 1
         d = {'slug': slugify(en, n), 'en': en, 'ko': ko, 'title_ko': ko_title, 'title_en': en_title, 'min': lo, 'max': hi,
-             'stem': g.stem, 'zone': g.zone, 'idx': idx,
+             'stem': g.stem, 'zone': g.zone, 'idx': idx, 'copies': set(copies),
              'inside': {x['quest'] for k in ins + picks for x in steps[k]['goals'] if x['t'] == 'accept'},
              'quests': {x['quest'] for k in ins for x in steps[k]['goals'] if 'quest' in x}
                        | (set(EXTRA.get(en, [])) if not any(x['en'] == en for x in DUNGEONS) else set()),
@@ -240,6 +359,11 @@ def apply(g, log):
         log.append('%s: %s (Lv%d-%d): %d steps inside, %d on the way -> %s' % (g.stem, en, lo, hi, len(ins), len(lead), d['slug']))
     out, carry = [], []
     for k, st in enumerate(steps):
+        for d in DUNGEONS:
+            if k in d.get('copies', ()) and d['stem'] == g.stem:
+                c = dict(st)
+                c.pop('label', None)
+                d['steps'].append(c)
         if k in starts:
             d = starts[k]
             for q in d['quests']:
@@ -249,7 +373,7 @@ def apply(g, log):
             s2 = dict(st)
             # a pick-up inside the dungeon (no giver, no place) must wait for the player there: not optional in its tab,
             # or the tab passes it at once and every later step of that quest with it (the player never had the quest)
-            s2['goals'] = [dict(x, optional=None) if x['t'] == 'accept' and x.get('optional')
+            s2['goals'] = [dict(x, optional=None, wasopt=True) if x['t'] == 'accept' and x.get('optional')
                            and not any(key in x for key in ('npc', 'object', 'item', 'map')) else x for x in s2['goals']]
             if s2.get('along'):  # an along pick-up of the run's quests: a plain step in the dungeon guide
                 s2.pop('along', None)
@@ -289,6 +413,20 @@ def apply(g, log):
     g.steps = out
 
 
+def _closure(qs):
+    """The quests and every quest before them in their chains (official data)."""
+    out, todo = set(), list(qs)
+    while todo:
+        q = todo.pop()
+        if q in out:
+            continue
+        out.add(q)
+        r = db.quest(q)
+        if r and len(out) < 400:
+            todo += list(r['pre']) + list(r['preAll']) + PREREQ.get(q, [])
+    return out
+
+
 def _giver(q, end='start'):
     r = db.quest(q)
     if not r:
@@ -301,15 +439,60 @@ def _giver(q, end='start'):
     return None
 
 
+OBJ_NOTE = {  # the objective of a quest BalCon picks up but never says how to do
+    1160: ('Find the book "The Beginnings of the Undead Threat" on a shelf in the Scarlet Monastery Library',
+           '붉은십자군 수도원 도서관 책장에서 퀘스트 책(언데드 위협의 시작)을 찾으세요'),
+}
+
+
+def _obj_note(q):
+    n = OBJ_NOTE.get(q)
+    return T(*n) if n else None
+
+
 def finish(guides, log):
     """After every leveling guide: the dungeon guides' prerequisite chains and pick-ups."""
     main_accepts = {x['quest'] for g in guides for st in g.steps for x in st['goals'] if x['t'] == 'accept'}
     main_turnins = {x['quest'] for g in guides for st in g.steps for x in st['goals'] if x['t'] == 'turnin'}
     main_acc_goal = {x['quest']: x for g in guides for st in g.steps for x in st['goals'] if x['t'] == 'accept'}
-    for d in DUNGEONS:  # hand-ins an earlier dungeon guide does count as done
-        main_turnins |= {x['quest'] for st in d['steps'] for x in st['goals'] if x['t'] == 'turnin'}
+    main_ti_goal = {x['quest']: x for g in guides for st in g.steps for x in st['goals'] if x['t'] == 'turnin'}
+    # who the leveling guide gives a quest to (Compendium of the Fallen: not Undead): the tab's copy keeps it
+    main_only = {x['quest']: st['only'] for g in guides for st in g.steps if st.get('only')
+                 for x in st['goals'] if x['t'] in ('accept', 'turnin')}
+
+    # how the leveling guide does a quest's objectives (a place, a talk, an exploration): the tab's chain copies it
+    main_work = {}
+    for g in guides:
+        for st in g.steps:
+            for x in st['goals']:
+                if x['t'] in WORK_T and x.get('quest'):
+                    main_work.setdefault(x['quest'], []).append(x)
+
+    def work_steps(q):
+        xs = main_work.get(q)
+        if xs:
+            one = {}  # each objective once (BalCon may name it twice, by level); the one with a place wins
+            for x in xs:
+                key = (x['t'], x.get('item'), x.get('target'), x.get('npc'), x.get('object'), x.get('oi'))
+                if key not in one or ('map' in x and 'map' not in one[key]):
+                    one[key] = x
+            if any('map' in x for x in one.values()):  # a bare "complete" next to placed ones adds nothing
+                one = {k: x for k, x in one.items() if 'map' in x or x['t'] != 'complete'}
+            return [{'goals': [dict(x, optional=None) for x in one.values()]}]
+        return [{'goals': [{'t': 'complete', 'quest': q}]}] if db.quest(q)['objs'] else []
+
+    def aud(q, step):
+        if main_only.get(q) and not step.get('only'):
+            step['only'] = main_only[q]
+        return step
+    all_turnins = set(main_turnins)
+    for d in DUNGEONS:
+        all_turnins |= {x['quest'] for st in d['steps'] for x in st['goals'] if x['t'] == 'turnin'}
+    earlier_tabs = set()  # hand-ins an earlier dungeon tab does: done by the time this tab opens
     for d in DUNGEONS:
         have_acc = {x['quest'] for st in d['steps'] for x in st['goals'] if x['t'] == 'accept'}
+        tab_ti = {x['quest'] for st in d['steps'] for x in st['goals'] if x['t'] == 'turnin'}
+        tab_work = {x['quest'] for st in d['steps'] for x in st['goals'] if x['t'] in WORK_T and x.get('quest')}
         need = sorted(q for q in d['quests'] if q not in have_acc)
         pre_steps, acc_steps, done = [], [], set(have_acc)
 
@@ -319,37 +502,106 @@ def finish(guides, log):
                 return
             anyof = [p for p in r['pre'] if db.quest(p)]
             pick = [p for p in anyof if p in main_accepts or p in done][:1] or anyof[:1]
-            for p in list(r['preAll']) + pick:
+            for p in list(r['preAll']) + [x for x in PREREQ.get(q, []) if x not in r['preAll']] + pick:
                 if p in done:
                     continue
                 chain(p, depth + 1)
                 if p in done:
                     continue
                 done.add(p)
-                if p in main_turnins:
-                    continue  # the leveling guide hands it in on its route
+                if p in earlier_tabs:
+                    continue
+                # the leveling guide may do this chain too; the tab can open before it gets there (the tab's
+                # steps then show the chain, and they pass by themselves once the leveling guide has done them)
                 gv, fn = _giver(p), _giver(p, 'finish')
-                if not gv or not fn:
+                # no giver in the data (Enemies in the Water): the leveling guide's own accept / hand-in, its place
+                acc = {'t': 'accept', 'quest': p, gv[0]: gv[1]} if gv else \
+                    dict(main_acc_goal[p], optional=None) if p in main_acc_goal else None
+                ti = {'t': 'turnin', 'quest': p, fn[0]: fn[1]} if fn else \
+                    dict(main_ti_goal[p], optional=None) if p in main_ti_goal else None
+                if p in tab_ti:  # the tab hands it in itself (Lost Satchel: inside; Rear Guard Patrol: its own steps)
+                    if acc:
+                        pre_steps.append(aud(p, {'goals': [acc]}))
+                    if p not in tab_work:
+                        pre_steps.extend(aud(p, w) for w in work_steps(p))
+                    continue
+                if not acc or not ti:
                     log.append('%s: prerequisite %d has no giver or finisher in the data; left out' % (d['slug'], p))
                     continue
-                pre_steps.append({'goals': [{'t': 'accept', 'quest': p, gv[0]: gv[1]}]})
-                if db.quest(p)['objs']:
-                    pre_steps.append({'goals': [{'t': 'complete', 'quest': p}]})
-                pre_steps.append({'goals': [{'t': 'turnin', 'quest': p, fn[0]: fn[1]}]})
+                pre_steps.append(aud(p, {'goals': [acc]}))
+                pre_steps.extend(aud(p, w) for w in work_steps(p))
+                pre_steps.append(aud(p, {'goals': [ti]}))
                 log.append('%s: prerequisite %d %s' % (d['slug'], p, db.quest(p)['title']))
 
-        for q in need:
+        for q in sorted(set(d['quests']) | have_acc):  # the tab's own pick-ups need their chains too
             chain(q)
+        for q in need:
             if q in d['inside'] or q in done:
                 continue
             gv = _giver(q)
             if gv:
-                acc_steps.append({'goals': [{'t': 'accept', 'quest': q, gv[0]: gv[1]}]})
+                acc_steps.append(aud(q, {'goals': [{'t': 'accept', 'quest': q, gv[0]: gv[1]}]}))
                 done.add(q)
             elif q in main_acc_goal:  # no giver in the data: the leveling guide's own accept (its place)
-                acc_steps.append({'goals': [dict(main_acc_goal[q], optional=None)]})
+                acc_steps.append(aud(q, {'goals': [dict(main_acc_goal[q], optional=None)]}))
                 done.add(q)
         d['steps'] = pre_steps + acc_steps + d['steps']
+        all_turnins |= {x['quest'] for st in pre_steps for x in st['goals'] if x['t'] == 'turnin'}
+        # a quest the tab takes or works that nothing hands in (BalCon leaves some for "later"): hand it in here
+        worked_here = {x['quest'] for st in d['steps'] for x in st['goals'] if x['t'] in WORK_T and x.get('quest')}
+        taken_here = [x['quest'] for st in d['steps'] for x in st['goals'] if x['t'] == 'accept' and x.get('quest')]
+        for q in dict.fromkeys(taken_here + sorted(worked_here)):
+            if q in all_turnins:
+                continue
+            fn = _giver(q, 'finish')
+            r = db.quest(q)
+            if not fn or not r:
+                log.append('%s: %d has no hand-in anywhere and no finisher in the data' % (d['slug'], q))
+                continue
+            if r['objs'] and q not in worked_here:  # done in the run: after its last objective step
+                at = max([i for i, st in enumerate(d['steps']) if any(x['t'] in WORK_T for x in st['goals'])
+                          and i >= len(pre_steps) + len(acc_steps)] or [len(d['steps']) - 1]) + 1
+                d['steps'].insert(at, aud(q, {'goals': [{'t': 'complete', 'quest': q, 'note': _obj_note(q)}], 'when': [{'k': 'onquest', 'q': [q]}]}))
+            d['steps'].append(aud(q, {'goals': [{'t': 'turnin', 'quest': q, fn[0]: fn[1]}], 'when': [{'k': 'complete', 'q': q}]}))
+            all_turnins.add(q)
+            log.append('%s: hand-in added for %d %s (nothing handed it in)' % (d['slug'], q, r['title']))
+        earlier_tabs |= {x['quest'] for st in d['steps'] for x in st['goals'] if x['t'] == 'turnin'}
+        log.append('%s: %d steps (%d prerequisite, %d pick-up)' % (d['slug'], len(d['steps']), len(pre_steps), len(acc_steps)))
+    # the run's quests given by someone standing outside (The Drowned City: Kin'weelay and Aggro'gosh in Grom'gol, where
+    # BalCon said "inside"): picked up before the way in, and not optional (an all-optional step passes at once)
+    for d in DUNGEONS:
+        steps = d['steps']
+        door = next((i for i, st in enumerate(steps) if any(x['t'] == 'goto' for x in st['goals'])), None)
+        if door is None:
+            continue
+        worked = {x['quest'] for st in steps[door:] for x in st['goals'] if x['t'] in WORK_T and x.get('quest')}
+        moved = []
+        for st in steps[door + 1:]:
+            if any(x['t'] == 'level' for x in st['goals']):
+                break  # past "level 33" (Scarlet Monastery Library): a pick-up there waits for that level
+            keep = []
+            for x in st['goals']:
+                if x['t'] == 'accept' and x.get('quest') in worked and _outdoor_giver(x):
+                    moved.append(dict(x, optional=None))
+                else:
+                    keep.append(x)
+            st['goals'] = keep
+        if moved:
+            d['steps'] = [st for st in steps[:door]] + [{'goals': moved}] + [st for st in steps[door:] if st['goals']]
+            log.append('%s: %s picked up before the way in (their givers stand outside)' % (d['slug'], [x['quest'] for x in moved]))
+    # an inside pick-up the route can't unlock (Krol'dok: "Tome of Twilight" wants a long Forever chain the guide
+    # never does) stays optional, or the tab would wait for it forever
+    for d in DUNGEONS:
+        for st in d['steps']:
+            for i, x in enumerate(st['goals']):
+                if x.pop('wasopt', None):
+                    r = db.quest(x['quest'])
+                    need_all = list(r['preAll'] if r else []) + PREREQ.get(x['quest'], [])
+                    any_of = list(r['pre'] if r else [])
+                    said_if = re.search(r'\b[Ii]f\b[^.]*\b(offers?|offered|can)\b', ' '.join(text_of(x.get('note')) if x.get('note') else []))
+                    if said_if or any(p not in all_turnins for p in need_all) or (any_of and not any(p in all_turnins for p in any_of)):
+                        st['goals'][i] = dict(x, optional=True)
+                        log.append('%s: %d stays optional (its prerequisites are not on the route)' % (d['slug'], x['quest']))
     # a quest worked in two dungeon tabs (Into the Scarlet Monastery: Library, then Armory and Cathedral): its
     # hand-in in the later tab waits for the quest to be done, as the earlier tab may not have been run
     worked = {}
@@ -365,4 +617,3 @@ def finish(guides, log):
                 have = {w.get('q') for w in (st.get('when') or []) if w.get('k') == 'complete'}
                 d['steps'][i] = dict(st, when=list(st.get('when') or []) + [{'k': 'complete', 'q': q} for q in ti if q not in have])
                 log.append('%s: hand-in of %s waits for the quest (worked in two tabs)' % (d['slug'], ti))
-        log.append('%s: %d steps (%d prerequisite, %d pick-up)' % (d['slug'], len(d['steps']), len(pre_steps), len(acc_steps)))

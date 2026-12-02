@@ -484,7 +484,7 @@ step
   turnin 94007 npc 252389
 
 step
-  only Hunter
+  only Hunter,Warrior,Druid,Shaman
   level 10
 
 step

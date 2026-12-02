@@ -34,6 +34,55 @@ QLV = {int(a): int(b) for a, b in re.findall(r'\[(\d+)\]=(\d+)', re.search(r'G\.
 KEEP = {int(a) for a in re.findall(r'\[(\d+)\]=true', re.search(r'G\.KEEP = \{(.*?)\}\n', auto, re.S).group(1))}
 CLEAN = [(int(q), int(l)) for q, l in re.findall(r'\{q = (\d+), lvl = (\d+)', auto)]
 
+def _base_gate(qid):
+    if qid in KEEP or qid not in QLV:
+        return None
+    n = QLV[qid] + MARGIN
+    return n if n <= 60 else None  # past the level cap the rule never leaves a quest out
+
+
+# The level rule leaves out a quest the player has outlevelled, but not one that a later quest of the route needs
+# (game data chains): "The Gordunni Scroll" stays while "Dark Ceremony" and "The Gordunni Orb" are still taken.
+ROUTE_ACCEPTS = set()
+for _p in glob.glob(SRC + '/0[5-9]_*_en.lua'):
+    ROUTE_ACCEPTS |= {int(x) for x in re.findall(r'\[QA(\d+)', open(_p, encoding='utf-8').read())}
+_DEPS = collections.defaultdict(set)
+
+
+def _fill_deps():
+    from psdata import DB as _DB
+    _d = _DB()
+    for y in ROUTE_ACCEPTS:
+        r = _d.quest(y)
+        seen, todo = set(), list((r['pre'] + r['preAll']) if r else [])
+        while todo:
+            x = todo.pop()
+            if x in seen:
+                continue
+            seen.add(x)
+            _DEPS[x].add(y)
+            rx = _d.quest(x)
+            if rx:
+                todo += rx['pre'] + rx['preAll']
+
+
+_GATE = {}
+
+
+def chain_gate(qid):
+    if not _DEPS:
+        _fill_deps()
+    if qid not in _GATE:
+        n = _base_gate(qid)
+        for y in _DEPS.get(qid, ()):
+            if n is None:
+                break
+            gy = _base_gate(y)
+            n = None if gy is None else max(n, gy)
+        _GATE[qid] = n
+    return _GATE[qid]
+
+
 TAG = re.compile(r'\[(QA|QT|QC|QS|OC|XP|GA|NX|Q|O|N|D|G|L|A|F|P|H|S|T|V|R)([^\]]*)\]')
 COORD = re.compile(r'^\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*(.*)$')
 IMPORTANT = re.compile(r'^\s*(──|==|★|\*|※|!|▶|>>)')
@@ -64,6 +113,24 @@ for _q in CI.get('race_blocked', []) if 'CI' in globals() else []:
 # They follow the order the game data (and Polestar's own guides) need: a prerequisite the route skipped, or the
 # level a quest asks for. (English line, Korean line), in BalCon's own notation.
 PATCHES = {
+    '01_1-12_Durotar': [
+        # Game data: Razor Hill's priest trainer Tai'jin gives Hex of Weakness 5654 (5655 is Var'jun's, in Mulgore);
+        # the voidwalker quests Creature of the Void / The Binding are offered to Orcs only
+        ('[QA5655 Hex of Weakness]', ('sub', '5655', '5654')), ('[QT5655 Hex of Weakness]', ('sub', '5655', '5654')),
+        ('[QA1501 ', ('sub', '[A Warlock]', '[A Orc, Warlock]')), ('[QC1501 ', ('sub', '[A Warlock]', '[A Orc, Warlock]')),
+        ('[QT1501 ', ('sub', '[A Warlock]', '[A Orc, Warlock]')), ('[QA1504 ', ('sub', '[A Warlock]', '[A Orc, Warlock]')),
+        ('[QC1504 ', ('sub', '[A Warlock]', '[A Orc, Warlock]')), ('[QT1504 ', ('sub', '[A Warlock]', '[A Orc, Warlock]')),
+        # Vile Familiars is a Warlock quest; its two hand-ins were listed for everyone
+        ('[G42.6,69]Turn in [QT1485 Vile Familiars]', None),
+        ('[G42.8,69.1]Turn in to the NPC next to him: [QT1499', None),
+        ('Accept [QA1499 Vile Familiars][A Warlock]', [
+            ('[G42.6,69]Turn in [QT1485 Vile Familiars][A Warlock]', '[G42.6,69]퀘스트 완료 [QT1485 악마의 하수인][A Warlock]'),
+        ]),
+        ('Accept [QA794 Burning Blade Medallion]', [
+            ('[G42.8,69.1]Turn in to the NPC next to him: [QT1499 Vile Familiars][A Warlock]',
+             '[G42.8,69.1]옆 NPC에게 퀘스트 완료: [QT1499 악마의 하수인][A Warlock]'),
+        ]),
+    ],
     '03_1-12_Tirisfal': [
         ('[QA98601', [
             ('[G30.9,66.1 Tirisfal Glades]Paladins need the zombie quest first. Turn in [QT363 Rude Awakening][A Undead, Paladin]',
@@ -90,8 +157,8 @@ PATCHES = {
              '마을 옆 구름벌레를 사냥해서 레벨 [XP2 2]로 올리세요 (직업 퀘스트는 2레벨부터 받을 수 있습니다).'),
         ]),
         ('[QA94978', [
-            ('Grind to [XP10 level 10] (the taming quests need level 10).[A Hunter]',
-             '사냥해서 레벨 [XP10 10]으로 올리세요 (야수 길들이기는 10레벨부터 받을 수 있습니다).[A Hunter]'),
+            ('Grind to [XP10 level 10] (the class quests here need level 10).[A Hunter, Warrior, Druid, Shaman]',
+             '사냥해서 레벨 [XP10 10]으로 올리세요 (여기 직업 퀘스트는 10레벨부터 받을 수 있습니다).[A Hunter, Warrior, Druid, Shaman]'),
         ]),
         ('[QA92703', [
             ('Accept [QA92693 Standing Our Ground] (Aamelia Windfield)[G46.6,81.8Zephras Isle]',
@@ -102,7 +169,41 @@ PATCHES = {
              '완료: [QT92693 Standing Our Ground] (아멜리아 윈드필드)[G46.6,81.8Zephras Isle]'),
         ]),
     ],
+    '05_12-25_BalCon': [
+        # Watching the Roads needs Dalaran's Intentions (game data), a chain the guide does not do
+        ('[QA95981 ', None), ('[QC95981 ', None), ('[QT95981 ', None),
+        # Orc/Troll/Undead reach this from Orgrimmar on foot: the Crossroads and Camp Taurajo flight paths and the
+        # Crossroads hearth (the guide hearths there after the Ruins of Lordaeron) were only in the optional Barrens part
+        ('[F Thunder Bluff]Fly to Thunder Bluff (no flight path yet', [
+            ('[G51.4,30.2 The Barrens]On the way to Thunder Bluff, stop at the Crossroads and discover the [P The Crossroads] flight path (skipped automatically if you already have it).[OC]',
+             '[G51.4,30.2 The Barrens]썬더 블러프 가는 길에 크로스로드에 들러 [P 크로스로드] 비행 지점을 발견하세요 (이미 있으면 저절로 넘어갑니다).[OC]'),
+            ('[G52,29.8 The Barrens]Set your Hearthstone to [S The Crossroads] with the innkeeper (you hearth back here after the Ruins of Lordaeron).',
+             '[G52,29.8 The Barrens]여관주인에게 [S 크로스로드]를 귀환 장소로 설정하세요 (로데론의 폐허 뒤 귀환석으로 돌아옵니다).'),
+            ('[G44.4,59 The Barrens]Going south on the main road, discover the [P Camp Taurajo] flight path.[A Undead, Orc, Troll][OC]',
+             '[G44.4,59 The Barrens]남쪽 큰길로 내려가며 [P 타우라조 야영지] 비행 지점을 발견하세요.[A Undead, Orc, Troll][OC]'),
+        ]),
+    ],
+    '08_40-50_BalCon': [
+        # Boss Tho'grun stands at Camp Cagg in the southwest (game data), not in the southeast
+        ("[G62,72 Badlands]*Find* and kill Boss Tho'grun", ('sub', '[G62,72 Badlands]', '[G12.6,75.5 Badlands]')),
+    ],
+    '09_50-60_BalCon': [
+        ('[QA5213 ', None),  # The Active Agent: "next run" — no later run in the guide, it would sit in the log
+    ],
     '06_25-30_BalCon': [
+        # Blood in the Streets needs Dalaran Patrols handed in (official data): the patrols are done before the run,
+        # so Heart of Disruption is picked up before going in and the dungeon is run once
+        ('[QA92434 Blood', None),
+        ('[QC545 Dalaran Patrols]', None),
+        ('[QT545 Dalaran Patrols]', None),
+        ('Find the way into Dalaran along Lordamere Lake', [
+            ('[G22.4,56.6 Alterac Mountains]Go to the east side of Dalaran\'s walls and kill 6 Dalaran Summoners and 8 Enslaved Earth Elementals: [QC545 Dalaran Patrols]',
+             '[G22.4,56.6 Alterac Mountains]달라란 성벽 동쪽으로 가서 달라란 소환사 6명과 노예 바위 정령 8마리를 처치하세요: [QC545 달라란 순찰]'),
+            ('[G61.6,20.8 Hillsbrad Foothills]Back in Tarren Mill, turn in [QT545 Dalaran Patrols] — Dungeon chain (Dalaran)',
+             '[G61.6,20.8 Hillsbrad Foothills]타렌 밀로 돌아가 퀘스트 완료: [QT545 달라란 순찰] — ◆던전 연계(달라란)'),
+            ('[G61.6,20.8 Hillsbrad Foothills]Then accept [QA92434 Blood in the Streets] — Dungeon prereq (Dalaran)',
+             '[G61.6,20.8 Hillsbrad Foothills]이어서 퀘스트 수락: [QA92434 Blood in the Streets] — ◆던전 선행(달라란)'),
+        ]),
         ('[G45.2,63.8 Orgrimmar][F Camp Taurajo]', [
             ('[G45.2,63.8 Orgrimmar][F Thunder Bluff]Fly to Thunder Bluff first.[OC]',
              '[G45.2,63.8 Orgrimmar][F 썬더 블러프]먼저 썬더 블러프로 비행하세요.[OC]'),
@@ -121,6 +222,46 @@ PATCHES = {
         ]),
     ],
     '07_30-40_BalCon': [
+        ('enter the Library wing (keep collecting', [
+            ('[G56.2,92.2 Undercity]Level 33 now and no "Into The Scarlet Monastery" yet? Accept it from Varimathras in the Royal Quarter before the Library (its Houndmaster Loksey objective is only there): [QA1048 Into The Scarlet Monastery]',
+             '[G56.2,92.2 Undercity]33레벨이 됐는데 "붉은십자군 수도원으로"가 없다면 도서관 전에 왕실 지구 바리마트라스에게 받으세요 (사냥개조련사 록시는 도서관에만 있습니다): [QA1048 붉은십자군 수도원으로]'),
+        ]),
+        # The Drowned City chain (game data): The Vile Reef -> The Gurubashi Legends of Old (a book at the Ruins of
+        # Zul'Kunda) -> Locating the Lost City (the cave) -> the quests inside, which also want Enemies in the Water.
+        # It is all done on the second Stranglethorn visit (the log is full on the first): the book with the
+        # Zul'Kunda trolls, the cave and the skirmishers right before the run, handed in at Grom'gol before going in.
+        ('[QA95770 Locating', None), ('[QA95773 Enemies', None), ('[QC95770 Locating', None),
+        ('[QC95773 Enemies', None), ('[QT95770 Locating', None), ('[QT95773 Enemies', None),
+        ('If offered, accept next: [QA95775', None), ('If offered, accept next: [QA95776', None),
+        # Trollbane is only handed in at Hammerfall in the 40-50 guide: taken on the second visit, it keeps the log
+        # under 20 through Desolace
+        ('[QA638 Trollbane]', None),
+        ('[G39.8,36.8 Stranglethorn Vale]Kill Shadowmaw Panthers', [
+            ('[G32.2,27.7 Stranglethorn Vale]Accept from Nimboya: [QA638 Trollbane] (deliver to Hammerfall in Arathi — later)',
+             '[G32.2,27.7 Stranglethorn Vale]님보야에게 퀘스트 수락: [QA638 트롤베인] (아라시 고원 해머폴에 전달 — 나중에)'),
+            ("[G32.3,27.7 Stranglethorn Vale]Next to him, accept from Kin'weelay: [QA95748 The Gurubashi Legends of Old] — Dungeon prereq (Drowned City)",
+             '[G32.3,27.7 Stranglethorn Vale]바로 옆 킨윌레이에게 퀘스트 수락: [QA95748 구루바시의 옛 전설] — ◆던전 선행(가라앉은 도시)'),
+        ]),
+        ("[G33.6,19.2 Stranglethorn Vale]Kill Sin'Dall", [
+            ("[G23,12 Stranglethorn Vale]At the Ruins of Zul'Kunda, click the \"Fall of Gurubashi\" book: [QC95748 The Gurubashi Legends of Old]",
+             '[G23,12 Stranglethorn Vale]줄쿤다 폐허에서 "구루바시의 몰락" 책을 클릭하세요: [QC95748 구루바시의 옛 전설]'),
+        ]),
+        ('* The Drowned City — about', [
+            ("[G32.3,27.7 Stranglethorn Vale]Turn in to Kin'weelay: [QT95748 The Gurubashi Legends of Old]",
+             '[G32.3,27.7 Stranglethorn Vale]킨윌레이에게 퀘스트 완료: [QT95748 구루바시의 옛 전설]'),
+            ("[G32.3,27.7 Stranglethorn Vale]Then accept from Kin'weelay: [QA95770 Locating the Lost City] — Dungeon prereq (Drowned City)",
+             '[G32.3,27.7 Stranglethorn Vale]이어서 킨윌레이에게 퀘스트 수락: [QA95770 잃어버린 도시 찾기] — ◆던전 선행(가라앉은 도시)'),
+            ("[G32.2,28.9 Stranglethorn Vale]Accept from Commander Aggro'gosh: [QA95773 Enemies in the Water] — Dungeon prereq (Drowned City)",
+             '[G32.2,28.9 Stranglethorn Vale]사령관 아그로고쉬에게 퀘스트 수락: [QA95773 물속의 적] — ◆던전 선행(가라앉은 도시)'),
+            ('[G21.4,27.9 Stranglethorn Vale]Swim west past the Vile Reef and find the underwater cave: [QC95770 Locating the Lost City]',
+             '[G21.4,27.9 Stranglethorn Vale]썩은내 산호초 서쪽으로 헤엄쳐 바닷속 동굴을 찾으세요: [QC95770 잃어버린 도시 찾기]'),
+            ('[G23.1,30.6 Stranglethorn Vale]Kill Brinescale Skirmishers around the cave for 10 tridents: [QC95773 Enemies in the Water]',
+             '[G23.1,30.6 Stranglethorn Vale]동굴 주변 브라인스케일 척후병을 잡아 삼지창 10개를 모으세요: [QC95773 물속의 적]'),
+            ("[G32.3,27.7 Stranglethorn Vale]Swim back to Grom'gol and turn in to Kin'weelay (the quests inside need it): [QT95770 Locating the Lost City]",
+             '[G32.3,27.7 Stranglethorn Vale]그롬골로 돌아가 킨윌레이에게 퀘스트 완료 (던전 안 퀘스트를 받으려면 필요합니다): [QT95770 잃어버린 도시 찾기]'),
+            ("[G32.2,28.9 Stranglethorn Vale]Turn in to Commander Aggro'gosh: [QT95773 Enemies in the Water]",
+             '[G32.2,28.9 Stranglethorn Vale]사령관 아그로고쉬에게 퀘스트 완료: [QT95773 물속의 적]'),
+        ]),
         ('[QA1102', [
             ('[G61.5,80.9 Thunder Bluff]On the Hunter Rise, turn in to Melor Stonehoof: [QT1131 Steelsnap]',
              '[G61.5,80.9 Thunder Bluff]사냥꾼의 봉우리 멜로르 스톤후프에게 퀘스트 완료: [QT1131 무쇠이빨]'),
@@ -128,6 +269,7 @@ PATCHES = {
     ],
 }
 
+RUN_IF_NO_FP = re.compile(r"if you have the flight path|no flight path|don't have the flight path|or run\b", re.I)
 report = collections.Counter()
 notes_log = []
 
@@ -376,6 +518,15 @@ class Guide:
                 if at is None:
                     notes_log.append('PATCH %s: anchor %r not found' % (stem, anchor))
                     continue
+                if lines is None:  # a line the route never finishes: taken out
+                    del en[at], ko[at]
+                    report['lines taken out'] += 1
+                    continue
+                if isinstance(lines, tuple):  # ('sub', old, new): the same text change in both languages
+                    _, a, b = lines
+                    en[at], ko[at] = en[at].replace(a, b), ko[at].replace(a, b)
+                    report['lines corrected from the game data'] += 1
+                    continue
                 en[at:at] = [a for a, _ in lines]
                 ko[at:at] = [b for _, b in lines]
                 report['lines added for the official quest order'] += len(lines)
@@ -432,10 +583,9 @@ class Guide:
         return (self.cur_map, x, y)
 
     def gate(self, qid):
-        if not self.autoskip or qid in KEEP or qid not in QLV:
+        if not self.autoskip:
             return None
-        n = QLV[qid] + MARGIN
-        return n if n <= 60 else None  # past the level cap the rule never leaves a quest out
+        return chain_gate(qid)
 
     def emit(self, step, holding=True, block=None):
         """block: the level of the "before level N" stretch the step belongs to, or None."""
@@ -980,6 +1130,8 @@ class Guide:
             node = db.find_taxi(name)
             if node:
                 g = {'t': 'fly', 'location': node['name'].split(',')[0], 'node': node['node']}
+                if RUN_IF_NO_FP.search(line.en_raw):  # BalCon: "if you don't have the flight path, run" — keep that
+                    g['note'], g['keepnote'] = T('No flight path yet? Run there', '비행 지점이 없으면 달려가세요'), True
                 inn = db.find_inn(name)
                 if inn:
                     g['area'] = inn['area']

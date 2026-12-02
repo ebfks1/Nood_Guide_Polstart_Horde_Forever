@@ -1,10 +1,10 @@
 guide nood-ko/dungeon-19-blackrock-spire
 title 던전: 검은바위 첨탑 하층
-levels 56-57
+levels 57-58
 zone map 1454
 faction Horde
 folder Nood 가이드
-why 56레벨에 Nood 가이드가 새 탭으로 엽니다: 검은바위 첨탑 하층 선행 퀘스트, 던전 퀘스트 수락, 입구까지, 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
+why 57레벨에 Nood 가이드가 새 탭으로 엽니다: 검은바위 첨탑 하층 선행 퀘스트, 던전 퀘스트 수락, 입구까지, 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
 coords era
 # Written by tools/emit_guide.py from 09_50-60_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
@@ -44,7 +44,7 @@ step
   accept 4867
 
 step
-  accept 4742 -- 입구 근처 방패부대 첩보원에게 받을 수 있으면 퀘스트 수락
+  accept 4742 optional -- 입구 근처 방패부대 첩보원에게 받을 수 있으면 퀘스트 수락
 
 step
   complete 4729 -- 도끼부대 새끼 검은늑대를 우리에 담아 오세요

@@ -87,12 +87,11 @@ step
   turnin 494 npc 2215
 
 step
-  when level<28
   zone map 1424
   accept 527 npc 2215
 
 step
-  when level<26
+  when level<38
   zone map 1424
   accept 498 npc 2229
 
@@ -115,12 +114,12 @@ step
   goto 78,40.5 r 20 map 1424 -- 요새 내부로 들어가세요
 
 step
-  when level<26
+  when level<38
   zone map 1424
   interact 1722 quest 498.2 -- 토그타르를 구출하세요
 
 step
-  when level<26
+  when level<38
   zone map 1424
   interact 1721 quest 498.1 -- 교도관 에스턴도 주변 어딘가에 있습니다
 
@@ -137,12 +136,12 @@ step
   collect 3477 quest 496.2
 
 step
-  when level<26
+  when level<38
   zone map 1424
   turnin 498 npc 2229
 
 step
-  when level>=26
+  when level>=38
   when complete 498
   zone map 1424
   turnin 498 npc 2229
@@ -184,7 +183,6 @@ step
   goto 35.2,42.6 r 20 map 1424 -- 서쪽에 있는 농장으로 이동하세요
 
 step
-  when level<28
   zone map 1424
   kill 2266 quest 527.1
   kill 2360 quest 527.2
@@ -192,18 +190,10 @@ step
   kill 2403 quest 527.4
 
 step
-  when level<28
   zone map 1424
   turnin 527 npc 2215
 
 step
-  when level>=28
-  when complete 527
-  zone map 1424
-  turnin 527 npc 2215
-
-step
-  when level<29
   zone map 1424
   accept 528 npc 2215
 
@@ -212,7 +202,6 @@ step
   goto 32.6,35.4 r 20 map 1424 -- 농장으로 돌아가세요
 
 step
-  when level<29
   zone map 1424
   kill 2267 quest 528.1 @35.2,47 map 1424 -- 소작농을 처치해 완수하세요
 
@@ -222,13 +211,6 @@ step
   kill 2451 quest 567.4 @36,46 map 1424 -- 농부 칼라바를 처치하세요
 
 step
-  when level<29
-  zone map 1424
-  turnin 528 npc 2215
-
-step
-  when level>=29
-  when complete 528
   zone map 1424
   turnin 528 npc 2215
 
@@ -238,7 +220,6 @@ step
   accept 98094 npc 2215 optional -- 고위집행관 다살리아에게 Scout Support
 
 step
-  when level<30
   zone map 1424
   accept 529 npc 2215
 
@@ -513,23 +494,14 @@ step
   fly "Tarren Mill"
 
 step
-  when level<30
   zone map 1424
   complete 529 @33,48.8 map 1424 -- 농장에서 퀘스트를 완수하세요
 
 step
-  when level<30
   zone map 1424
   turnin 529 npc 2215
 
 step
-  when level>=30
-  when complete 529
-  zone map 1424
-  turnin 529 npc 2215
-
-step
-  when level<30
   zone map 1424
   accept 532 npc 2215
 
@@ -539,22 +511,18 @@ step
   kill 2448 quest 567.1 @29.4,43 map 1424 -- 시청으로 들어가 서기관 호레이스 화이트스타드를 처치하세요
 
 step
-  when level<30
   zone map 1424
   kill 2335 quest 532.1 @30,42.8 map 1424 -- 집정관 번사이드를 처치하세요
 
 step
-  when level<30
   zone map 1424
   interact 1761 quest 532.3 -- 번사이드 앞에 있는 선언문을 파괴하세요
 
 step
-  when level<30
   zone map 1424
   collect 3657 quest 532.4 @29.6,41.6 map 1424 -- 마을의 기록부를 빼내오세요
 
 step
-  when level<30
   zone map 1424
   kill 2387 quest 532.2 -- 힐스브래드 원로를 처치를 완수하세요
 
@@ -564,18 +532,10 @@ step
   kill 2449 quest 567.2 @34,38.8 map 1424 -- 민간인 월카스를 *찾아서* 처치하세요
 
 step
-  when level<30
   zone map 1424
   turnin 532 npc 2215
 
 step
-  when level>=30
-  when complete 532
-  zone map 1424
-  turnin 532 npc 2215
-
-step
-  when level<32
   zone map 1424
   accept 539 npc 2215
 
@@ -589,7 +549,6 @@ step
   kill 2450 quest 567.3 -- 광부 하켓을 찾아 처치하세요
 
 step
-  when level<32
   zone map 1424
   kill 2305 quest 539.1 -- 힐스브래드 광부들과 현장감독 본즈를 처치해 완수하세요
   kill 2269 quest 539.2
@@ -621,13 +580,6 @@ step
   turnin 567 npc 2215
 
 step
-  when level<32
-  zone map 1424
-  turnin 539 npc 2215
-
-step
-  when level>=32
-  when complete 539
   zone map 1424
   turnin 539 npc 2215
 
@@ -675,26 +627,16 @@ step
   accept 545 npc 2410
 
 step
-  label q96987
   zone map 1416
-  complete 545 @21,80 map 1416 -- 던전을 나와 달라란 외곽에서 달라란 소환사 6명·노예 바위 정령 8마리
+  kill 2358 quest 545.1 @22.4,56.6 map 1416 -- 달라란 성벽 동쪽으로 가서 달라란 소환사 6명과 노예 바위 정령 8마리를 처치하세요
+  kill 2359 quest 545.2 @22.4,56.6 map 1416
 
 step
   zone map 1424
   turnin 545 npc 2410
 
 step
-  zone map 1424
-  accept 92434 npc 2410
-
-step
-  complete 92434 -- 로더미어 호수를 따라 달라란으로 들어가는 길을 찾으세요
-
-step
-  zone map 1421
-  turnin 92434 npc 269127
-
-step
+  label q96987
   fly "Undercity"
 
 step

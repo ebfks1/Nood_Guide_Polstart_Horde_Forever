@@ -87,12 +87,11 @@ step
   turnin 494 npc 2215
 
 step
-  when level<28
   zone map 1424
   accept 527 npc 2215
 
 step
-  when level<26
+  when level<38
   zone map 1424
   accept 498 npc 2229
 
@@ -115,12 +114,12 @@ step
   goto 78,40.5 r 20 map 1424 -- Go inside the keep
 
 step
-  when level<26
+  when level<38
   zone map 1424
   interact 1722 quest 498.2 -- Free Tog'thar
 
 step
-  when level<26
+  when level<38
   zone map 1424
   interact 1721 quest 498.1 -- Jailor Eston is somewhere nearby too
 
@@ -137,12 +136,12 @@ step
   collect 3477 quest 496.2
 
 step
-  when level<26
+  when level<38
   zone map 1424
   turnin 498 npc 2229
 
 step
-  when level>=26
+  when level>=38
   when complete 498
   zone map 1424
   turnin 498 npc 2229
@@ -184,7 +183,6 @@ step
   goto 35.2,42.6 r 20 map 1424 -- Go to the farms to the west
 
 step
-  when level<28
   zone map 1424
   kill 2266 quest 527.1
   kill 2360 quest 527.2
@@ -192,18 +190,10 @@ step
   kill 2403 quest 527.4
 
 step
-  when level<28
   zone map 1424
   turnin 527 npc 2215
 
 step
-  when level>=28
-  when complete 527
-  zone map 1424
-  turnin 527 npc 2215
-
-step
-  when level<29
   zone map 1424
   accept 528 npc 2215
 
@@ -212,7 +202,6 @@ step
   goto 32.6,35.4 r 20 map 1424 -- Go back to the farms
 
 step
-  when level<29
   zone map 1424
   kill 2267 quest 528.1 @35.2,47 map 1424 -- Kill peasants
 
@@ -222,13 +211,6 @@ step
   kill 2451 quest 567.4 @36,46 map 1424 -- Kill Farmer Kalaba
 
 step
-  when level<29
-  zone map 1424
-  turnin 528 npc 2215
-
-step
-  when level>=29
-  when complete 528
   zone map 1424
   turnin 528 npc 2215
 
@@ -238,7 +220,6 @@ step
   accept 98094 npc 2215 optional -- From High Executor Darthalia
 
 step
-  when level<30
   zone map 1424
   accept 529 npc 2215
 
@@ -513,23 +494,14 @@ step
   fly "Tarren Mill"
 
 step
-  when level<30
   zone map 1424
   complete 529 @33,48.8 map 1424 -- Finish the quest at the farms
 
 step
-  when level<30
   zone map 1424
   turnin 529 npc 2215
 
 step
-  when level>=30
-  when complete 529
-  zone map 1424
-  turnin 529 npc 2215
-
-step
-  when level<30
   zone map 1424
   accept 532 npc 2215
 
@@ -539,22 +511,18 @@ step
   kill 2448 quest 567.1 @29.4,43 map 1424 -- Go into the town hall and kill Clerk Horace Whitesteed
 
 step
-  when level<30
   zone map 1424
   kill 2335 quest 532.1 @30,42.8 map 1424 -- Kill Magistrate Burnside
 
 step
-  when level<30
   zone map 1424
   interact 1761 quest 532.3 -- Destroy the proclamation in front of Burnside
 
 step
-  when level<30
   zone map 1424
   collect 3657 quest 532.4 @29.6,41.6 map 1424 -- Take the town registry
 
 step
-  when level<30
   zone map 1424
   kill 2387 quest 532.2 -- Finish killing the Hillsbrad councilmen
 
@@ -564,18 +532,10 @@ step
   kill 2449 quest 567.2 @34,38.8 map 1424 -- *Find* and kill Citizen Wilkes
 
 step
-  when level<30
   zone map 1424
   turnin 532 npc 2215
 
 step
-  when level>=30
-  when complete 532
-  zone map 1424
-  turnin 532 npc 2215
-
-step
-  when level<32
   zone map 1424
   accept 539 npc 2215
 
@@ -589,7 +549,6 @@ step
   kill 2450 quest 567.3 -- Find and kill Miner Hackett
 
 step
-  when level<32
   zone map 1424
   kill 2305 quest 539.1 -- Kill Hillsbrad miners and Foreman Bonds
   kill 2269 quest 539.2
@@ -621,13 +580,6 @@ step
   turnin 567 npc 2215
 
 step
-  when level<32
-  zone map 1424
-  turnin 539 npc 2215
-
-step
-  when level>=32
-  when complete 539
   zone map 1424
   turnin 539 npc 2215
 
@@ -675,26 +627,16 @@ step
   accept 545 npc 2410
 
 step
-  label q96987
   zone map 1416
-  complete 545 @21,80 map 1416 -- Leave the dungeon; outside Dalaran kill 6 Dalaran Summoners and 8 En…
+  kill 2358 quest 545.1 @22.4,56.6 map 1416 -- Go to the east side of Dalaran's walls and kill 6 Dalaran Summoners…
+  kill 2359 quest 545.2 @22.4,56.6 map 1416
 
 step
   zone map 1424
   turnin 545 npc 2410
 
 step
-  zone map 1424
-  accept 92434 npc 2410
-
-step
-  complete 92434 -- Find the way into Dalaran along Lordamere Lake
-
-step
-  zone map 1421
-  turnin 92434 npc 269127
-
-step
+  label q96987
   fly "Undercity"
 
 step

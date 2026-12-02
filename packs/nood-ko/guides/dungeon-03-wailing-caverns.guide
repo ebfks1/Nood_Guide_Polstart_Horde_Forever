@@ -9,24 +9,121 @@ coords era
 # Written by tools/emit_guide.py from 05_12-25_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
 step
+  accept 870 npc 3448
+
+step
+  zone map 1413
+  complete 870 @44,22 map 1413
+
+step
+  turnin 870 npc 3448
+
+step
+  accept 877 npc 3448
+
+step
+  zone map 1413
+  complete 877 @55,42 map 1413
+
+step
+  turnin 877 npc 3448
+
+step
+  accept 880 npc 3448
+
+step
+  zone map 1413
+  collect 5098 quest 880.1 @47.6,40 map 1413
+
+step
+  turnin 880 npc 3448
+
+step
+  accept 1489 npc 3448
+
+step
+  turnin 1489 npc 5769
+
+step
+  accept 1490 npc 5769
+
+step
+  turnin 1490 npc 5770
+
+step
+  accept 865 npc 3446
+
+step
+  zone map 1413
+  collect 5055 quest 865.1 @57,52 map 1413
+
+step
+  turnin 865 npc 3446
+
+step
   accept 914 npc 5770
+
+step
+  accept 959 npc 3665
+
+step
+  accept 962 npc 3419
+
+step
+  accept 1491 npc 3446
+
+step
+  zone map 1413
+  accept 1486 npc 5767
 
 step
   zone map 1413
   accept 1487 npc 5768
 
 step
+  zone map 1413
+  goto 46,36.4 r 20 map 1413 -- 통곡의 동굴로 들어가세요
+
+step
+  zone map 1413
+  collect 6443 quest 1486.1 -- 돌연변이 짐승 가죽 20개
+
+step
   complete 1487 -- 돌연변이 약탈자·독사·휘청괴물·공포송곳니 각 7마리
 
 step
+  zone map 1413
+  collect 5334 quest 959.1 -- 미치광이 매글리시의 포도주
+
+step
+  zone map 1413
+  collect 5339 quest 962.1 -- 불뱀꽃 10개
+
+step
   complete 914 -- 드루이드 우두머리 4명의 보석
+
+step
+  zone map 1413
+  collect 6464 quest 1491.1 -- 통곡의 정수 6개
 
 step
   accept 6981 item 10441
 
 step
   zone map 1413
+  turnin 1486 npc 5767
+
+step
+  zone map 1413
   turnin 1487 npc 5768
+
+step
+  zone map 1413
+  turnin 1491 npc 3446
+
+step
+  zone map 1413
+  turnin 959 npc 3665
 
 step
   zone map 1413
@@ -36,3 +133,7 @@ step
 step
   zone map 1456
   turnin 914 npc 5770
+
+step
+  zone map 1456
+  turnin 962 npc 3419

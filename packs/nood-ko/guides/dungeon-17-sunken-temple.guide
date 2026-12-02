@@ -9,6 +9,54 @@ coords era
 # Written by tools/emit_guide.py from 09_50-60_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
 step
+  accept 1424 npc 1443
+
+step
+  zone map 1435
+  collect 6175 quest 1424.1
+
+step
+  turnin 1424 npc 1443
+
+step
+  accept 1429 npc 1443
+
+step
+  turnin 1429 npc 5598
+
+step
+  accept 1444 npc 5598
+
+step
+  turnin 1444 npc 1443
+
+step
+  accept 3380 npc 8115
+
+step
+  turnin 3380 npc 7771
+
+step
+  accept 3444 npc 7771
+
+step
+  zone map 1413
+  collect 10556 quest 3444.1 @62.5,38.5 map 1413
+
+step
+  turnin 3444 npc 7771
+
+step
+  accept 4787 npc 8579
+
+step
+  zone map 1425
+  collect 12402 quest 4787.1 @57.6,86.8 map 1425
+
+step
+  turnin 4787 npc 8579
+
+step
   accept 1446 npc 5598
 
 step
@@ -19,6 +67,18 @@ step
 
 step
   accept 3528 npc 8579
+
+step
+  zone map 1435
+  accept 1445 npc 1443
+
+step
+  zone map 1435
+  goto 69.9,53.6 r 20 map 1435 -- 동쪽 눈물의 연못 가운데 가라앉은 신전 입구로 내려가세요
+
+step
+  zone map 1435
+  collect 6181 quest 1445.1 -- 아탈라이 트롤에게서 학카르의 우상 20개를 모으세요
 
 step
   complete 3446 -- 학카르의 제단을 찾으세요
@@ -36,5 +96,13 @@ step
   turnin 3373
 
 step
+  zone map 1435
+  turnin 1445 npc 1443
+
+step
   zone map 1446
   turnin 3528 npc 8579
+
+step
+  when complete 1446
+  turnin 1446 npc 5598

@@ -168,7 +168,7 @@ step
   collect 8428 quest 2605.1 -- Collect the Laden Dew
 
 step
-  when level<51
+  when level<57
   zone map 1446
   complete 82 @36,50 map 1446 -- Kill Centipaar to complete
 
@@ -233,18 +233,18 @@ step
   turnin 3362 npc 7876
 
 step
-  when level<51
+  when level<57
   zone map 1446
   turnin 82 npc 5594
 
 step
-  when level>=51
+  when level>=57
   when complete 82
   zone map 1446
   turnin 82 npc 5594
 
 step
-  when level<52
+  when level<57
   zone map 1446
   accept 10 npc 7724
 
@@ -261,23 +261,23 @@ step
   goto 55,69 r 20 map 1446 -- Go down the spiral and enter the second tunnel heading north here
 
 step
-  when level<52
+  when level<57
   zone map 1446
   complete 10 @55,71 map 1446 -- At the first fork in the tunnel go right and pass the round room
 
 step
-  when level<52
+  when level<57
   zone map 1446
   turnin 10 npc 7724
 
 step
-  when level>=52
+  when level>=57
   when complete 10
   zone map 1446
   turnin 10 npc 7724
 
 step
-  when level<52
+  when level<57
   zone map 1446
   accept 110 npc 7724
 
@@ -287,7 +287,7 @@ step
   turnin 110 npc 5594
 
 step
-  when level<52
+  when level<57
   zone map 1446
   accept 113 npc 5594
 
@@ -297,7 +297,7 @@ step
   turnin 113 npc 7724
 
 step
-  when level<52
+  when level<57
   zone map 1446
   accept 32 npc 7724
 
@@ -455,7 +455,7 @@ step
   goto 3,61 r 20 map 1418 -- At the far southwest corner here
 
 step
-  when level<52
+  when level<56
   zone map 1427
   accept 3441 npc 8479
 
@@ -465,7 +465,7 @@ step
   turnin 3441 npc 8479
 
 step
-  when level<52
+  when level<56
   zone map 1427
   accept 3442 npc 8479
 
@@ -519,12 +519,12 @@ step
   kill 5854 quest 7723.1 @37.2,45.1 map 1427 -- Kill golems to complete
 
 step
-  when level<52
+  when level<56
   zone map 1427
   collect 10511 quest 3442.2 @37.2,45.1 map 1427 -- Finish collecting the golem oil
 
 step
-  when level<52
+  when level<56
   zone map 1427
   collect 10509 quest 3442.1 @57,46 map 1427 -- Kill elementals to complete
 
@@ -570,18 +570,18 @@ step
   goto 40,54 r 20 map 1427 -- Go up the ramp again, but this time pass the Slag Pit entrance
 
 step
-  when level<52
+  when level<56
   zone map 1427
   turnin 3442 npc 8479
 
 step
-  when level>=52
+  when level>=56
   when complete 3442
   zone map 1427
   turnin 3442 npc 8479
 
 step
-  when level<52
+  when level<56
   zone map 1427
   accept 3443 npc 8479
 
@@ -651,44 +651,44 @@ step
   collect 18960 quest 7728.2 -- Kill Dark Iron Lookouts to get it: STOLEN
 
 step
-  when level<52
+  when level<56
   zone map 1427
   collect 10551 quest 3443.1 -- Kill Steamsmiths and Slavers to complete
 
 step
-  when level<52
+  when level<56
   zone map 1427
   turnin 3443 npc 8479
 
 step
-  when level>=52
+  when level>=56
   when complete 3443
   zone map 1427
   turnin 3443 npc 8479
 
 step
-  when level<54
+  when level<56
   zone map 1427
   accept 3452 npc 8479
 
 step
-  when level<54
+  when level<56
   zone map 1427
   collect 10552 quest 3452.1 -- Kill the Twilight's Hammer to complete
 
 step
-  when level<54
+  when level<56
   zone map 1427
   turnin 3452 npc 8479
 
 step
-  when level>=54
+  when level>=56
   when complete 3452
   zone map 1427
   turnin 3452 npc 8479
 
 step
-  when level<54
+  when level<56
   zone map 1427
   accept 3453 npc 8479
 
@@ -698,7 +698,7 @@ step
   turnin 3453 npc 8479
 
 step
-  when level<54
+  when level<56
   zone map 1427
   accept 3454 npc 8479
 
@@ -708,7 +708,7 @@ step
   turnin 3454 object 149047
 
 step
-  when level<54
+  when level<56
   zone map 1427
   accept 3462 npc 8479
 
@@ -793,26 +793,10 @@ step
 
 step
   zone map 1435
-  turnin 1444 npc 1443
-
-step
-  zone map 1435
-  accept 1445 npc 1443
-
-step
-  zone map 1435
-  goto 69.9,53.6 r 20 map 1435 -- Go down into the sunken temple entrance in the middle of the Pool of…
-
-step
-  zone map 1435
-  collect 6181 quest 1445.1 -- Collect 20 Fetishes of Hakkar from the Atal'ai trolls
+  turnin 1444 npc 1443 -- [Heads-up] Hearth to Orgrimmar soon — keep your Hearthstone
 
 step
   label q3373
-  zone map 1435
-  turnin 1445 npc 1443 -- [Heads-up] Hearth to Orgrimmar soon — keep your Hearthstone
-
-step
   hearth "Orgrimmar"
 
 step
@@ -875,7 +859,7 @@ step
   goto 27,57 r 20 map 1446 -- Head southwest toward this spot
 
 step
-  when level<57
+  when level<60
   zone map 1449
   accept 4290 npc 9619
 
@@ -897,23 +881,23 @@ step
   accept 3845 object 161504
 
 step
-  when level<57
+  when level<60
   zone map 1449
   collect 11504 quest 4290.1 @68.6,56.7 map 1449 -- Click a threshadon carcass to get a chunk
 
 step
-  when level<57
+  when level<60
   zone map 1449
   turnin 4290 npc 9619
 
 step
-  when level>=57
+  when level>=60
   when complete 4290
   zone map 1449
   turnin 4290 npc 9619
 
 step
-  when level<57
+  when level<60
   zone map 1449
   accept 4291 npc 9619
 
@@ -922,17 +906,17 @@ step
   goto 67,73 r 20 map 1449
 
 step
-  when level<57
+  when level<60
   zone map 1449
   collect 11509 quest 4291.1 -- kill all the dinosaurs around the eggs and stay there
 
 step
-  when level<57
+  when level<60
   zone map 1449
   turnin 4291 npc 9619
 
 step
-  when level>=57
+  when level>=60
   when complete 4291
   zone map 1449
   turnin 4291 npc 9619
@@ -1207,7 +1191,7 @@ step
   turnin 3504 npc 8576
 
 step
-  when level<57
+  when level<60
   zone map 1447
   accept 3505 npc 8576
 
@@ -1238,7 +1222,7 @@ step
   collect 10718 quest 3601.4
 
 step
-  when level<57
+  when level<60
   zone map 1447
   kill 6199 quest 3505.1 @57,30.6 map 1447
   kill 6198 quest 3505.2 @57,30.6 map 1447
@@ -1248,12 +1232,12 @@ step
   goto 59,31 r 20 map 1447 -- Go to the stone structure and click the altar
 
 step
-  when level<57
+  when level<60
   zone map 1447
   turnin 3505 object 151286
 
 step
-  when level>=57
+  when level>=60
   when complete 3505
   zone map 1447
   turnin 3505 object 151286
@@ -1443,30 +1427,6 @@ step
   accept 4134 npc 9078
 
 step
-  zone map 1418
-  accept 3906 npc 9084
-
-step
-  zone map 1418
-  accept 4081 object 164867
-
-step
-  fly "Thorium Point"
-
-step
-  zone map 1427
-  goto 34.8,83.9 r 20 map 1427 -- Enter Blackrock Mountain to the south and follow the chains down to…
-
-step
-  complete 3906 -- Kill Overmaster Pyron in the quarry near the entrance
-
-step
-  zone map 1427
-  kill 8891 quest 4081.1 -- Kill the Dark Iron dwarves: KILL ON SIGHT
-  kill 8890 quest 4081.2
-  kill 8892 quest 4081.3
-
-step
   along until q4134
   complete 4134 -- Find the Lost Thunderbrew Recipe in the Grim Guzzler tavern
 
@@ -1475,11 +1435,19 @@ step
 
 step
   zone map 1418
-  turnin 3906 npc 9084
+  accept 3907 npc 9084
 
 step
   zone map 1418
-  turnin 4081 npc 9077 -- [Heads-up] Hearth to Orgrimmar soon — keep your Hearthstone
+  accept 3981 npc 9081
+
+step
+  zone map 1418
+  accept 7201 npc 9078
+
+step
+  zone map 1418
+  accept 4082 object 164868
 
 step
   when complete 4134
@@ -1488,10 +1456,42 @@ step
   turnin 4134 npc 9078
 
 step
+  fly "Thorium Point"
+
+step
+  turnin 3981 -- Turn in to Commander Gor'shak in the prison block: Commander Gor'sha…
+  accept 3982
+  complete 3982 -- Hold off the guards and protect Gor'shak
+  turnin 3982 -- Turn in to Gor'shak
+  accept 4001
+  complete 4001 -- Talk to Kharan Mighthammer in the next cell about the princess
+  complete 3907 -- Kill Lord Incendius and take the information he drops
+  complete 7201 -- Collect 10 Essence of the Elements from golems and golem makers
+
+step
+  complete 4082 -- Kill the high-ranking Dark Iron officials: KILL ON SIGHT
+
+step
   fly "Kargath"
 
 step
+  zone map 1418
+  turnin 3907 npc 9084
+
+step
+  zone map 1418
+  turnin 7201 npc 9078
+
+step
+  zone map 1418
+  turnin 4082 npc 9077 -- [Heads-up] Hearth to Orgrimmar soon — keep your Hearthstone
+
+step
   hearth "Orgrimmar"
+
+step
+  zone map 1454
+  turnin 4001 npc 4949
 
 step
   zone map 1454
@@ -1885,21 +1885,21 @@ step
   turnin 5601 npc 10926
 
 step
-  when level<59
+  when level<60
   zone map 1423
   accept 5149 npc 10926
 
 step
-  when level<59
+  when level<60
   complete 5149 -- Now you need the three parts of Pamela's doll
 
 step
-  when level<59
+  when level<60
   zone map 1423
   turnin 5149 npc 10926
 
 step
-  when level>=59
+  when level>=60
   when complete 5149
   zone map 1423
   turnin 5149 npc 10926
@@ -2076,12 +2076,7 @@ step
 
 step
   label q5125
-  fly "Light's Hope Chapel"
-
-step
-  along
-  zone map 1423
-  accept 5213 npc 11035 optional -- Then accept from Betina Bigglezink
+  fly "Light's Hope Chapel" -- No flight path yet? Run there
 
 step
   label q5122

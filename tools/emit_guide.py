@@ -155,7 +155,7 @@ def goal_lines(g, lang, along, stats):
     if g.get('only'):
         tail += ' only ' + cond(g['only'])
     note = txt(g.get('note'), lang) if g.get('note') else None
-    if SIMPLE and note and not g.get('_ready'):
+    if SIMPLE and note and not (g.get('_ready') or g.get('keepnote')):
         note = short(note) or None
     note = (' -- ' + re.sub(r'\s*[\r\n]+\s*', ' ', note).strip()) if note else ''
     written = g.get('_w') and 'map' in g

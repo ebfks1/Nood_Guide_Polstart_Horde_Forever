@@ -73,7 +73,7 @@ step
 
 step
   when level<13
-  fly "Crossroads"
+  fly "Crossroads" -- 비행 지점이 없으면 달려가세요
 
 step
   when level<13
@@ -99,13 +99,12 @@ step
 
 step
   when level<13
-  when level<16
+  when level<19
   zone map 1413
   accept 844 npc 3338
 
 step
   when level<13
-  when level<17
   zone map 1413
   accept 869 npc 3464
 
@@ -116,7 +115,7 @@ step
 
 step
   when level<13
-  when level<16
+  when level<19
   zone map 1413
   collect 5087 quest 844.1 -- 한 번에 도둑 랩터를 완수하지 않고, 주변을 돌아다닐 때마다 수행하세요
 
@@ -128,13 +127,12 @@ step
 
 step
   when level<13
-  when level<17
+  when level<19
   zone map 1413
   accept 845 npc 3338
 
 step
   when level<13
-  when level<20
   zone map 1413
   accept 850 npc 3389
 
@@ -156,7 +154,6 @@ step
 
 step
   when level<13
-  when level<20
   zone map 1413
   collect 5022 quest 850.1 @42.8,23.4 map 1413 -- 바라크 코도베인을 처치하세요
 
@@ -173,7 +170,7 @@ step
 
 step
   when level<13
-  when level<17
+  when level<19
   zone map 1413
   collect 5086 quest 845.1
 
@@ -202,7 +199,6 @@ step
 
 step
   when level<13
-  when level<17
   zone map 1413
   collect 5062 quest 869.1 -- 랩터 머리를 완수하세요
 
@@ -227,7 +223,7 @@ step
 
 step
   only Undead,Orc,Troll,Skyborne
-  fly "Thunder Bluff"
+  fly "Thunder Bluff" -- 비행 지점이 없으면 달려가세요
 
 step
   zone map 1456
@@ -242,7 +238,7 @@ step
   getfp "Thunder Bluff"
 
 step
-  fly "Orgrimmar"
+  fly "Orgrimmar" -- 비행 지점이 없으면 달려가세요
 
 step
   along until q5725
@@ -274,7 +270,20 @@ step
   turnin 5730 npc 4949
 
 step
-  fly "Thunder Bluff"
+  zone map 1413
+  getfp "Crossroads"
+
+step
+  zone map 1413
+  sethome "The Crossroads"
+
+step
+  only Undead,Orc,Troll
+  zone map 1413
+  getfp "Camp Taurajo"
+
+step
+  fly "Thunder Bluff" -- 비행 지점이 없으면 달려가세요
 
 step
   label q5724
@@ -519,7 +528,6 @@ step
   turnin 870 npc 3448
 
 step
-  when level<20
   zone map 1413
   accept 850 npc 3389
 
@@ -528,18 +536,10 @@ step
   accept 855 npc 3389
 
 step
-  when level<20
   zone map 1413
   collect 5022 quest 850.1 @42.8,23.4 map 1413 -- 바라크 코도베인을 처치하세요
 
 step
-  when level<20
-  zone map 1413
-  turnin 850 npc 3389
-
-step
-  when level>=20
-  when complete 850
   zone map 1413
   turnin 850 npc 3389
 
@@ -693,7 +693,7 @@ step
   turnin 3281 npc 3464
 
 step
-  fly "Thunder Bluff"
+  fly "Thunder Bluff" -- 비행 지점이 없으면 달려가세요
 
 step
   zone map 1456
@@ -744,34 +744,6 @@ step
 
 step
   zone map 1413
-  accept 1486 npc 5767
-
-step
-  zone map 1413
-  goto 46,36.4 r 20 map 1413 -- 통곡의 동굴로 들어가세요
-
-step
-  zone map 1413
-  collect 6443 quest 1486.1 -- 돌연변이 짐승 가죽 20개
-
-step
-  zone map 1413
-  collect 5334 quest 959.1 -- 미치광이 매글리시의 포도주
-
-step
-  zone map 1413
-  collect 5339 quest 962.1 -- 불뱀꽃 10개
-
-step
-  zone map 1413
-  collect 6464 quest 1491.1 -- 통곡의 정수 6개
-
-step
-  zone map 1413
-  turnin 1486 npc 5767
-
-step
-  zone map 1413
   collect 5030 quest 855.1 -- 켄타우로스의 팔보호구 15개를 다 채우세요
 
 step
@@ -790,14 +762,6 @@ step
   goto 63,37.2 r 20 map 1413 -- 비행 조련사와 부두 사이의 고블린 스퍼터밸브에게 말을 걸어 "빛나는 조각" 대화를 고르세요
 
 step
-  zone map 1413
-  turnin 1491 npc 3446
-
-step
-  zone map 1413
-  turnin 959 npc 3665
-
-step
   along
   zone map 1413
   accept 92706 object 3972 optional -- 톱니항 현상수배 게시판을 클릭해 퀘스트 수락: 수배
@@ -811,7 +775,7 @@ step
   turnin 92706 npc 3391
 
 step
-  fly "Ratchet"
+  fly "Ratchet" -- 비행 지점이 없으면 달려가세요
 
 step
   only Warrior,Tauren
@@ -858,12 +822,6 @@ step
   complete 4921 @49,50 map 1413 -- 타우라조 야영지를 향해 큰길을 따라 남쪽으로 이동합니다
 
 step
-  when complete 962
-  label q962
-  zone map 1456
-  turnin 962 npc 3419
-
-step
   when onquest 3369
   label q3369
   zone map 1456
@@ -871,7 +829,7 @@ step
 
 step
   only Priest,Warlock
-  label q914
+  label q962
   zone map 1440
   getfp "Zoram'gar Outpost"
 
@@ -887,6 +845,7 @@ step
 
 step
   only Priest,Warlock
+  label q914
   fly "Thunder Bluff"
 
 step
@@ -938,7 +897,7 @@ step
   goto 50.8,13.6 r 20 map 1411 -- 오그리마 북문 밖 비행선 탑승장에서 언더시티행 비행선을 타세요
 
 step
-  fly "Undercity"
+  fly "Undercity" -- 비행 지점이 없으면 달려가세요
 
 step
   zone map 1458
@@ -956,12 +915,6 @@ step
   when level<25
   zone map 1421
   accept 516 npc 2121
-
-step
-  only Orc,Undead,Tauren
-  when level<24
-  zone map 1421
-  accept 95981 npc 2121
 
 step
   zone map 1421
@@ -986,13 +939,6 @@ step
   kill 1973 quest 516.2
 
 step
-  only Orc,Undead,Tauren
-  when level<24
-  zone map 1421
-  kill 1888 quest 95981.1 @57,77.4 map 1421 -- 동굴 남쪽의 달라란 마술사 8·파수꾼 8 처치
-  kill 1889 quest 95981.2 @57,77.4 map 1421
-
-step
   along
   level 22
 
@@ -1008,20 +954,7 @@ step
   turnin 516 npc 2121
 
 step
-  only Orc,Undead,Tauren
-  when level<24
-  zone map 1421
-  turnin 95981 npc 2121
-
-step
-  only Orc,Undead,Tauren
-  when level>=24
-  when complete 95981
-  zone map 1421
-  turnin 95981 npc 2121
-
-step
-  fly "Undercity"
+  fly "Undercity" -- 비행 지점이 없으면 달려가세요
 
 step
   label q1013

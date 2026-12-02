@@ -9,6 +9,14 @@ coords era
 # Written by tools/emit_guide.py from 06_25-30_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
 step
+  zone map 1417
+  accept 95663 npc 2787
+
+step
+  zone map 1437
+  turnin 95663 npc 13155
+
+step
   zone map 1437
   accept 95682 npc 13155
 

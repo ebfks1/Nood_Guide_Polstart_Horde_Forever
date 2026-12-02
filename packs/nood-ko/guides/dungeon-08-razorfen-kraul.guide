@@ -16,6 +16,24 @@ step
   accept 1102 npc 4451
 
 step
+  fly "Ratchet"
+
+step
+  zone map 1413
+  accept 1221 npc 3446
+
+step
+  zone map 1413
+  goto 42.3,89.9 r 20 map 1413 -- 불모의 땅 남쪽 끝 가시덩굴 우리로 들어가세요
+
+step
+  zone map 1413
+  collect 5876 quest 1221.1 -- 구멍 뚫린 상자로 코킁킁을 불러 청엽수 줄기 6개
+  collect 5880 quest 1221.2
+  collect 5897 quest 1221.3
+  collect 6684 quest 1221.4
+
+step
   complete 1109 -- 가시덩굴 박쥐에게서 가시덩굴 조분석을 챙기세요
   accept 1144 -- 수입업자 윌릭스에게 퀘스트 수락
   complete 1144 -- 윌릭스를 입구까지 호위하세요
@@ -26,6 +44,10 @@ step
 step
   zone map 1456
   turnin 1102 npc 4451
+
+step
+  zone map 1413
+  turnin 1221 npc 3446
 
 step
   zone map 1458

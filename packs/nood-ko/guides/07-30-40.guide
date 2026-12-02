@@ -20,25 +20,7 @@ step
   turnin 1131 npc 3441
 
 step
-  fly "Ratchet"
-
-step
-  zone map 1413
-  accept 1221 npc 3446
-
-step
-  zone map 1413
-  goto 42.3,89.9 r 20 map 1413 -- 불모의 땅 남쪽 끝 가시덩굴 우리로 들어가세요
-
-step
-  zone map 1413
-  collect 5876 quest 1221.1 -- 구멍 뚫린 상자로 코킁킁을 불러 청엽수 줄기 6개
-  collect 5880 quest 1221.2
-  collect 5897 quest 1221.3
-  collect 6684 quest 1221.4
-
-step
-  fly "Thunder Bluff"
+  fly "Thunder Bluff" -- 비행 지점이 없으면 달려가세요
 
 step
   when complete 95664
@@ -64,16 +46,11 @@ step
   turnin 98823 npc 259118
 
 step
-  fly "Ratchet"
+  fly "Ratchet" -- 비행 지점이 없으면 달려가세요
 
 step
-  when complete 1221
   label q1221
-  zone map 1413
-  turnin 1221 npc 3446
-
-step
-  fly "Orgrimmar"
+  fly "Orgrimmar" -- 비행 지점이 없으면 달려가세요
 
 step
   when complete 95697
@@ -97,14 +74,11 @@ step
   accept 1113 npc 2055
 
 step
-  level 33
-
-step
   zone map 1420
   goto 82.6,33.8 r 20 map 1420 -- 붉은십자군 수도원으로 가서 도서관 날개로 들어가세요
 
 step
-  fly "Tarren Mill"
+  fly "Tarren Mill" -- 비행 지점이 없으면 달려가세요
 
 step
   label q1051
@@ -274,12 +248,12 @@ step
   turnin 676 npc 2771
 
 step
-  when level<36
+  when level<42
   zone map 1417
   accept 677 npc 2771
 
 step
-  when level<38
+  when level<41
   zone map 1417
   accept 655 npc 2792
 
@@ -289,44 +263,44 @@ step
   turnin 655 npc 2706
 
 step
-  when level<38
+  when level<41
   zone map 1417
   accept 672 npc 2706
 
 step
-  when level<36
+  when level<42
   zone map 1417
   complete 677 @67,63.4 map 1417 -- 트롤들을 처치해 완수하세요
 
 step
-  when level<38
+  when level<41
   zone map 1417
   collect 4512 quest 672.1 -- 해머폴로 돌아가며 랩터를 처치해 눈 획득을 완수하세요
 
 step
-  when level<36
+  when level<42
   zone map 1417
   turnin 677 npc 2771
 
 step
-  when level>=36
+  when level>=42
   when complete 677
   zone map 1417
   turnin 677 npc 2771
 
 step
-  when level<38
+  when level<41
   zone map 1417
   turnin 672 npc 2706
 
 step
-  when level>=38
+  when level>=41
   when complete 672
   zone map 1417
   turnin 672 npc 2706
 
 step
-  when level<38
+  when level<41
   zone map 1417
   accept 674 npc 2706
 
@@ -336,7 +310,7 @@ step
   turnin 674 npc 2792
 
 step
-  when level<38
+  when level<41
   zone map 1417
   accept 675 npc 2792
 
@@ -376,32 +350,23 @@ step
   getfp "Grom'gol"
 
 step
-  when level<38
+  when level<50
   zone map 1434
   accept 581 npc 2497
 
 step
-  when level<41
+  when level<46
   zone map 1434
   accept 596 npc 2519
 
 step
-  when level<41
   zone map 1434
   accept 629 npc 2519
-
-step
-  zone map 1434
-  accept 95770 npc 2519
 
 step
   when level<40
   zone map 1434
   accept 568 npc 2464
-
-step
-  zone map 1434
-  accept 95773 @32.2,28.9 map 1434
 
 step
   zone map 1434
@@ -440,7 +405,7 @@ step
   turnin 185 npc 717
 
 step
-  when level<37
+  when level<41
   zone map 1434
   accept 186 npc 717
 
@@ -449,17 +414,17 @@ step
   turnin 190 npc 718
 
 step
-  when level<37
+  when level<44
   zone map 1434
   accept 191 npc 718
 
 step
-  when level<37
+  when level<41
   zone map 1434
   kill 682 quest 186.1 @31,14.4 map 1434 -- 가시덤불 호랑이를 처치해 완수하세요
 
 step
-  when level<37
+  when level<44
   zone map 1434
   kill 736 quest 191.1 -- 퓨마를 처치해 완수하세요
 
@@ -472,57 +437,48 @@ step
   goto 24,22 r 20 map 1434 -- 지점으로 수영하세요
 
 step
-  when level<41
   zone map 1434
   collect 4094 quest 629.1 -- 주변에 있는 몹들이 두렵다면 파티를 이루거나 도움을 요청하세요
 
 step
-  zone map 1434
-  complete 95770 @21.4,27.9 map 1434 -- 썩은내 산호초 남서쪽 바닷속 동굴을 찾으세요
-
-step
-  zone map 1434
-  collect 270305 quest 95773.1 @23.1,30.6 map 1434 -- 동굴 주변 브라인스케일 척후병을 잡아 삼지창 10개를 모으세요
-
-step
-  when level<41
+  when level<46
   zone map 1434
   collect 3915 quest 596.1 @29.8,21.4 map 1434 -- 붉은머리부족 트롤들을 처치해 완수하세요
 
 step
-  when level<38
+  when level<50
   zone map 1434
   collect 3901 quest 581.1 -- 다른 곳에 있는 트롤은 36,37레벨이라 어렵습니다
 
 step
-  when level<37
+  when level<41
   zone map 1434
   turnin 186 npc 717
 
 step
-  when level>=37
+  when level>=41
   when complete 186
   zone map 1434
   turnin 186 npc 717
 
 step
-  when level<39
+  when level<41
   zone map 1434
   accept 187 npc 717
 
 step
-  when level<37
+  when level<44
   zone map 1434
   turnin 191 npc 718
 
 step
-  when level>=37
+  when level>=44
   when complete 191
   zone map 1434
   turnin 191 npc 718
 
 step
-  when level<42
+  when level<44
   zone map 1434
   accept 192 npc 718
 
@@ -531,22 +487,22 @@ step
   turnin 194 npc 715
 
 step
-  when level<40
+  when level<45
   zone map 1434
   accept 195 npc 715
 
 step
-  when level<39
+  when level<41
   zone map 1434
   kill 1085 quest 187.1 @33,19 map 1434 -- 덩치큰 가시덤불 호랑이들을 처치하세요
 
 step
-  when level<39
+  when level<41
   zone map 1434
   turnin 187 npc 717
 
 step
-  when level>=39
+  when level>=41
   when complete 187
   zone map 1434
   turnin 187 npc 717
@@ -557,17 +513,17 @@ step
   accept 188 npc 717
 
 step
-  when level<40
+  when level<45
   zone map 1434
   kill 686 quest 195.1 @32.2,22.8 map 1434 -- 채찍꼬리랩터들을 처치하여 완수하세요
 
 step
-  when level<40
+  when level<45
   zone map 1434
   turnin 195 npc 715
 
 step
-  when level>=40
+  when level>=45
   when complete 195
   zone map 1434
   turnin 195 npc 715
@@ -578,65 +534,35 @@ step
   accept 196 npc 715
 
 step
-  when level<38
+  when level<50
   zone map 1434
   turnin 581 npc 2497
 
 step
-  when level>=38
+  when level>=50
   when complete 581
   zone map 1434
   turnin 581 npc 2497
 
 step
-  when level<41
   zone map 1434
   turnin 629 npc 2519
 
 step
-  when level>=41
-  when complete 629
-  zone map 1434
-  turnin 629 npc 2519
-
-step
-  when level<41
+  when level<46
   zone map 1434
   turnin 596 npc 2519
 
 step
-  when level>=41
+  when level>=46
   when complete 596
   zone map 1434
   turnin 596 npc 2519
 
 step
-  zone map 1434
-  turnin 95770 npc 2519
-
-step
-  along until q95775
-  zone map 1434
-  accept 95775 @32.3,27.7 map 1434 optional
-
-step
-  when level<41
-  zone map 1434
-  accept 638 npc 2497
-
-step
-  when level<41
+  when level<50
   zone map 1434
   accept 582 npc 2497
-
-step
-  zone map 1434
-  turnin 95773 @32.2,28.9 map 1434
-
-step
-  along until q95776
-  zone map 1434
-  accept 95776 @32.2,28.9 map 1434 optional
 
 step
   zone map 1434
@@ -677,7 +603,7 @@ step
   accept 5501 npc 11438
 
 step
-  when level<37
+  when level<42
   zone map 1443
   accept 5741 npc 11863
 
@@ -836,7 +762,7 @@ step
   goto 56,29 r 20 map 1443 -- 천둥도끼 요새로 이동하여 정문으로 들어가세요
 
 step
-  when level<37
+  when level<42
   zone map 1443
   collect 15750 quest 5741.1 @55,30 map 1443 -- 가방에 있는 "불타는 보석"을 단축창에 올려두세요
 
@@ -855,12 +781,12 @@ step
   accept 1480 item 20310 optional -- *악마의 가죽*이 나오면 인벤토리에서 눌러 퀘스트 수락
 
 step
-  when level<37
+  when level<42
   zone map 1443
   turnin 5741 npc 11863
 
 step
-  when level>=37
+  when level>=42
   when complete 5741
   zone map 1443
   turnin 5741 npc 11863
@@ -1044,12 +970,12 @@ step
   getfp "Booty Bay"
 
 step
-  when level<39
+  when level<45
   zone map 1434
   accept 605 npc 2498
 
 step
-  when level<39
+  when level<46
   zone map 1434
   accept 189 npc 737
 
@@ -1062,35 +988,48 @@ step
   fly "Grom'gol"
 
 step
-  when level<42
+  when level<45
   zone map 1434
   accept 570 npc 2465
 
 step
-  when level<42
+  when level<41
+  zone map 1434
+  accept 638 npc 2497
+
+step
+  zone map 1434
+  accept 95748 npc 2519
+
+step
+  when level<44
   zone map 1434
   kill 684 quest 192.1 @39.8,36.8 map 1434 -- 그림자퓨마, 암호랑이를 처치하여 완수하세요
 
 step
-  when level<42
+  when level<45
   zone map 1434
   collect 3838 quest 570.1 -- 그림자퓨마 발톱과 암호랑이 송곳니도 함께 모으세요
   collect 3839 quest 570.2
 
 step
-  when level<39
+  when level<45
   zone map 1434
   collect 3918 quest 605.1 @24,16 map 1434 -- 바실리스크들을 처치해 완수하세요
 
 step
-  when level<39
+  when level<46
   zone map 1434
   collect 1519 quest 189.1 @29.8,21.4 map 1434 -- 붉은머리부족 트롤들을 처치해 귀 획득을 완수하세요
 
 step
-  when level<41
+  when level<50
   zone map 1434
   complete 582 @21.4,11.4 map 1434 -- 트롤들을 처치해 완수하세요
+
+step
+  zone map 1434
+  collect 2007 quest 95748.1 @23,12 map 1434 -- 줄쿤다 폐허에서 "구루바시의 몰락" 책을 클릭하세요
 
 step
   when level<41
@@ -1109,12 +1048,12 @@ step
   turnin 188 npc 717
 
 step
-  when level<42
+  when level<44
   zone map 1434
   turnin 192 npc 718
 
 step
-  when level>=42
+  when level>=44
   when complete 192
   zone map 1434
   turnin 192 npc 718
@@ -1135,18 +1074,18 @@ step
   kill 686 quest 568.1 @32.2,22.8 map 1434 -- 그롬골 주변을 돌며 완수하세요
 
 step
-  when level<41
+  when level<50
   zone map 1434
   turnin 582 npc 2497
 
 step
-  when level>=41
+  when level>=50
   when complete 582
   zone map 1434
   turnin 582 npc 2497
 
 step
-  when level<45
+  when level<50
   zone map 1434
   accept 584 npc 2497
 
@@ -1162,12 +1101,12 @@ step
   turnin 568 npc 2464
 
 step
-  when level<42
+  when level<45
   zone map 1434
   turnin 570 npc 2465
 
 step
-  when level>=42
+  when level>=45
   when complete 570
   zone map 1434
   turnin 570 npc 2465
@@ -1178,17 +1117,45 @@ step
   accept 572 npc 2465
 
 step
+  zone map 1434
+  turnin 95748 npc 2519
+
+step
+  zone map 1434
+  accept 95770 npc 2519
+
+step
+  zone map 1434
+  accept 95773 npc 2464
+
+step
+  zone map 1434
+  complete 95770 @21.4,27.9 map 1434 -- 썩은내 산호초 서쪽으로 헤엄쳐 바닷속 동굴을 찾으세요
+
+step
+  zone map 1434
+  collect 270305 quest 95773.1 @23.1,30.6 map 1434 -- 동굴 주변 브라인스케일 척후병을 잡아 삼지창 10개를 모으세요
+
+step
+  zone map 1434
+  turnin 95770 npc 2519
+
+step
+  zone map 1434
+  turnin 95773 npc 2464
+
+step
   label q95775
   fly "Booty Bay"
 
 step
-  when level<39
+  when level<45
   label q95776
   zone map 1434
   turnin 605 npc 2498
 
 step
-  when level>=39
+  when level>=45
   when complete 605
   zone map 1434
   turnin 605 npc 2498
@@ -1199,12 +1166,12 @@ step
   accept 600 npc 2498
 
 step
-  when level<39
+  when level<46
   zone map 1434
   turnin 189 npc 737
 
 step
-  when level>=39
+  when level>=46
   when complete 189
   zone map 1434
   turnin 189 npc 737
@@ -1230,7 +1197,7 @@ step
   goto 25.9,73.1 r 20 map 1434 -- 무법항 부두에서 톱니항행 배를 타세요
 
 step
-  fly "Camp Taurajo"
+  fly "Camp Taurajo" -- 비행 지점이 없으면 달려가세요
 
 step
   zone map 1445
@@ -1298,18 +1265,10 @@ step
 
 step
   zone map 1458
-  accept 3341 npc 2308
-
-step
-  zone map 1420
-  collect 5805 quest 1113.1 -- [알림] 곧 귀환석으로 언더시티 — 귀환석 아껴 두기 · 붉은십자군 몹에게서 열정의 증거 20개를 마저 모으세요
+  accept 3341 npc 2308 -- [알림] 곧 귀환석으로 언더시티 — 귀환석 아껴 두기
 
 step
   hearth "Undercity"
-
-step
-  zone map 1458
-  turnin 1113 npc 2055
 
 step
   zone map 1458
@@ -1317,36 +1276,10 @@ step
 
 step
   zone map 1420
-  goto 60.7,58.8 r 20 map 1420 -- ▶ 다음 던전
+  goto 60.7,58.8 r 20 map 1420 -- [알림] 곧 귀환석으로 언더시티 — 귀환석 아껴 두기 · ▶ 다음 던전
 
 step
   fly "Camp Taurajo"
 
 step
-  zone map 1413
-  goto 49,93 r 20 map 1413 -- 남쪽 길을 따라 불모의 땅 남쪽 끝 가시덩굴 구릉 입구로 가세요
-
-step
-  zone map 1413
-  accept 6626 npc 12866
-
-step
-  zone map 1413
-  complete 6521 @47.8,92 map 1413 -- 입구 바깥 언덕을 도는 사절 말킨을 처치하고 머리카락을 챙기세요
-
-step
-  zone map 1413
-  kill 7873 quest 6626.1 -- 가시덩굴일족 전투호위병·가시마술사·죽음의 머리교 신도를 8마리씩 처치하세요
-  kill 7874 quest 6626.2
-  kill 7872 quest 6626.3
-
-step
-  zone map 1413
-  turnin 6626 npc 12866 -- [알림] 곧 귀환석으로 언더시티 — 귀환석 아껴 두기
-
-step
   hearth "Undercity"
-
-step
-  zone map 1458
-  turnin 6521 npc 2425

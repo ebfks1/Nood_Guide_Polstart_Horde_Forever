@@ -12,6 +12,9 @@ step
   accept 1048 npc 2425
 
 step
+  accept 1113 npc 2055
+
+step
   zone map 1420
   goto 82.6,33.8 r 20 map 1420 -- 붉은십자군 수도원 무기고 날개부터 들어가세요
 
@@ -19,10 +22,18 @@ step
   kill 3975 quest 1048.3 -- 무기고 끝 붉은십자군 용사 헤로드를 처치하세요
 
 step
+  zone map 1420
+  collect 5805 quest 1113.1 -- 붉은십자군 몹에게서 열정의 증거 20개를 마저 모으세요
+
+step
   kill 3976 quest 1048.2 -- 붉은십자군 사령관 모그레인을 처치하세요
 
 step
   kill 3977 quest 1048.1 -- 되살아난 모그레인과 함께 종교재판관 화이트메인을 처치하세요
+
+step
+  zone map 1458
+  turnin 1113 npc 2055
 
 step
   when complete 1048
