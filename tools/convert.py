@@ -171,6 +171,7 @@ PATCHES = {
         # Zul'Kunda trolls, the cave and the skirmishers right before the run, handed in at Grom'gol before going in.
         ('[QA95770 Locating', None), ('[QA95773 Enemies', None), ('[QC95770 Locating', None),
         ('[QC95773 Enemies', None), ('[QT95770 Locating', None), ('[QT95773 Enemies', None),
+        ('If offered, accept next: [QA95775', None), ('If offered, accept next: [QA95776', None),
         # Trollbane is only handed in at Hammerfall in the 40-50 guide: taken on the second visit, it keeps the log
         # under 20 through Desolace
         ('[QA638 Trollbane]', None),
