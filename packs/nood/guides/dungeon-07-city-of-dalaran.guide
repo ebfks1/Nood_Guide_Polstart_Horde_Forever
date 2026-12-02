@@ -72,7 +72,7 @@ step
   complete 96984 -- Collect the arcane motes inside Dalaran
 
 step
-  accept 96987 -- If Lexi Copperclutch near the entrance offers it, accept Opportunist…
+  accept 96987 optional -- If Lexi Copperclutch near the entrance offers it, accept Opportunist…
 
 step
   complete 96987 -- The book "The Founding of Dalaran"

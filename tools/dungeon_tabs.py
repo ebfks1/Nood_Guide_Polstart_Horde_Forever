@@ -5,7 +5,7 @@
 #                   (BalCon's steps inside) -> the hand-ins after it (taken out of the leveling guides).
 #   leveling guide = the questing route, without the run and its hand-ins; it goes on while the tab is open.
 import re
-from convert import T, db
+from convert import T, db, PREREQ
 
 STAR = re.compile(r'★\s*(.+?)\s+—\s+(?:약\s*)?Lv')
 STAR_EN = re.compile(r'^\*\s*(.+?)\s+—\s+(?:about\s*)?Lv')
@@ -372,7 +372,7 @@ def apply(g, log):
             s2 = dict(st)
             # a pick-up inside the dungeon (no giver, no place) must wait for the player there: not optional in its tab,
             # or the tab passes it at once and every later step of that quest with it (the player never had the quest)
-            s2['goals'] = [dict(x, optional=None) if x['t'] == 'accept' and x.get('optional')
+            s2['goals'] = [dict(x, optional=None, wasopt=True) if x['t'] == 'accept' and x.get('optional')
                            and not any(key in x for key in ('npc', 'object', 'item', 'map')) else x for x in s2['goals']]
             if s2.get('along'):  # an along pick-up of the run's quests: a plain step in the dungeon guide
                 s2.pop('along', None)
@@ -422,7 +422,7 @@ def _closure(qs):
         out.add(q)
         r = db.quest(q)
         if r and len(out) < 400:
-            todo += list(r['pre']) + list(r['preAll'])
+            todo += list(r['pre']) + list(r['preAll']) + PREREQ.get(q, [])
     return out
 
 
@@ -454,6 +454,7 @@ def finish(guides, log):
     main_accepts = {x['quest'] for g in guides for st in g.steps for x in st['goals'] if x['t'] == 'accept'}
     main_turnins = {x['quest'] for g in guides for st in g.steps for x in st['goals'] if x['t'] == 'turnin'}
     main_acc_goal = {x['quest']: x for g in guides for st in g.steps for x in st['goals'] if x['t'] == 'accept'}
+    main_ti_goal = {x['quest']: x for g in guides for st in g.steps for x in st['goals'] if x['t'] == 'turnin'}
     # who the leveling guide gives a quest to (Compendium of the Fallen: not Undead): the tab's copy keeps it
     main_only = {x['quest']: st['only'] for g in guides for st in g.steps if st.get('only')
                  for x in st['goals'] if x['t'] in ('accept', 'turnin')}
@@ -500,7 +501,7 @@ def finish(guides, log):
                 return
             anyof = [p for p in r['pre'] if db.quest(p)]
             pick = [p for p in anyof if p in main_accepts or p in done][:1] or anyof[:1]
-            for p in list(r['preAll']) + pick:
+            for p in list(r['preAll']) + [x for x in PREREQ.get(q, []) if x not in r['preAll']] + pick:
                 if p in done:
                     continue
                 chain(p, depth + 1)
@@ -512,18 +513,23 @@ def finish(guides, log):
                 # the leveling guide may do this chain too; the tab can open before it gets there (the tab's
                 # steps then show the chain, and they pass by themselves once the leveling guide has done them)
                 gv, fn = _giver(p), _giver(p, 'finish')
+                # no giver in the data (Enemies in the Water): the leveling guide's own accept / hand-in, its place
+                acc = {'t': 'accept', 'quest': p, gv[0]: gv[1]} if gv else \
+                    dict(main_acc_goal[p], optional=None) if p in main_acc_goal else None
+                ti = {'t': 'turnin', 'quest': p, fn[0]: fn[1]} if fn else \
+                    dict(main_ti_goal[p], optional=None) if p in main_ti_goal else None
                 if p in tab_ti:  # the tab hands it in itself (Lost Satchel: inside; Rear Guard Patrol: its own steps)
-                    if gv:
-                        pre_steps.append(aud(p, {'goals': [{'t': 'accept', 'quest': p, gv[0]: gv[1]}]}))
+                    if acc:
+                        pre_steps.append(aud(p, {'goals': [acc]}))
                     if p not in tab_work:
                         pre_steps.extend(aud(p, w) for w in work_steps(p))
                     continue
-                if not gv or not fn:
+                if not acc or not ti:
                     log.append('%s: prerequisite %d has no giver or finisher in the data; left out' % (d['slug'], p))
                     continue
-                pre_steps.append(aud(p, {'goals': [{'t': 'accept', 'quest': p, gv[0]: gv[1]}]}))
+                pre_steps.append(aud(p, {'goals': [acc]}))
                 pre_steps.extend(aud(p, w) for w in work_steps(p))
-                pre_steps.append(aud(p, {'goals': [{'t': 'turnin', 'quest': p, fn[0]: fn[1]}]}))
+                pre_steps.append(aud(p, {'goals': [ti]}))
                 log.append('%s: prerequisite %d %s' % (d['slug'], p, db.quest(p)['title']))
 
         for q in sorted(set(d['quests']) | have_acc):  # the tab's own pick-ups need their chains too
@@ -560,6 +566,19 @@ def finish(guides, log):
             log.append('%s: hand-in added for %d %s (nothing handed it in)' % (d['slug'], q, r['title']))
         earlier_tabs |= {x['quest'] for st in d['steps'] for x in st['goals'] if x['t'] == 'turnin'}
         log.append('%s: %d steps (%d prerequisite, %d pick-up)' % (d['slug'], len(d['steps']), len(pre_steps), len(acc_steps)))
+    # an inside pick-up the route can't unlock (Krol'dok: "Tome of Twilight" wants a long Forever chain the guide
+    # never does) stays optional, or the tab would wait for it forever
+    for d in DUNGEONS:
+        for st in d['steps']:
+            for i, x in enumerate(st['goals']):
+                if x.pop('wasopt', None):
+                    r = db.quest(x['quest'])
+                    need_all = list(r['preAll'] if r else []) + PREREQ.get(x['quest'], [])
+                    any_of = list(r['pre'] if r else [])
+                    said_if = re.search(r'\b[Ii]f\b[^.]*\b(offers?|offered|can)\b', ' '.join(text_of(x.get('note')) if x.get('note') else []))
+                    if said_if or any(p not in all_turnins for p in need_all) or (any_of and not any(p in all_turnins for p in any_of)):
+                        st['goals'][i] = dict(x, optional=True)
+                        log.append('%s: %d stays optional (its prerequisites are not on the route)' % (d['slug'], x['quest']))
     # a quest worked in two dungeon tabs (Into the Scarlet Monastery: Library, then Armory and Cathedral): its
     # hand-in in the later tab waits for the quest to be done, as the earlier tab may not have been run
     worked = {}

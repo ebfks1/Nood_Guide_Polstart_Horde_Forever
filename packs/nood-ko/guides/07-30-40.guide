@@ -365,10 +365,6 @@ step
   accept 629 npc 2519
 
 step
-  zone map 1434
-  accept 95748 npc 2519
-
-step
   when level<40
   zone map 1434
   accept 568 npc 2464
@@ -439,40 +435,12 @@ step
 
 step
   zone map 1434
-  collect 2007 quest 95748.1 @23,12 map 1434 -- 줄쿤다 폐허에서 "구루바시의 몰락" 책을 클릭해 전설을 얻으세요
-
-step
-  zone map 1434
-  turnin 95748 npc 2519
-
-step
-  zone map 1434
-  accept 95773 @32.2,28.9 map 1434
-
-step
-  zone map 1434
-  accept 95770 npc 2519
-
-step
-  zone map 1434
-  accept 95770 npc 2519
-
-step
-  zone map 1434
   goto 24,22 r 20 map 1434 -- 지점으로 수영하세요
 
 step
   when level<41
   zone map 1434
   collect 4094 quest 629.1 -- 주변에 있는 몹들이 두렵다면 파티를 이루거나 도움을 요청하세요
-
-step
-  zone map 1434
-  complete 95770 @21.4,27.9 map 1434 -- 썩은내 산호초 남서쪽 바닷속 동굴을 찾으세요
-
-step
-  zone map 1434
-  collect 270305 quest 95773.1 @23.1,30.6 map 1434 -- 동굴 주변 브라인스케일 척후병을 잡아 삼지창 10개를 모으세요
 
 step
   when level<41
@@ -590,6 +558,10 @@ step
   turnin 629 npc 2519
 
 step
+  zone map 1434
+  accept 95748 npc 2519
+
+step
   when level<41
   zone map 1434
   turnin 596 npc 2519
@@ -601,15 +573,6 @@ step
   turnin 596 npc 2519
 
 step
-  zone map 1434
-  turnin 95770 npc 2519
-
-step
-  along until q95775
-  zone map 1434
-  accept 95775 @32.3,27.7 map 1434 optional
-
-step
   when level<41
   zone map 1434
   accept 638 npc 2497
@@ -618,15 +581,6 @@ step
   when level<41
   zone map 1434
   accept 582 npc 2497
-
-step
-  zone map 1434
-  turnin 95773 @32.2,28.9 map 1434
-
-step
-  along until q95776
-  zone map 1434
-  accept 95776 @32.2,28.9 map 1434 optional
 
 step
   zone map 1434
@@ -1083,6 +1037,10 @@ step
   complete 582 @21.4,11.4 map 1434 -- 트롤들을 처치해 완수하세요
 
 step
+  zone map 1434
+  collect 2007 quest 95748.1 @23,12 map 1434 -- 줄쿤다 폐허에서 "구루바시의 몰락" 책을 클릭하세요
+
+step
   when level<41
   zone map 1434
   complete 188 @33.6,19.2 map 1434 -- 신달을 처치하세요
@@ -1166,6 +1124,44 @@ step
   when level<45
   zone map 1434
   accept 572 npc 2465
+
+step
+  zone map 1434
+  turnin 95748 npc 2519
+
+step
+  zone map 1434
+  accept 95770 npc 2519
+
+step
+  zone map 1434
+  accept 95773 @32.2,28.9 map 1434
+
+step
+  zone map 1434
+  complete 95770 @21.4,27.9 map 1434 -- 썩은내 산호초 서쪽으로 헤엄쳐 바닷속 동굴을 찾으세요
+
+step
+  zone map 1434
+  collect 270305 quest 95773.1 @23.1,30.6 map 1434 -- 동굴 주변 브라인스케일 척후병을 잡아 삼지창 10개를 모으세요
+
+step
+  zone map 1434
+  turnin 95770 npc 2519
+
+step
+  along until q95775
+  zone map 1434
+  accept 95775 @32.3,27.7 map 1434 optional
+
+step
+  zone map 1434
+  turnin 95773 @32.2,28.9 map 1434
+
+step
+  along until q95776
+  zone map 1434
+  accept 95776 @32.2,28.9 map 1434 optional
 
 step
   label q95775

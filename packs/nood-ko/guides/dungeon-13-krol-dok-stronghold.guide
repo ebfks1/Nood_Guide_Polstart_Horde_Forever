@@ -9,8 +9,8 @@ coords era
 # Written by tools/emit_guide.py from 08_40-50_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
 step
-  accept 94975 "복수의 증표" -- ★ 던전 안 퀘스트 받기
-  accept 94972 "황혼의 고서"
+  accept 94975 "복수의 증표" optional -- ★ 던전 안 퀘스트 받기
+  accept 94972 "황혼의 고서" optional
   accept 95056 "크롤독은 이제 그만!"
 
 step
@@ -21,7 +21,7 @@ step
   complete 95056 "크롤독은 이제 그만!" -- 던전 퀘스트를 완수하세요
 
 step
-  accept 94968 "머그의 눈" -- 우두머리 머그를 처치하고 머그의 눈을 주우면 퀘스트 수락
+  accept 94968 "머그의 눈" optional -- 우두머리 머그를 처치하고 머그의 눈을 주우면 퀘스트 수락
 
 step
   when onquest 94975

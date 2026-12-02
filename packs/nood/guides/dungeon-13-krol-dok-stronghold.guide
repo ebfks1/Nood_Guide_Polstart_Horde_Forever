@@ -9,8 +9,8 @@ coords era
 # Written by tools/emit_guide.py from 08_40-50_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
 step
-  accept 94975 "A Token of Vengeance" -- * Get the dungeon quests inside: A Token of Vengeance Tome of Twilig…
-  accept 94972 "Tome of Twilight"
+  accept 94975 "A Token of Vengeance" optional -- * Get the dungeon quests inside: A Token of Vengeance Tome of Twilig…
+  accept 94972 "Tome of Twilight" optional
   accept 95056 "Krol'dok No More!"
 
 step
@@ -21,7 +21,7 @@ step
   complete 95056 "Krol'dok No More!" -- Complete the dungeon quest
 
 step
-  accept 94968 "Eye of Mugg" -- Kill Overlord Mugg; if you loot the Eye of Mugg, accept
+  accept 94968 "Eye of Mugg" optional -- Kill Overlord Mugg; if you loot the Eye of Mugg, accept
 
 step
   when onquest 94975

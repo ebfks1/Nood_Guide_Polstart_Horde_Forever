@@ -44,7 +44,7 @@ step
   accept 4867
 
 step
-  accept 4742 -- 입구 근처 방패부대 첩보원에게 받을 수 있으면 퀘스트 수락
+  accept 4742 optional -- 입구 근처 방패부대 첩보원에게 받을 수 있으면 퀘스트 수락
 
 step
   complete 4729 -- 도끼부대 새끼 검은늑대를 우리에 담아 오세요

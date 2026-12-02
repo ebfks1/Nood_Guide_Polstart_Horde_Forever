@@ -9,6 +9,48 @@ coords era
 # Written by tools/emit_guide.py from 07_30-40_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
 step
+  accept 629 npc 2519
+
+step
+  zone map 1434
+  collect 4094 quest 629.1
+
+step
+  turnin 629 npc 2519
+
+step
+  accept 95748 npc 2519
+
+step
+  zone map 1434
+  collect 2007 quest 95748.1 @23,12 map 1434
+
+step
+  turnin 95748 npc 2519
+
+step
+  accept 95770 npc 2519
+
+step
+  zone map 1434
+  complete 95770 @21.4,27.9 map 1434
+
+step
+  turnin 95770 npc 2519
+
+step
+  zone map 1434
+  accept 95773 @32.2,28.9 map 1434
+
+step
+  zone map 1434
+  collect 270305 quest 95773.1 @23.1,30.6 map 1434
+
+step
+  zone map 1434
+  turnin 95773 @32.2,28.9 map 1434
+
+step
   zone map 1434
   goto 21.4,27.9 r 20 map 1434 -- Swim west from Grom'gol past the Vile Reef and enter the underwater…
 

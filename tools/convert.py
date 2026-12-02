@@ -64,6 +64,18 @@ for _q in CI.get('race_blocked', []) if 'CI' in globals() else []:
 # They follow the order the game data (and Polestar's own guides) need: a prerequisite the route skipped, or the
 # level a quest asks for. (English line, Korean line), in BalCon's own notation.
 PATCHES = {
+    '01_1-12_Durotar': [
+        # Vile Familiars is a Warlock quest; its two hand-ins were listed for everyone
+        ('[G42.6,69]Turn in [QT1485 Vile Familiars]', None),
+        ('[G42.8,69.1]Turn in to the NPC next to him: [QT1499', None),
+        ('Accept [QA1499 Vile Familiars][A Warlock]', [
+            ('[G42.6,69]Turn in [QT1485 Vile Familiars][A Warlock]', '[G42.6,69]퀘스트 완료 [QT1485 악마의 하수인][A Warlock]'),
+        ]),
+        ('Accept [QA794 Burning Blade Medallion]', [
+            ('[G42.8,69.1]Turn in to the NPC next to him: [QT1499 Vile Familiars][A Warlock]',
+             '[G42.8,69.1]옆 NPC에게 퀘스트 완료: [QT1499 악마의 하수인][A Warlock]'),
+        ]),
+    ],
     '03_1-12_Tirisfal': [
         ('[QA98601', [
             ('[G30.9,66.1 Tirisfal Glades]Paladins need the zombie quest first. Turn in [QT363 Rude Awakening][A Undead, Paladin]',
@@ -149,23 +161,39 @@ PATCHES = {
         ]),
     ],
     '07_30-40_BalCon': [
-        # Locating the Lost City needs The Gurubashi Legends of Old handed in first (same giver, Kin'weelay): its book
-        # lies at the Ruins of Zul'Kunda, north of the raptor spot, so it fits before the swim to the Vile Reef
-        ('[QA95770 Locating', [
-            ('[G32.3,27.7 Stranglethorn Vale]Accept from Kin\'weelay: [QA95748 The Gurubashi Legends of Old] — Dungeon prereq (Drowned City)',
-             '[G32.3,27.7 Stranglethorn Vale]킨윌레이에게 퀘스트 수락: [QA95748 구루바시의 옛 전설] — ◆던전 선행(가라앉은 도시)'),
-        ]),
         ('enter the Library wing (keep collecting', [
             ('[G56.2,92.2 Undercity]Level 33 now and no "Into The Scarlet Monastery" yet? Accept it from Varimathras in the Royal Quarter before the Library (its Houndmaster Loksey objective is only there): [QA1048 Into The Scarlet Monastery]',
              '[G56.2,92.2 Undercity]33레벨이 됐는데 "붉은십자군 수도원으로"가 없다면 도서관 전에 왕실 지구 바리마트라스에게 받으세요 (사냥개조련사 록시는 도서관에만 있습니다): [QA1048 붉은십자군 수도원으로]'),
         ]),
-        ('[G24,22 Stranglethorn Vale]Swim to this spot.', [
-            ('[G23,12 Stranglethorn Vale]At the Ruins of Zul\'Kunda, read the "Fall of Gurubashi" book and take the legend: [QC95748 The Gurubashi Legends of Old]',
-             '[G23,12 Stranglethorn Vale]줄쿤다 폐허에서 "구루바시의 몰락" 책을 클릭해 전설을 얻으세요: [QC95748 구루바시의 옛 전설]'),
-            ('[G32.3,27.7 Stranglethorn Vale]Back at Grom\'gol, turn in to Kin\'weelay: [QT95748 The Gurubashi Legends of Old]',
-             '[G32.3,27.7 Stranglethorn Vale]그롬골로 돌아가 킨윌레이에게 퀘스트 완료: [QT95748 구루바시의 옛 전설]'),
-            ('[G32.3,27.7 Stranglethorn Vale]Then accept from Kin\'weelay: [QA95770 Locating the Lost City] — Dungeon prereq (Drowned City)',
+        # The Drowned City chain (game data): The Vile Reef -> The Gurubashi Legends of Old (a book at the Ruins of
+        # Zul'Kunda) -> Locating the Lost City (the cave) -> the quests inside, which also want Enemies in the Water.
+        # The book fits the second Stranglethorn visit (the Zul'Kunda trolls); the cave and the skirmishers come right
+        # before the run, handed in at Grom'gol before going in.
+        ('[QA95770 Locating', None), ('[QA95773 Enemies', None), ('[QC95770 Locating', None),
+        ('[QC95773 Enemies', None), ('[QT95770 Locating', None), ('[QT95773 Enemies', None),
+        ('[QT596 Bloody Bone Necklaces]', [
+            ("[G32.3,27.7 Stranglethorn Vale]Then accept from Kin'weelay: [QA95748 The Gurubashi Legends of Old] — Dungeon prereq (Drowned City; the book is picked up on your next Stranglethorn visit)",
+             '[G32.3,27.7 Stranglethorn Vale]이어서 킨윌레이에게 퀘스트 수락: [QA95748 구루바시의 옛 전설] — ◆던전 선행(가라앉은 도시 · 책은 다음 가시덤불 방문 때 챙깁니다)'),
+        ]),
+        ("[G33.6,19.2 Stranglethorn Vale]Kill Sin'Dall", [
+            ("[G23,12 Stranglethorn Vale]At the Ruins of Zul'Kunda, click the \"Fall of Gurubashi\" book: [QC95748 The Gurubashi Legends of Old]",
+             '[G23,12 Stranglethorn Vale]줄쿤다 폐허에서 "구루바시의 몰락" 책을 클릭하세요: [QC95748 구루바시의 옛 전설]'),
+        ]),
+        ('* The Drowned City — about', [
+            ("[G32.3,27.7 Stranglethorn Vale]Turn in to Kin'weelay: [QT95748 The Gurubashi Legends of Old]",
+             '[G32.3,27.7 Stranglethorn Vale]킨윌레이에게 퀘스트 완료: [QT95748 구루바시의 옛 전설]'),
+            ("[G32.3,27.7 Stranglethorn Vale]Then accept from Kin'weelay: [QA95770 Locating the Lost City] — Dungeon prereq (Drowned City)",
              '[G32.3,27.7 Stranglethorn Vale]이어서 킨윌레이에게 퀘스트 수락: [QA95770 잃어버린 도시 찾기] — ◆던전 선행(가라앉은 도시)'),
+            ("[G32.2,28.9 Stranglethorn Vale]Accept from Commander Aggro'gosh: [QA95773 Enemies in the Water] — Dungeon prereq (Drowned City)",
+             '[G32.2,28.9 Stranglethorn Vale]사령관 아그로고쉬에게 퀘스트 수락: [QA95773 물속의 적] — ◆던전 선행(가라앉은 도시)'),
+            ('[G21.4,27.9 Stranglethorn Vale]Swim west past the Vile Reef and find the underwater cave: [QC95770 Locating the Lost City]',
+             '[G21.4,27.9 Stranglethorn Vale]썩은내 산호초 서쪽으로 헤엄쳐 바닷속 동굴을 찾으세요: [QC95770 잃어버린 도시 찾기]'),
+            ('[G23.1,30.6 Stranglethorn Vale]Kill Brinescale Skirmishers around the cave for 10 tridents: [QC95773 Enemies in the Water]',
+             '[G23.1,30.6 Stranglethorn Vale]동굴 주변 브라인스케일 척후병을 잡아 삼지창 10개를 모으세요: [QC95773 물속의 적]'),
+            ("[G32.3,27.7 Stranglethorn Vale]Swim back to Grom'gol and turn in to Kin'weelay (the quests inside need it): [QT95770 Locating the Lost City]",
+             '[G32.3,27.7 Stranglethorn Vale]그롬골로 돌아가 킨윌레이에게 퀘스트 완료 (던전 안 퀘스트를 받으려면 필요합니다): [QT95770 잃어버린 도시 찾기]'),
+            ("[G32.2,28.9 Stranglethorn Vale]Turn in to Commander Aggro'gosh: [QT95773 Enemies in the Water]",
+             '[G32.2,28.9 Stranglethorn Vale]사령관 아그로고쉬에게 퀘스트 완료: [QT95773 물속의 적]'),
         ]),
         ('[QA1102', [
             ('[G61.5,80.9 Thunder Bluff]On the Hunter Rise, turn in to Melor Stonehoof: [QT1131 Steelsnap]',

@@ -44,7 +44,7 @@ step
   accept 4867
 
 step
-  accept 4742 -- If you can, accept from the Scarshield spy near the entrance
+  accept 4742 optional -- If you can, accept from the Scarshield spy near the entrance
 
 step
   complete 4729 -- Catch a Bloodaxe Worg Pup with the cage

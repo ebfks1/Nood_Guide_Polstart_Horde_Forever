@@ -76,6 +76,7 @@ step
   level 2.72 -- Grind until you are 250 XP short of level 3
 
 step
+  only Warlock
   zone map 1411
   turnin 1485 npc 5765
 
@@ -85,6 +86,7 @@ step
   accept 1499 npc 5765
 
 step
+  only Warlock
   zone map 1411
   turnin 1499 npc 3145
 
