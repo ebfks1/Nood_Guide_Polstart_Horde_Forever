@@ -12,13 +12,18 @@ step
   accept 870 npc 3448
 
 step
+  zone map 1413
+  complete 870 @44,22 map 1413
+
+step
   turnin 870 npc 3448
 
 step
   accept 877 npc 3448
 
 step
-  complete 877
+  zone map 1413
+  complete 877 @55,42 map 1413
 
 step
   turnin 877 npc 3448
@@ -27,7 +32,8 @@ step
   accept 880 npc 3448
 
 step
-  complete 880
+  zone map 1413
+  collect 5098 quest 880.1 @47.6,40 map 1413
 
 step
   turnin 880 npc 3448
@@ -48,7 +54,8 @@ step
   accept 865 npc 3446
 
 step
-  complete 865
+  zone map 1413
+  collect 5055 quest 865.1 @57,52 map 1413
 
 step
   turnin 865 npc 3446

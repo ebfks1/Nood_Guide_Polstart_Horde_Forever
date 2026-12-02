@@ -18,10 +18,16 @@ step
   accept 3982 npc 9020
 
 step
+  complete 3982 -- Hold off the guards and protect Gor'shak
+
+step
   turnin 3982 npc 9020
 
 step
   accept 4001 npc 9020
+
+step
+  complete 4001 -- Talk to Kharan Mighthammer in the next cell about the princess
 
 step
   turnin 4001 npc 4949

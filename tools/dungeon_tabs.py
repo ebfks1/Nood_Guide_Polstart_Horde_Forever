@@ -458,6 +458,27 @@ def finish(guides, log):
     main_only = {x['quest']: st['only'] for g in guides for st in g.steps if st.get('only')
                  for x in st['goals'] if x['t'] in ('accept', 'turnin')}
 
+    # how the leveling guide does a quest's objectives (a place, a talk, an exploration): the tab's chain copies it
+    main_work = {}
+    for g in guides:
+        for st in g.steps:
+            for x in st['goals']:
+                if x['t'] in WORK_T and x.get('quest'):
+                    main_work.setdefault(x['quest'], []).append(x)
+
+    def work_steps(q):
+        xs = main_work.get(q)
+        if xs:
+            one = {}  # each objective once (BalCon may name it twice, by level); the one with a place wins
+            for x in xs:
+                key = (x['t'], x.get('item'), x.get('target'), x.get('npc'), x.get('object'), x.get('oi'))
+                if key not in one or ('map' in x and 'map' not in one[key]):
+                    one[key] = x
+            if any('map' in x for x in one.values()):  # a bare "complete" next to placed ones adds nothing
+                one = {k: x for k, x in one.items() if 'map' in x or x['t'] != 'complete'}
+            return [{'goals': [dict(x, optional=None) for x in one.values()]}]
+        return [{'goals': [{'t': 'complete', 'quest': q}]}] if db.quest(q)['objs'] else []
+
     def aud(q, step):
         if main_only.get(q) and not step.get('only'):
             step['only'] = main_only[q]
@@ -494,15 +515,14 @@ def finish(guides, log):
                 if p in tab_ti:  # the tab hands it in itself (Lost Satchel: inside; Rear Guard Patrol: its own steps)
                     if gv:
                         pre_steps.append(aud(p, {'goals': [{'t': 'accept', 'quest': p, gv[0]: gv[1]}]}))
-                    if db.quest(p)['objs'] and p not in tab_work:
-                        pre_steps.append(aud(p, {'goals': [{'t': 'complete', 'quest': p}]}))
+                    if p not in tab_work:
+                        pre_steps.extend(aud(p, w) for w in work_steps(p))
                     continue
                 if not gv or not fn:
                     log.append('%s: prerequisite %d has no giver or finisher in the data; left out' % (d['slug'], p))
                     continue
                 pre_steps.append(aud(p, {'goals': [{'t': 'accept', 'quest': p, gv[0]: gv[1]}]}))
-                if db.quest(p)['objs']:
-                    pre_steps.append(aud(p, {'goals': [{'t': 'complete', 'quest': p}]}))
+                pre_steps.extend(aud(p, w) for w in work_steps(p))
                 pre_steps.append(aud(p, {'goals': [{'t': 'turnin', 'quest': p, fn[0]: fn[1]}]}))
                 log.append('%s: prerequisite %d %s' % (d['slug'], p, db.quest(p)['title']))
 

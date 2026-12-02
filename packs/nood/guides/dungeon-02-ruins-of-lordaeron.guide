@@ -12,7 +12,9 @@ step
   accept 447 npc 1937
 
 step
-  complete 447
+  zone map 1421
+  collect 3253 quest 447.1 @49.6,34 map 1421
+  collect 3254 quest 447.2 @35.4,12 map 1421
 
 step
   turnin 447 npc 2055
@@ -21,7 +23,8 @@ step
   accept 450 npc 2055
 
 step
-  complete 450
+  zone map 1421
+  collect 3255 quest 450.1 @43,73.2 map 1421
 
 step
   turnin 450 npc 1937
@@ -30,7 +33,10 @@ step
   accept 451 npc 1937
 
 step
-  complete 451
+  zone map 1421
+  collect 3256 quest 451.1 @72,35 map 1421
+  collect 3257 quest 451.2 @77,26 map 1421
+  collect 3258 quest 451.3
 
 step
   turnin 451 npc 2055

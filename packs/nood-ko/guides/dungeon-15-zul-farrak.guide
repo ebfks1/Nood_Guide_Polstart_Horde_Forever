@@ -12,7 +12,8 @@ step
   accept 3520 npc 8579
 
 step
-  complete 3520
+  zone map 1444
+  kill 8612 quest 3520.1
 
 step
   accept 2768 npc 7407

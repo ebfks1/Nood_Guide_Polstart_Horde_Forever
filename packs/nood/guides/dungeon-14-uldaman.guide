@@ -12,7 +12,10 @@ step
   accept 2258 npc 6868
 
 step
-  complete 2258
+  zone map 1418
+  collect 7846 quest 2258.2
+  collect 7847 quest 2258.1
+  collect 7848 quest 2258.3 @40,78 map 1418
 
 step
   turnin 2258 npc 6868

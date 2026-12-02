@@ -15,13 +15,18 @@ step
   accept 5726 npc 4949
 
 step
-  complete 5726
+  zone map 1411
+  collect 14544 quest 5726.1 @51.88,9.56 map 1411
 
 step
   turnin 5726 npc 4949
 
 step
   accept 5727 npc 4949
+
+step
+  zone map 1454
+  complete 5727 @49.4,50.5 map 1454
 
 step
   turnin 5727 npc 4949

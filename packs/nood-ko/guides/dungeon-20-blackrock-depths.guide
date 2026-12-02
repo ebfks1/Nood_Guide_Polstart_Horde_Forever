@@ -18,10 +18,16 @@ step
   accept 3982 npc 9020
 
 step
+  complete 3982 -- 몰려오는 경비병들을 막으며 고르샤크를 지키세요
+
+step
   turnin 3982 npc 9020
 
 step
   accept 4001 npc 9020
+
+step
+  complete 4001 -- 옆 감방의 카란 마이트해머와 대화해 공주 이야기를 들으세요
 
 step
   turnin 4001 npc 4949
