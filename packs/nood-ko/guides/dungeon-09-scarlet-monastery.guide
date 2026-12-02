@@ -19,7 +19,8 @@ step
   accept 1150 npc 2986
 
 step
-  complete 1150
+  zone map 1441
+  collect 5843 quest 1150.1 @26.5,55.5 map 1441
 
 step
   turnin 1150 npc 2986
@@ -28,7 +29,8 @@ step
   accept 1151 npc 2986
 
 step
-  complete 1151
+  zone map 1441
+  collect 5844 quest 1151.1 @17.1,38.1 map 1441
 
 step
   turnin 1151 npc 2986
