@@ -102,7 +102,35 @@ PATCHES = {
              '완료: [QT92693 Standing Our Ground] (아멜리아 윈드필드)[G46.6,81.8Zephras Isle]'),
         ]),
     ],
+    '05_12-25_BalCon': [
+        # Orc/Troll/Undead reach this from Orgrimmar on foot: the Crossroads and Camp Taurajo flight paths and the
+        # Crossroads hearth (the guide hearths there after the Ruins of Lordaeron) were only in the optional Barrens part
+        ('[F Thunder Bluff]Fly to Thunder Bluff (no flight path yet', [
+            ('[G51.4,30.2 The Barrens]On the way to Thunder Bluff, stop at the Crossroads and discover the [P The Crossroads] flight path (skipped automatically if you already have it).[OC]',
+             '[G51.4,30.2 The Barrens]썬더 블러프 가는 길에 크로스로드에 들러 [P 크로스로드] 비행 지점을 발견하세요 (이미 있으면 저절로 넘어갑니다).[OC]'),
+            ('[G52,29.8 The Barrens]Set your Hearthstone to [S The Crossroads] with the innkeeper (you hearth back here after the Ruins of Lordaeron).',
+             '[G52,29.8 The Barrens]여관주인에게 [S 크로스로드]를 귀환 장소로 설정하세요 (로데론의 폐허 뒤 귀환석으로 돌아옵니다).'),
+            ('[G44.4,59 The Barrens]Going south on the main road, discover the [P Camp Taurajo] flight path.[A Undead, Orc, Troll][OC]',
+             '[G44.4,59 The Barrens]남쪽 큰길로 내려가며 [P 타우라조 야영지] 비행 지점을 발견하세요.[A Undead, Orc, Troll][OC]'),
+        ]),
+    ],
+    '09_50-60_BalCon': [
+        ('[QA5213 ', None),  # The Active Agent: "next run" — no later run in the guide, it would sit in the log
+    ],
     '06_25-30_BalCon': [
+        # Blood in the Streets needs Dalaran Patrols handed in (official data): the patrols are done before the run,
+        # so Heart of Disruption is picked up before going in and the dungeon is run once
+        ('[QA92434 Blood', None),
+        ('[QC545 Dalaran Patrols]', None),
+        ('[QT545 Dalaran Patrols]', None),
+        ('Find the way into Dalaran along Lordamere Lake', [
+            ('[G21,80 Alterac Mountains]Go back to the walls of Dalaran and kill 6 Dalaran Summoners and 8 Enslaved Earth Elementals: [QC545 Dalaran Patrols]',
+             '[G21,80 Alterac Mountains]달라란 성벽 앞으로 돌아가 달라란 소환사 6명과 노예 바위 정령 8마리를 처치하세요: [QC545 달라란 순찰]'),
+            ('[G61.6,20.8 Hillsbrad Foothills]Back in Tarren Mill, turn in [QT545 Dalaran Patrols] — Dungeon chain (Dalaran)',
+             '[G61.6,20.8 Hillsbrad Foothills]타렌 밀로 돌아가 퀘스트 완료: [QT545 달라란 순찰] — ◆던전 연계(달라란)'),
+            ('[G61.6,20.8 Hillsbrad Foothills]Then accept [QA92434 Blood in the Streets] — Dungeon prereq (Dalaran)',
+             '[G61.6,20.8 Hillsbrad Foothills]이어서 퀘스트 수락: [QA92434 Blood in the Streets] — ◆던전 선행(달라란)'),
+        ]),
         ('[G45.2,63.8 Orgrimmar][F Camp Taurajo]', [
             ('[G45.2,63.8 Orgrimmar][F Thunder Bluff]Fly to Thunder Bluff first.[OC]',
              '[G45.2,63.8 Orgrimmar][F 썬더 블러프]먼저 썬더 블러프로 비행하세요.[OC]'),
@@ -121,6 +149,24 @@ PATCHES = {
         ]),
     ],
     '07_30-40_BalCon': [
+        # Locating the Lost City needs The Gurubashi Legends of Old handed in first (same giver, Kin'weelay): its book
+        # lies at the Ruins of Zul'Kunda, north of the raptor spot, so it fits before the swim to the Vile Reef
+        ('[QA95770 Locating', [
+            ('[G32.3,27.7 Stranglethorn Vale]Accept from Kin\'weelay: [QA95748 The Gurubashi Legends of Old] — Dungeon prereq (Drowned City)',
+             '[G32.3,27.7 Stranglethorn Vale]킨윌레이에게 퀘스트 수락: [QA95748 구루바시의 옛 전설] — ◆던전 선행(가라앉은 도시)'),
+        ]),
+        ('enter the Library wing (keep collecting', [
+            ('[G56.2,92.2 Undercity]Level 33 now and no "Into The Scarlet Monastery" yet? Accept it from Varimathras in the Royal Quarter before the Library (its Houndmaster Loksey objective is only there): [QA1048 Into The Scarlet Monastery]',
+             '[G56.2,92.2 Undercity]33레벨이 됐는데 "붉은십자군 수도원으로"가 없다면 도서관 전에 왕실 지구 바리마트라스에게 받으세요 (사냥개조련사 록시는 도서관에만 있습니다): [QA1048 붉은십자군 수도원으로]'),
+        ]),
+        ('[G24,22 Stranglethorn Vale]Swim to this spot.', [
+            ('[G23,12 Stranglethorn Vale]At the Ruins of Zul\'Kunda, read the "Fall of Gurubashi" book and take the legend: [QC95748 The Gurubashi Legends of Old]',
+             '[G23,12 Stranglethorn Vale]줄쿤다 폐허에서 "구루바시의 몰락" 책을 클릭해 전설을 얻으세요: [QC95748 구루바시의 옛 전설]'),
+            ('[G32.3,27.7 Stranglethorn Vale]Back at Grom\'gol, turn in to Kin\'weelay: [QT95748 The Gurubashi Legends of Old]',
+             '[G32.3,27.7 Stranglethorn Vale]그롬골로 돌아가 킨윌레이에게 퀘스트 완료: [QT95748 구루바시의 옛 전설]'),
+            ('[G32.3,27.7 Stranglethorn Vale]Then accept from Kin\'weelay: [QA95770 Locating the Lost City] — Dungeon prereq (Drowned City)',
+             '[G32.3,27.7 Stranglethorn Vale]이어서 킨윌레이에게 퀘스트 수락: [QA95770 잃어버린 도시 찾기] — ◆던전 선행(가라앉은 도시)'),
+        ]),
         ('[QA1102', [
             ('[G61.5,80.9 Thunder Bluff]On the Hunter Rise, turn in to Melor Stonehoof: [QT1131 Steelsnap]',
              '[G61.5,80.9 Thunder Bluff]사냥꾼의 봉우리 멜로르 스톤후프에게 퀘스트 완료: [QT1131 무쇠이빨]'),
@@ -128,6 +174,7 @@ PATCHES = {
     ],
 }
 
+RUN_IF_NO_FP = re.compile(r"if you have the flight path|no flight path|don't have the flight path|or run\b", re.I)
 report = collections.Counter()
 notes_log = []
 
@@ -375,6 +422,10 @@ class Guide:
                 at = next((i for i, l in enumerate(en) if anchor in l), None)
                 if at is None:
                     notes_log.append('PATCH %s: anchor %r not found' % (stem, anchor))
+                    continue
+                if lines is None:  # a line the route never finishes: taken out
+                    del en[at], ko[at]
+                    report['lines taken out'] += 1
                     continue
                 en[at:at] = [a for a, _ in lines]
                 ko[at:at] = [b for _, b in lines]
@@ -980,6 +1031,8 @@ class Guide:
             node = db.find_taxi(name)
             if node:
                 g = {'t': 'fly', 'location': node['name'].split(',')[0], 'node': node['node']}
+                if RUN_IF_NO_FP.search(line.en_raw):  # BalCon: "if you don't have the flight path, run" — keep that
+                    g['note'], g['keepnote'] = T('No flight path yet? Run there', '비행 지점이 없으면 달려가세요'), True
                 inn = db.find_inn(name)
                 if inn:
                     g['area'] = inn['area']

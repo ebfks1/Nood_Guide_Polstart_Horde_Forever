@@ -20,25 +20,7 @@ step
   turnin 1131 npc 3441
 
 step
-  fly "Ratchet"
-
-step
-  zone map 1413
-  accept 1221 npc 3446
-
-step
-  zone map 1413
-  goto 42.3,89.9 r 20 map 1413 -- Enter Razorfen Kraul at the southern end of the Barrens
-
-step
-  zone map 1413
-  collect 5876 quest 1221.1 -- Use the crate with air holes to summon Snufflenose and collect 6 Blu…
-  collect 5880 quest 1221.2
-  collect 5897 quest 1221.3
-  collect 6684 quest 1221.4
-
-step
-  fly "Thunder Bluff"
+  fly "Thunder Bluff" -- No flight path yet? Run there
 
 step
   when complete 95664
@@ -64,16 +46,11 @@ step
   turnin 98823 npc 259118
 
 step
-  fly "Ratchet"
+  fly "Ratchet" -- No flight path yet? Run there
 
 step
-  when complete 1221
   label q1221
-  zone map 1413
-  turnin 1221 npc 3446
-
-step
-  fly "Orgrimmar"
+  fly "Orgrimmar" -- No flight path yet? Run there
 
 step
   when complete 95697
@@ -97,14 +74,11 @@ step
   accept 1113 npc 2055
 
 step
-  level 33
-
-step
   zone map 1420
   goto 82.6,33.8 r 20 map 1420 -- Go to the Scarlet Monastery and enter the Library wing
 
 step
-  fly "Tarren Mill"
+  fly "Tarren Mill" -- No flight path yet? Run there
 
 step
   label q1051
@@ -392,16 +366,12 @@ step
 
 step
   zone map 1434
-  accept 95770 npc 2519
+  accept 95748 npc 2519
 
 step
   when level<40
   zone map 1434
   accept 568 npc 2464
-
-step
-  zone map 1434
-  accept 95773 @32.2,28.9 map 1434
 
 step
   zone map 1434
@@ -466,6 +436,26 @@ step
 step
   zone map 1434
   kill 685 quest 194.1 @27.6,17.4 map 1434 -- Kill Stranglethorn Raptors
+
+step
+  zone map 1434
+  collect 2007 quest 95748.1 @23,12 map 1434 -- At the Ruins of Zul'Kunda, read the "Fall of Gurubashi" book and tak…
+
+step
+  zone map 1434
+  turnin 95748 npc 2519
+
+step
+  zone map 1434
+  accept 95773 @32.2,28.9 map 1434
+
+step
+  zone map 1434
+  accept 95770 npc 2519
+
+step
+  zone map 1434
+  accept 95770 npc 2519
 
 step
   zone map 1434
@@ -1230,7 +1220,7 @@ step
   goto 25.9,73.1 r 20 map 1434 -- Take the boat to Ratchet from the Booty Bay docks
 
 step
-  fly "Camp Taurajo"
+  fly "Camp Taurajo" -- No flight path yet? Run there
 
 step
   zone map 1445
@@ -1298,18 +1288,10 @@ step
 
 step
   zone map 1458
-  accept 3341 npc 2308
-
-step
-  zone map 1420
-  collect 5805 quest 1113.1 -- [Heads-up] Hearth to Undercity soon — keep your Hearthstone · Finish collecting 20 Hearts of Zeal from Scarlet mobs
+  accept 3341 npc 2308 -- [Heads-up] Hearth to Undercity soon — keep your Hearthstone
 
 step
   hearth "Undercity"
-
-step
-  zone map 1458
-  turnin 1113 npc 2055
 
 step
   zone map 1458
@@ -1317,36 +1299,10 @@ step
 
 step
   zone map 1420
-  goto 60.7,58.8 r 20 map 1420
+  goto 60.7,58.8 r 20 map 1420 -- [Heads-up] Hearth to Undercity soon — keep your Hearthstone
 
 step
   fly "Camp Taurajo"
 
 step
-  zone map 1413
-  goto 49,93 r 20 map 1413 -- Follow the road south to the Razorfen Downs entrance at the southern…
-
-step
-  zone map 1413
-  accept 6626 npc 12866
-
-step
-  zone map 1413
-  complete 6521 @47.8,92 map 1413 -- Kill Ambassador Malcin, who walks the hills outside the entrance, an…
-
-step
-  zone map 1413
-  kill 7873 quest 6626.1 -- Kill 8 each of Razorfen Battleguards, Thornweavers and Death's Head…
-  kill 7874 quest 6626.2
-  kill 7872 quest 6626.3
-
-step
-  zone map 1413
-  turnin 6626 npc 12866 -- [Heads-up] Hearth to Undercity soon — keep your Hearthstone
-
-step
   hearth "Undercity"
-
-step
-  zone map 1458
-  turnin 6521 npc 2425

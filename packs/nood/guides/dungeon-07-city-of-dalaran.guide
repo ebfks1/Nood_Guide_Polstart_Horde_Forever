@@ -16,8 +16,60 @@ step
   accept 96986 npc 2278
 
 step
+  zone map 1424
+  accept 93680 npc 2410
+
+step
+  zone map 1424
+  accept 544 npc 2410
+
+step
+  zone map 1416
+  complete 93680 @16.4,89.3 map 1416 -- Loot the Grimy Key from the Jailor's Locker in southwestern Alterac…
+
+step
+  zone map 1416
+  complete 544 @21,84 map 1416 -- Just north, at the Dalaran internment camp: loot 4 Bloodstones from…
+
+step
+  zone map 1424
+  turnin 93680 npc 2410
+
+step
+  zone map 1424
+  turnin 544 npc 2410
+
+step
+  zone map 1424
+  accept 545 npc 2410
+
+step
+  zone map 1416
+  complete 545 @21,80 map 1416 -- Go back to the walls of Dalaran and kill 6 Dalaran Summoners and 8 E…
+
+step
+  zone map 1424
+  turnin 545 npc 2410
+
+step
+  zone map 1424
+  accept 92434 npc 2410
+
+step
+  complete 92434 -- Find the way into Dalaran along Lordamere Lake
+
+step
+  zone map 1421
+  turnin 92434 npc 269127
+
+step
+  zone map 1421
+  accept 96984 npc 269127
+
+step
   complete 96988 -- Enter the Dalaran dungeon and collect 6 Cracked Warden Cores from th…
   complete 96986 -- Kill the Grave Knight Atrexis
+  complete 96984 -- Collect the arcane motes inside Dalaran
 
 step
   accept 96987 -- If Lexi Copperclutch near the entrance offers it, accept Opportunist…
@@ -32,13 +84,6 @@ step
 step
   zone map 1424
   turnin 96986 npc 2278
-
-step
-  zone map 1421
-  accept 96984 npc 269127
-
-step
-  complete 96984 -- Collect the arcane motes inside Dalaran
 
 step
   zone map 1424

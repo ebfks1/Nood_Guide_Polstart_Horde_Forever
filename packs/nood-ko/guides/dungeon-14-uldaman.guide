@@ -9,11 +9,80 @@ coords era
 # Written by tools/emit_guide.py from 08_40-50_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
 step
+  accept 2258 npc 6868
+
+step
+  complete 2258
+
+step
+  turnin 2258 npc 6868
+
+step
+  accept 709 npc 2785
+
+step
+  accept 2202 npc 6868
+
+step
+  accept 2283 npc 6986
+
+step
+  accept 2342 npc 5651
+
+step
+  accept 2418 npc 2817
+
+step
+  zone map 1418
+  goto 44.4,12.2 r 20 map 1418 -- 황야의 땅 북쪽 울다만 입구로 들어가세요
+
+step
+  zone map 1418
+  collect 8009 quest 2418.1 -- 그림자괴철로 드워프에게서 덴트리움·안알레움 마법석을 8개씩 모으세요
+  collect 8052 quest 2418.2
+
+step
+  zone map 1418
+  collect 8026 quest 2342.1 -- 남쪽 대전당의 궤짝에서 가레트가의 보물을 꺼내세요
+
+step
+  zone map 1418
+  collect 7666 quest 2283.1 -- 던전 안에서 값진 목걸이를 찾으세요
+
+step
+  zone map 1418
+  collect 8047 quest 2202.1 -- 던전 안의 자홍버섯 12개를 모으세요
+
+step
+  zone map 1418
+  collect 4631 quest 709.1 -- 류네의 서판을 찾으세요
+
+step
   accept 2278 -- 노르간논의 원반 앞 바위감시자와 대화한 뒤 원반을 가동하세요
   complete 2278
   turnin 2278 -- 바위감시자와 다시 대화해 퀘스트 완료
   accept 2280 -- 원반을 다시 클릭해 이어서 퀘스트 수락
 
 step
+  zone map 1418
+  turnin 2418 npc 2817
+
+step
+  zone map 1418
+  turnin 709 npc 2785
+
+step
+  zone map 1418
+  turnin 2202 npc 6868
+
+step
+  zone map 1454
+  turnin 2283 npc 6986
+
+step
   zone map 1456
   turnin 2280 npc 3978
+
+step
+  when complete 2342
+  turnin 2342 npc 5651

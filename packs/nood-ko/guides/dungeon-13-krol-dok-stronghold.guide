@@ -9,20 +9,6 @@ coords era
 # Written by tools/emit_guide.py from 08_40-50_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
 step
-  accept 94973 "크롤독 거푸집" -- 크롤독 거푸집을 주웠다면 퀘스트 수락
-
-step
-  when onquest 94973
-  turnin 94973 "크롤독 거푸집"
-
-step
-  accept 94974 "열쇠 재료" -- 이어서 크레자 다크쏜에게 퀘스트 수락
-
-step
-  when onquest 94974
-  turnin 94974 "열쇠 재료"
-
-step
   accept 94975 "복수의 증표" -- ★ 던전 안 퀘스트 받기
   accept 94972 "황혼의 고서"
   accept 95056 "크롤독은 이제 그만!"

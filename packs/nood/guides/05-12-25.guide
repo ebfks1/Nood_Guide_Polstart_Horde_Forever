@@ -73,7 +73,7 @@ step
 
 step
   when level<13
-  fly "Crossroads"
+  fly "Crossroads" -- No flight path yet? Run there
 
 step
   when level<13
@@ -227,7 +227,7 @@ step
 
 step
   only Undead,Orc,Troll,Skyborne
-  fly "Thunder Bluff"
+  fly "Thunder Bluff" -- No flight path yet? Run there
 
 step
   zone map 1456
@@ -242,7 +242,7 @@ step
   getfp "Thunder Bluff"
 
 step
-  fly "Orgrimmar"
+  fly "Orgrimmar" -- No flight path yet? Run there
 
 step
   along until q5725
@@ -274,7 +274,20 @@ step
   turnin 5730 npc 4949
 
 step
-  fly "Thunder Bluff"
+  zone map 1413
+  getfp "Crossroads"
+
+step
+  zone map 1413
+  sethome "The Crossroads"
+
+step
+  only Undead,Orc,Troll
+  zone map 1413
+  getfp "Camp Taurajo"
+
+step
+  fly "Thunder Bluff" -- No flight path yet? Run there
 
 step
   label q5724
@@ -693,7 +706,7 @@ step
   turnin 3281 npc 3464
 
 step
-  fly "Thunder Bluff"
+  fly "Thunder Bluff" -- No flight path yet? Run there
 
 step
   zone map 1456
@@ -744,34 +757,6 @@ step
 
 step
   zone map 1413
-  accept 1486 npc 5767
-
-step
-  zone map 1413
-  goto 46,36.4 r 20 map 1413 -- Enter Wailing Caverns
-
-step
-  zone map 1413
-  collect 6443 quest 1486.1 -- 20 Deviate Hides
-
-step
-  zone map 1413
-  collect 5334 quest 959.1 -- Mad Magglish's wine
-
-step
-  zone map 1413
-  collect 5339 quest 962.1 -- 10 Serpentbloom
-
-step
-  zone map 1413
-  collect 6464 quest 1491.1 -- 6 Wailing Essences
-
-step
-  zone map 1413
-  turnin 1486 npc 5767
-
-step
-  zone map 1413
   collect 5030 quest 855.1 -- Fill up the 15 Centaur Bracers
 
 step
@@ -790,14 +775,6 @@ step
   goto 63,37.2 r 20 map 1413 -- Talk to Sputtervalve, the goblin between the flight master and the d…
 
 step
-  zone map 1413
-  turnin 1491 npc 3446
-
-step
-  zone map 1413
-  turnin 959 npc 3665
-
-step
   along
   zone map 1413
   accept 92706 object 3972 optional -- Click the Wanted board in Ratchet to accept: WANTED
@@ -811,7 +788,7 @@ step
   turnin 92706 npc 3391
 
 step
-  fly "Ratchet"
+  fly "Ratchet" -- No flight path yet? Run there
 
 step
   only Warrior,Tauren
@@ -858,12 +835,6 @@ step
   complete 4921 @49,50 map 1413 -- Follow the main road south toward Camp Taurajo
 
 step
-  when complete 962
-  label q962
-  zone map 1456
-  turnin 962 npc 3419
-
-step
   when onquest 3369
   label q3369
   zone map 1456
@@ -871,7 +842,7 @@ step
 
 step
   only Priest,Warlock
-  label q914
+  label q962
   zone map 1440
   getfp "Zoram'gar Outpost"
 
@@ -887,6 +858,7 @@ step
 
 step
   only Priest,Warlock
+  label q914
   fly "Thunder Bluff"
 
 step
@@ -938,7 +910,7 @@ step
   goto 50.8,13.6 r 20 map 1411 -- Take the zeppelin to Undercity from the tower outside Orgrimmar's no…
 
 step
-  fly "Undercity"
+  fly "Undercity" -- No flight path yet? Run there
 
 step
   zone map 1458
@@ -1021,7 +993,7 @@ step
   turnin 95981 npc 2121
 
 step
-  fly "Undercity"
+  fly "Undercity" -- No flight path yet? Run there
 
 step
   label q1013

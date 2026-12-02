@@ -9,20 +9,6 @@ coords era
 # Written by tools/emit_guide.py from 08_40-50_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
 step
-  accept 94973 "Krol'dok Moulding" -- If you looted a Krol'dok Moulding, accept
-
-step
-  when onquest 94973
-  turnin 94973 "Krol'dok Moulding"
-
-step
-  accept 94974 "Key Ingredients" -- Then accept from Kreza Darkthorn
-
-step
-  when onquest 94974
-  turnin 94974 "Key Ingredients"
-
-step
   accept 94975 "A Token of Vengeance" -- * Get the dungeon quests inside: A Token of Vengeance Tome of Twilig…
   accept 94972 "Tome of Twilight"
   accept 95056 "Krol'dok No More!"

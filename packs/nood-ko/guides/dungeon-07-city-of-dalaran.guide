@@ -16,8 +16,60 @@ step
   accept 96986 npc 2278
 
 step
+  zone map 1424
+  accept 93680 npc 2410
+
+step
+  zone map 1424
+  accept 544 npc 2410
+
+step
+  zone map 1416
+  complete 93680 @16.4,89.3 map 1416 -- 알터랙 산맥 남서쪽 교도관의 사물함에서 때 묻은 열쇠
+
+step
+  zone map 1416
+  complete 544 @21,84 map 1416 -- 바로 북쪽 달라란 수용소: 언데드 배반자 4명에게서 혈석 4개
+
+step
+  zone map 1424
+  turnin 93680 npc 2410
+
+step
+  zone map 1424
+  turnin 544 npc 2410
+
+step
+  zone map 1424
+  accept 545 npc 2410
+
+step
+  zone map 1416
+  complete 545 @21,80 map 1416 -- 달라란 성벽 앞으로 돌아가 달라란 소환사 6명과 노예 바위 정령 8마리를 처치하세요
+
+step
+  zone map 1424
+  turnin 545 npc 2410
+
+step
+  zone map 1424
+  accept 92434 npc 2410
+
+step
+  complete 92434 -- 로더미어 호수를 따라 달라란으로 들어가는 길을 찾으세요
+
+step
+  zone map 1421
+  turnin 92434 npc 269127
+
+step
+  zone map 1421
+  accept 96984 npc 269127
+
+step
   complete 96988 -- 달라란 던전 입구로 들어가세요
   complete 96986 -- 무덤 기사 아트렉시스를 처치하세요
+  complete 96984 -- 달라란 안의 비전 티끌을 모으세요
 
 step
   accept 96987 -- 입구 근처 렉시 코퍼클러치에게 받을 수 있다면 퀘스트 수락
@@ -32,13 +84,6 @@ step
 step
   zone map 1424
   turnin 96986 npc 2278
-
-step
-  zone map 1421
-  accept 96984 npc 269127
-
-step
-  complete 96984 -- 달라란 안의 비전 티끌을 모으세요
 
 step
   zone map 1424

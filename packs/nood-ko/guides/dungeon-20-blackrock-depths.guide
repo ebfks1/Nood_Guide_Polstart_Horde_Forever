@@ -9,6 +9,30 @@ coords era
 # Written by tools/emit_guide.py from 09_50-60_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
 step
+  accept 3981 npc 9081
+
+step
+  turnin 3981 npc 9020
+
+step
+  accept 3982 npc 9020
+
+step
+  turnin 3982 npc 9020
+
+step
+  accept 4001 npc 9020
+
+step
+  turnin 4001 npc 4949
+
+step
+  accept 4002 npc 4949
+
+step
+  turnin 4002 npc 4949
+
+step
   accept 4003 npc 4949
 
 step

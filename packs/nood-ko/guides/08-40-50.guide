@@ -169,7 +169,7 @@ step
   accept 669 npc 2610
 
 step
-  fly "Hammerfall"
+  fly "Hammerfall" -- 비행 지점이 없으면 달려가세요
 
 step
   when level<41
@@ -1030,6 +1030,24 @@ step
   accept 625 object 2553
 
 step
+  along until q94973
+  accept 94973 "크롤독 거푸집" optional -- 크롤독 거푸집을 주웠다면 퀘스트 수락
+
+step
+  when onquest 94973
+  label q94973
+  turnin 94973 "크롤독 거푸집"
+
+step
+  along until q94974
+  accept 94974 "열쇠 재료" optional -- 이어서 크레자 다크쏜에게 퀘스트 수락
+
+step
+  when onquest 94974
+  label q94974
+  turnin 94974 "열쇠 재료"
+
+step
   label q94968
   fly "Kargath"
 
@@ -1053,49 +1071,10 @@ step
   turnin 782 npc 1068
 
 step
-  label q94974
   level 43
 
 step
-  label q94973
-  zone map 1418
-  goto 44.4,12.2 r 20 map 1418 -- 황야의 땅 북쪽 울다만 입구로 들어가세요
-
-step
-  zone map 1418
-  collect 8009 quest 2418.1 -- 그림자괴철로 드워프에게서 덴트리움·안알레움 마법석을 8개씩 모으세요
-  collect 8052 quest 2418.2
-
-step
-  zone map 1418
-  collect 8026 quest 2342.1 -- 남쪽 대전당의 궤짝에서 가레트가의 보물을 꺼내세요
-
-step
-  zone map 1418
-  collect 7666 quest 2283.1 -- 던전 안에서 값진 목걸이를 찾으세요
-
-step
-  zone map 1418
-  collect 8047 quest 2202.1 -- 던전 안의 자홍버섯 12개를 모으세요
-
-step
-  zone map 1418
-  collect 4631 quest 709.1 -- 류네의 서판을 찾으세요
-
-step
-  zone map 1418
-  turnin 2418 npc 2817
-
-step
-  zone map 1418
-  turnin 709 npc 2785
-
-step
-  fly "Kargath"
-
-step
-  zone map 1418
-  turnin 2202 npc 6868
+  fly "Kargath" -- 비행 지점이 없으면 달려가세요
 
 step
   when level<48
@@ -1127,10 +1106,6 @@ step
 step
   zone map 1434
   goto 32.4,29.2 r 20 map 1434 -- 그롬골 비행선 탑에서 오그리마행 비행선을 타세요
-
-step
-  zone map 1454
-  turnin 2283 npc 6986
 
 step
   zone map 1454
@@ -2122,36 +2097,3 @@ step
 
 step
   level 49
-
-step
-  zone map 1443
-  accept 7029 npc 11823
-
-step
-  zone map 1443
-  accept 7028 npc 13656
-
-step
-  zone map 1443
-  goto 29.1,62.5 r 20 map 1443 -- 잊혀진 땅 서쪽 마라우돈 입구로 들어가세요
-
-step
-  zone map 1443
-  collect 17756 quest 7068.1 -- 음영석 조각 10개를 모으세요
-
-step
-  zone map 1443
-  collect 17684 quest 7028.1 -- 테라드릭 수정 조각품 15개를 모으세요
-
-step
-  zone map 1443
-  kill 13696 quest 7029.1 -- 주황색 수정 웅덩이에서 코팅된 하늘빛 약병을 채우세요
-  collect 17696 quest 7029.2
-
-step
-  zone map 1443
-  turnin 7029 npc 11823
-
-step
-  zone map 1443
-  turnin 7028 npc 13656

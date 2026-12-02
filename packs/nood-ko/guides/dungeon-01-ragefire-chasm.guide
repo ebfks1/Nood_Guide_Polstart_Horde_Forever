@@ -12,6 +12,21 @@ step
   accept 5722 npc 11833
 
 step
+  accept 5726 npc 4949
+
+step
+  complete 5726
+
+step
+  turnin 5726 npc 4949
+
+step
+  accept 5727 npc 4949
+
+step
+  turnin 5727 npc 4949
+
+step
   accept 5723 npc 11833
 
 step

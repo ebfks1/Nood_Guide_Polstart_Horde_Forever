@@ -16,6 +16,24 @@ step
   accept 1102 npc 4451
 
 step
+  fly "Ratchet"
+
+step
+  zone map 1413
+  accept 1221 npc 3446
+
+step
+  zone map 1413
+  goto 42.3,89.9 r 20 map 1413 -- Enter Razorfen Kraul at the southern end of the Barrens
+
+step
+  zone map 1413
+  collect 5876 quest 1221.1 -- Use the crate with air holes to summon Snufflenose and collect 6 Blu…
+  collect 5880 quest 1221.2
+  collect 5897 quest 1221.3
+  collect 6684 quest 1221.4
+
+step
   complete 1109 -- Get the Kraul Guano from the Kraul bats
   accept 1144 -- Accept from Willix the Importer
   complete 1144 -- Escort Willix to the entrance
@@ -26,6 +44,10 @@ step
 step
   zone map 1456
   turnin 1102 npc 4451
+
+step
+  zone map 1413
+  turnin 1221 npc 3446
 
 step
   zone map 1458

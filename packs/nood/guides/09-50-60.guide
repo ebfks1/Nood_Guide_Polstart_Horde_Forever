@@ -793,26 +793,10 @@ step
 
 step
   zone map 1435
-  turnin 1444 npc 1443
-
-step
-  zone map 1435
-  accept 1445 npc 1443
-
-step
-  zone map 1435
-  goto 69.9,53.6 r 20 map 1435 -- Go down into the sunken temple entrance in the middle of the Pool of…
-
-step
-  zone map 1435
-  collect 6181 quest 1445.1 -- Collect 20 Fetishes of Hakkar from the Atal'ai trolls
+  turnin 1444 npc 1443 -- [Heads-up] Hearth to Orgrimmar soon — keep your Hearthstone
 
 step
   label q3373
-  zone map 1435
-  turnin 1445 npc 1443 -- [Heads-up] Hearth to Orgrimmar soon — keep your Hearthstone
-
-step
   hearth "Orgrimmar"
 
 step
@@ -1443,30 +1427,6 @@ step
   accept 4134 npc 9078
 
 step
-  zone map 1418
-  accept 3906 npc 9084
-
-step
-  zone map 1418
-  accept 4081 object 164867
-
-step
-  fly "Thorium Point"
-
-step
-  zone map 1427
-  goto 34.8,83.9 r 20 map 1427 -- Enter Blackrock Mountain to the south and follow the chains down to…
-
-step
-  complete 3906 -- Kill Overmaster Pyron in the quarry near the entrance
-
-step
-  zone map 1427
-  kill 8891 quest 4081.1 -- Kill the Dark Iron dwarves: KILL ON SIGHT
-  kill 8890 quest 4081.2
-  kill 8892 quest 4081.3
-
-step
   along until q4134
   complete 4134 -- Find the Lost Thunderbrew Recipe in the Grim Guzzler tavern
 
@@ -1475,11 +1435,19 @@ step
 
 step
   zone map 1418
-  turnin 3906 npc 9084
+  accept 3907 npc 9084
 
 step
   zone map 1418
-  turnin 4081 npc 9077 -- [Heads-up] Hearth to Orgrimmar soon — keep your Hearthstone
+  accept 3981 npc 9081
+
+step
+  zone map 1418
+  accept 7201 npc 9078
+
+step
+  zone map 1418
+  accept 4082 object 164868
 
 step
   when complete 4134
@@ -1488,10 +1456,42 @@ step
   turnin 4134 npc 9078
 
 step
+  fly "Thorium Point"
+
+step
+  turnin 3981 -- Turn in to Commander Gor'shak in the prison block: Commander Gor'sha…
+  accept 3982
+  complete 3982 -- Hold off the guards and protect Gor'shak
+  turnin 3982 -- Turn in to Gor'shak
+  accept 4001
+  complete 4001 -- Talk to Kharan Mighthammer in the next cell about the princess
+  complete 3907 -- Kill Lord Incendius and take the information he drops
+  complete 7201 -- Collect 10 Essence of the Elements from golems and golem makers
+
+step
+  complete 4082 -- Kill the high-ranking Dark Iron officials: KILL ON SIGHT
+
+step
   fly "Kargath"
 
 step
+  zone map 1418
+  turnin 3907 npc 9084
+
+step
+  zone map 1418
+  turnin 7201 npc 9078
+
+step
+  zone map 1418
+  turnin 4082 npc 9077 -- [Heads-up] Hearth to Orgrimmar soon — keep your Hearthstone
+
+step
   hearth "Orgrimmar"
+
+step
+  zone map 1454
+  turnin 4001 npc 4949
 
 step
   zone map 1454
@@ -2076,12 +2076,7 @@ step
 
 step
   label q5125
-  fly "Light's Hope Chapel"
-
-step
-  along
-  zone map 1423
-  accept 5213 npc 11035 optional -- Then accept from Betina Bigglezink
+  fly "Light's Hope Chapel" -- No flight path yet? Run there
 
 step
   label q5122

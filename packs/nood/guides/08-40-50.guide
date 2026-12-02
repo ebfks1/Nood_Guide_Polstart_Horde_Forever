@@ -169,7 +169,7 @@ step
   accept 669 npc 2610
 
 step
-  fly "Hammerfall"
+  fly "Hammerfall" -- No flight path yet? Run there
 
 step
   when level<41
@@ -1030,6 +1030,24 @@ step
   accept 625 object 2553
 
 step
+  along until q94973
+  accept 94973 "Krol'dok Moulding" optional -- If you looted a Krol'dok Moulding, accept
+
+step
+  when onquest 94973
+  label q94973
+  turnin 94973 "Krol'dok Moulding"
+
+step
+  along until q94974
+  accept 94974 "Key Ingredients" optional -- Then accept from Kreza Darkthorn
+
+step
+  when onquest 94974
+  label q94974
+  turnin 94974 "Key Ingredients"
+
+step
   label q94968
   fly "Kargath"
 
@@ -1053,49 +1071,10 @@ step
   turnin 782 npc 1068
 
 step
-  label q94974
   level 43
 
 step
-  label q94973
-  zone map 1418
-  goto 44.4,12.2 r 20 map 1418 -- Enter Uldaman in northern Badlands
-
-step
-  zone map 1418
-  collect 8009 quest 2418.1 -- Collect 8 Dentrium and 8 An'Alleum Power Stones from Shadowforge dwa…
-  collect 8052 quest 2418.2
-
-step
-  zone map 1418
-  collect 8026 quest 2342.1 -- Take the Garrett family treasure from the chest in the South Common…
-
-step
-  zone map 1418
-  collect 7666 quest 2283.1 -- Find the valuable necklace inside
-
-step
-  zone map 1418
-  collect 8047 quest 2202.1 -- Collect 12 Magenta Fungus Caps inside
-
-step
-  zone map 1418
-  collect 4631 quest 709.1 -- Find the Tablet of Ryun'eh
-
-step
-  zone map 1418
-  turnin 2418 npc 2817
-
-step
-  zone map 1418
-  turnin 709 npc 2785
-
-step
-  fly "Kargath"
-
-step
-  zone map 1418
-  turnin 2202 npc 6868
+  fly "Kargath" -- No flight path yet? Run there
 
 step
   when level<48
@@ -1127,10 +1106,6 @@ step
 step
   zone map 1434
   goto 32.4,29.2 r 20 map 1434 -- Take the zeppelin to Orgrimmar from the Grom'gol tower
-
-step
-  zone map 1454
-  turnin 2283 npc 6986
 
 step
   zone map 1454
@@ -2122,36 +2097,3 @@ step
 
 step
   level 49
-
-step
-  zone map 1443
-  accept 7029 npc 11823
-
-step
-  zone map 1443
-  accept 7028 npc 13656
-
-step
-  zone map 1443
-  goto 29.1,62.5 r 20 map 1443 -- Enter Maraudon in western Desolace
-
-step
-  zone map 1443
-  collect 17756 quest 7068.1 -- Collect 10 Shadowshard Fragments
-
-step
-  zone map 1443
-  collect 17684 quest 7028.1 -- Collect 15 Theradric Crystal Carvings
-
-step
-  zone map 1443
-  kill 13696 quest 7029.1 -- Fill the Coated Cerulean Vial at the orange crystal pool
-  collect 17696 quest 7029.2
-
-step
-  zone map 1443
-  turnin 7029 npc 11823
-
-step
-  zone map 1443
-  turnin 7028 npc 13656

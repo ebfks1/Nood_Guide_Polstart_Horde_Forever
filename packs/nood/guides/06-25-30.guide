@@ -675,26 +675,15 @@ step
   accept 545 npc 2410
 
 step
-  label q96987
   zone map 1416
-  complete 545 @21,80 map 1416 -- Leave the dungeon; outside Dalaran kill 6 Dalaran Summoners and 8 En…
+  complete 545 @21,80 map 1416 -- Go back to the walls of Dalaran and kill 6 Dalaran Summoners and 8 E…
 
 step
   zone map 1424
   turnin 545 npc 2410
 
 step
-  zone map 1424
-  accept 92434 npc 2410
-
-step
-  complete 92434 -- Find the way into Dalaran along Lordamere Lake
-
-step
-  zone map 1421
-  turnin 92434 npc 269127
-
-step
+  label q96987
   fly "Undercity"
 
 step
