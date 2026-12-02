@@ -282,7 +282,8 @@ def slugify(en, n):
 
 
 # the level the tab is offered at, where the author's own runs differ from BalCon's recommendation
-OFFER = {'Ruins of Lordaeron': 16, 'Wailing Caverns': 18, 'Shadowfang Keep': 22, 'Blackfathom Deeps': 24}
+OFFER = {'Ruins of Lordaeron': 16, 'Wailing Caverns': 18, 'Shadowfang Keep': 22, 'Blackfathom Deeps': 24,
+         'Blackrock Spire': 57}  # Spire: The Darkstone Tablet and The Matron Protectorate need level 57 (game data)
 EXTRA = {'Scarlet Monastery': [1160]}  # dungeon quests BalCon leaves out whose chains Nood's tab does (Test of Faith...)
 
 

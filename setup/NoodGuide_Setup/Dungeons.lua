@@ -18,7 +18,7 @@ NoodGuideDungeons = {
 	{ slug = "dungeon-16-maraudon", en = "Maraudon", ko = "마라우돈", min = 48, max = 49 },
 	{ slug = "dungeon-17-sunken-temple", en = "Sunken Temple", ko = "아탈학카르 신전", min = 51, max = 52 },
 	{ slug = "dungeon-18-blackrock-depths", en = "Blackrock Depths (1st)", ko = "검은바위 나락 (1차)", min = 54, max = 55 },
-	{ slug = "dungeon-19-blackrock-spire", en = "Lower Blackrock Spire", ko = "검은바위 첨탑 하층", min = 56, max = 57 },
+	{ slug = "dungeon-19-blackrock-spire", en = "Lower Blackrock Spire", ko = "검은바위 첨탑 하층", min = 57, max = 58 },
 	{ slug = "dungeon-20-blackrock-depths", en = "Blackrock Depths (2nd)", ko = "검은바위 나락 (2차)", min = 57, max = 58 },
 	{ slug = "dungeon-21-stratholme", en = "Stratholme", ko = "스트라솔름", min = 58, max = 59 },
 }
