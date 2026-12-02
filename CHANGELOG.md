@@ -1,5 +1,26 @@
 # Nood 가이드 — 변경 내역 / Changelog
 
+## 1.0.12
+- 동선 전체를 게임 데이터(퀘스트티 포에버) 기준으로 다시 맞췄습니다. 받을 수 없는 퀘스트를 받으라고 하던 곳, 선행 퀘스트가 빠진 곳을 고쳤습니다.
+- 레벨이 높아 건너뛰던 퀘스트 중 뒤에 이어지는 퀘스트가 있는 것은 연계가 끝날 때까지 건너뛰지 않습니다 (중간에 연계가 끊기지 않게).
+- 언데드·오크·트롤: 썬더 블러프 가는 길에 크로스로드 비행 지점·귀환석, 타우라조 비행 지점을 챙깁니다. 비행 지점이 없을 수 있는 비행 단계에는 "없으면 달려가세요"를 표시합니다.
+- 던전 탭: 입구 인식을 고쳤고(다른 동굴·광산을 입구로 착각하지 않음), 탭에서 받는 퀘스트의 선행 사슬을 모두 넣었습니다. 레벨업 가이드에서 이미 한 것은 자동으로 넘어갑니다.
+- 달라란: 달라란 순찰을 던전 전에 하고 던전에는 한 번만 들어갑니다.
+- 가라앉은 도시: 썩은내 산호초 → 구루바시의 옛 전설(줄쿤다 폐허의 책) → 잃어버린 도시 찾기 순서로 하고, 던전 퀘스트는 그롬골에서 받은 뒤 들어갑니다.
+- 붉은십자군 수도원: 33레벨에 "붉은십자군 수도원으로"를 받도록, 지식의 시험 책은 도서관 안에서 찾도록 했습니다.
+- 검은바위 첨탑 안내는 57레벨부터 (주요 퀘스트가 57레벨부터).
+- 그 밖에: 듀로타 사제 "약화의 주술" 퀘스트 번호, 흑마법사 공허 퀘스트(오크 전용), 제프라스 10레벨 직업 퀘스트 전 대기, 토그룬·달라란 순찰 위치, 다음 판용·받을 수 없는 퀘스트 정리, 퀘스트 목록 20개 초과 방지.
+
+- The whole route now follows the game data (Questie Forever): fixed steps that asked for quests you could not take yet and missing prerequisites.
+- Outlevelled quests that lead to later quests are no longer skipped until the chain is done, so chains don't break halfway.
+- Undead/Orc/Troll pick up the Crossroads and Camp Taurajo flight paths and the Crossroads hearth on the way to Thunder Bluff; flights you may not have yet say "no flight path yet? run there".
+- Dungeon tabs: better entrance detection (no more mines or caves taken for the dungeon) and full prerequisite chains; what the leveling guide already did passes by itself.
+- City of Dalaran: Dalaran Patrols before the run, so you go in only once.
+- The Drowned City: The Vile Reef -> The Gurubashi Legends of Old (the book at the Ruins of Zul'Kunda) -> Locating the Lost City; its quests are picked up in Grom'gol before going in.
+- Scarlet Monastery: Into The Scarlet Monastery at level 33; the Test of Lore book is found in the Library.
+- Lower Blackrock Spire is offered from level 57 (its main quests need 57).
+- Also: Durotar Hex of Weakness quest id, the voidwalker quests for Orc warlocks only, waiting for level 10 before the Zephras class quests, Boss Tho'grun and Dalaran Patrols spots, quests you can't finish or take removed, the quest log kept under 20.
+
 ## 1.0.11
 - 던전 탭에 바깥 퀘스트가 잘못 들어가던 문제를 고쳤습니다 (저습지 발굴 현장 탭의 타락한 정령·워시트 포우니·도둑맞은 보급품·귀향 등). 이 퀘스트들은 레벨업 가이드의 원래 자리로 돌아갔습니다.
 - 붉은십자군 수도원 무기고·대성당(38-39레벨)을 별도 던전 탭으로 나눴습니다 (던전 탭 21개).
