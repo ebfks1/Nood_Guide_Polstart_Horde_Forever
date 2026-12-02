@@ -558,10 +558,6 @@ step
   turnin 629 npc 2519
 
 step
-  zone map 1434
-  accept 95748 npc 2519
-
-step
   when level<41
   zone map 1434
   turnin 596 npc 2519
@@ -571,11 +567,6 @@ step
   when complete 596
   zone map 1434
   turnin 596 npc 2519
-
-step
-  when level<41
-  zone map 1434
-  accept 638 npc 2497
 
 step
   when level<41
@@ -1009,6 +1000,15 @@ step
   when level<42
   zone map 1434
   accept 570 npc 2465
+
+step
+  when level<41
+  zone map 1434
+  accept 638 npc 2497
+
+step
+  zone map 1434
+  accept 95748 npc 2519
 
 step
   when level<42

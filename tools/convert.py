@@ -167,13 +167,18 @@ PATCHES = {
         ]),
         # The Drowned City chain (game data): The Vile Reef -> The Gurubashi Legends of Old (a book at the Ruins of
         # Zul'Kunda) -> Locating the Lost City (the cave) -> the quests inside, which also want Enemies in the Water.
-        # The book fits the second Stranglethorn visit (the Zul'Kunda trolls); the cave and the skirmishers come right
-        # before the run, handed in at Grom'gol before going in.
+        # It is all done on the second Stranglethorn visit (the log is full on the first): the book with the
+        # Zul'Kunda trolls, the cave and the skirmishers right before the run, handed in at Grom'gol before going in.
         ('[QA95770 Locating', None), ('[QA95773 Enemies', None), ('[QC95770 Locating', None),
         ('[QC95773 Enemies', None), ('[QT95770 Locating', None), ('[QT95773 Enemies', None),
-        ('[QT596 Bloody Bone Necklaces]', [
-            ("[G32.3,27.7 Stranglethorn Vale]Then accept from Kin'weelay: [QA95748 The Gurubashi Legends of Old] — Dungeon prereq (Drowned City; the book is picked up on your next Stranglethorn visit)",
-             '[G32.3,27.7 Stranglethorn Vale]이어서 킨윌레이에게 퀘스트 수락: [QA95748 구루바시의 옛 전설] — ◆던전 선행(가라앉은 도시 · 책은 다음 가시덤불 방문 때 챙깁니다)'),
+        # Trollbane is only handed in at Hammerfall in the 40-50 guide: taken on the second visit, it keeps the log
+        # under 20 through Desolace
+        ('[QA638 Trollbane]', None),
+        ('[G39.8,36.8 Stranglethorn Vale]Kill Shadowmaw Panthers', [
+            ('[G32.2,27.7 Stranglethorn Vale]Accept from Nimboya: [QA638 Trollbane] (deliver to Hammerfall in Arathi — later)',
+             '[G32.2,27.7 Stranglethorn Vale]님보야에게 퀘스트 수락: [QA638 트롤베인] (아라시 고원 해머폴에 전달 — 나중에)'),
+            ("[G32.3,27.7 Stranglethorn Vale]Next to him, accept from Kin'weelay: [QA95748 The Gurubashi Legends of Old] — Dungeon prereq (Drowned City)",
+             '[G32.3,27.7 Stranglethorn Vale]바로 옆 킨윌레이에게 퀘스트 수락: [QA95748 구루바시의 옛 전설] — ◆던전 선행(가라앉은 도시)'),
         ]),
         ("[G33.6,19.2 Stranglethorn Vale]Kill Sin'Dall", [
             ("[G23,12 Stranglethorn Vale]At the Ruins of Zul'Kunda, click the \"Fall of Gurubashi\" book: [QC95748 The Gurubashi Legends of Old]",
