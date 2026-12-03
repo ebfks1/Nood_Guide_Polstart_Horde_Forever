@@ -193,6 +193,99 @@ PATCHES = {
         ("[G62,72 Badlands]*Find* and kill Boss Tho'grun", ('sub', '[G62,72 Badlands]', '[G12.6,75.5 Badlands]')),
     ],
     '09_50-60_BalCon': [
+        # Blackrock Depths in two runs (game data): everything that can be done before the Emperor in the first run at
+        # 54-55, its pick-ups made before going in (Pyron in the quarry outside the door, Flame Crest's Ribbly and Heart of
+        # the Mountain, the Kargath follow-ups); Thrall in between; the Emperor and the officials in the second run at 58.
+        # BalCon went in three times (quarry + dwarves, then Gor'shak / Incendius, then Ribbly / Heart / Emperor).
+        ('[G65.2,23.9 Burning Steppes]Accept from Maxwort Uberglint', None),
+        ('[G66.1,21.9 Burning Steppes]Turn in to Yuka Screwspigot: [QT4324', None),
+        ('[G66.1,21.9 Burning Steppes]Then accept from Yuka Screwspigot', None),
+        ('Kill Ribbly Screwspigot in the Grim Guzzler kitchen', None),
+        ('Find the Heart of the Mountain in the Vault', None),
+        ('== Blackrock Depths 2nd run turn-ins ==', ('cut', '[G65.2,23.9 Burning Steppes]Turn in to Maxwort Uberglint')),
+        ('Kill Emperor Dagran Thaurissan', [
+            ('Kill the high-ranking Dark Iron officials: [QC4082 KILL ON SIGHT: High Ranking Dark Iron Officials]',
+             '검은무쇠단 고위 관리들을 처치하세요: [QC4082 죽음의 본보기: 검은무쇠단 고위 관리]'),
+        ]),
+        ("[G5.8,47.5 Badlands]Turn in to Warlord Goretooth: [QT4903", [
+            ('[G5.8,47.5 Badlands]Turn in to Warlord Goretooth: [QT4082 KILL ON SIGHT: High Ranking Dark Iron Officials]',
+             '[G5.8,47.5 Badlands]장군 고어투스에게 퀘스트 완료: [QT4082 죽음의 본보기: 검은무쇠단 고위 관리]'),
+        ]),
+        ('[F Thorium Point]Fly to Thorium Point.[OC]', ('cut', '! One more run (optional)')),
+        ('>> Next dungeon: Lower Blackrock Spire', [
+            ('[F Thorium Point]Fly to Thorium Point.[OC]',
+             '[F 토륨 조합 거점]으로 비행하세요.[OC]'),
+            ("[G34.8,83.9 Searing Gorge]Go south into Blackrock Mountain and follow the chains down to the quarry in front of the Blackrock Depths door (don't go in yet).[OC]",
+             '[G34.8,83.9 Searing Gorge]남쪽 검은바위 산 안쪽으로 가서 사슬을 따라 검은바위 나락 문 앞 채석장까지 내려가세요 (던전 문은 아직 지나지 않습니다).[OC]'),
+            ('Kill Overmaster Pyron in the quarry, outside the dungeon door: [QC3906 Disharmony of Flame]',
+             '던전 문 밖 채석장의 감독관 파이론을 처치하세요: [QC3906 화염의 부조화]'),
+            ('[G65.6,24.2 Burning Steppes]Leave Blackrock Mountain by the north exit and go east to Flame Crest; discover the flight path: [P Flame Crest][OC]',
+             '[G65.6,24.2 Burning Steppes]검은바위 산 북쪽 출구로 나가 동쪽 화염 마루로 가서 새로운 비행 지점을 발견하세요: [P 화염 마루][OC]'),
+            ('[G66.1,21.9 Burning Steppes]Turn in to Yuka Screwspigot: [QT4324 Yuka Screwspigot]',
+             '[G66.1,21.9 Burning Steppes]유카 스크류스피곳에게 퀘스트 완료: [QT4324 유카 스크류스피곳]'),
+            ('[G66.1,21.9 Burning Steppes]Then accept from Yuka Screwspigot (or get it shared): [QA4136 Ribbly Screwspigot] (Blackrock Depths run)',
+             '[G66.1,21.9 Burning Steppes]이어서 유카 스크류스피곳에게 퀘스트 수락 (또는 파티원에게 공유받기): [QA4136 리블리 스크류스피곳] (이번 검은바위 나락에서)'),
+            ('[G65.2,23.9 Burning Steppes]Accept from Maxwort Uberglint (or get it shared): [QA4123 The Heart of the Mountain] (Blackrock Depths run)',
+             '[G65.2,23.9 Burning Steppes]맥스워트 우버글린트에게 퀘스트 수락 (또는 파티원에게 공유받기): [QA4123 산의 정수] (이번 검은바위 나락에서)'),
+            ('[F Kargath]Fly to Kargath.[OC]',
+             '[F 카르가스]로 비행하세요.[OC]'),
+            ('[G3.3,48.3 Badlands]Turn in to Thunderheart: [QT3906 Disharmony of Flame] — *Reward chain',
+             '[G3.3,48.3 Badlands]썬더하트에게 퀘스트 완료: [QT3906 화염의 부조화] — ★보상 연계'),
+            ('[G3.3,48.3 Badlands]Then accept from Thunderheart (or get it shared): [QA3907 Disharmony of Fire]',
+             '[G3.3,48.3 Badlands]이어서 썬더하트에게 퀘스트 수락 (또는 파티원에게 공유받기): [QA3907 불의 부조화]'),
+            ("[G6,47.7 Badlands]Accept from Galamav the Marksman (or get it shared): [QA3981 Commander Gor'shak] (Commander Gor'shak inside — start of Thrall's *reward chain)",
+             '[G6,47.7 Badlands]명사수 갈라마브에게 퀘스트 수락 (또는 파티원에게 공유받기): [QA3981 사령관 고르샤크] (던전 안 사령관 고르샤크 — 스랄 ★보상 연계의 시작)'),
+            ('[G2.9,47.8 Badlands]Accept from Shadowmage Vivian Lagrave (or get it shared): [QA7201 The Last Element]',
+             '[G2.9,47.8 Badlands]어둠마법사 비비안 라그레이브에게 퀘스트 수락 (또는 파티원에게 공유받기): [QA7201 마지막 원소]'),
+            ('! Everything for the first run is in your log now: one run does it all (the Emperor waits for the second run at level 58). (click to close)[O]',
+             '※ 1차 런에 필요한 퀘스트를 모두 받았습니다: 한 번에 끝냅니다 (제왕은 58레벨 2차 런에서). (확인했으면 눌러 닫기)[O]'),
+            ('[F Thorium Point]Fly back to Thorium Point and meet your group.[OC]',
+             '[F 토륨 조합 거점]으로 다시 비행해 파티와 만나세요.[OC]'),
+            ('[G34.8,83.9 Searing Gorge]Go down the chains past the quarry and enter Blackrock Depths with your group.[OC]',
+             '[G34.8,83.9 Searing Gorge]사슬을 따라 채석장을 지나 파티와 함께 검은바위 나락에 입장하세요.[OC]'),
+            ('Kill the Dark Iron dwarves: [QC4081 KILL ON SIGHT: Dark Iron Dwarves]',
+             '검은무쇠단 드워프를 처치하세요: [QC4081 죽음의 본보기: 검은무쇠단 드워프]'),
+            ("Turn in to Commander Gor'shak in the prison block: [QT3981 Commander Gor'shak] — *Reward chain · Dungeon prereq (Blackrock Depths)",
+             '감옥 구역 사령관 고르샤크에게 퀘스트 완료: [QT3981 사령관 고르샤크] — ★보상 연계 · ◆던전 선행(검은바위 나락)'),
+            ('Then accept: [QA3982 What Is Going On?] — *Reward chain',
+             '이어서 퀘스트 수락: [QA3982 사태 파악] — ★보상 연계'),
+            ("Hold off the guards and protect Gor'shak: [QC3982 What Is Going On?]",
+             '몰려오는 경비병들을 막으며 고르샤크를 지키세요: [QC3982 사태 파악]'),
+            ("Turn in to Gor'shak: [QT3982 What Is Going On?] — *Reward chain",
+             '고르샤크에게 퀘스트 완료: [QT3982 사태 파악] — ★보상 연계'),
+            ('Then accept (report to Thrall): [QA4001 What Is Going On?] — *Reward chain',
+             '이어서 퀘스트 수락 (스랄에게 보고): [QA4001 사태 파악] — ★보상 연계'),
+            ('Talk to Kharan Mighthammer in the next cell about the princess: [QC4001 What Is Going On?]',
+             '옆 감방의 카란 마이트해머와 대화해 공주 이야기를 들으세요: [QC4001 사태 파악]'),
+            ('Kill Lord Incendius and take the information he drops: [QC3907 Disharmony of Fire]',
+             '불의군주 인센디우스를 처치하고 정보를 챙기세요: [QC3907 불의 부조화]'),
+            ('Collect 10 Essence of the Elements from golems and golem makers: [QC7201 The Last Element]',
+             '골렘·골렘 제작자에게서 원소의 정수 10개를 모으세요: [QC7201 마지막 원소]'),
+            ('Find the Lost Thunderbrew Recipe in the Grim Guzzler tavern: [QC4134 Lost Thunderbrew Recipe]',
+             '술집 그림 거즐러에서 잃어버린 썬더브루 제조법을 찾으세요: [QC4134 잃어버린 썬더브루 제조법]'),
+            ('Kill Ribbly Screwspigot in the Grim Guzzler and take his head: [QC4136 Ribbly Screwspigot]',
+             '그림 거즐러의 리블리 스크류스피곳을 처치하고 머리를 챙기세요: [QC4136 리블리 스크류스피곳]'),
+            ('Find the Heart of the Mountain in the Vault (the vault must be opened): [QC4123 The Heart of the Mountain][O]',
+             '금고 구역에서 산의 정수를 찾으세요 (금고를 열어야 합니다): [QC4123 산의 정수][O]'),
+            ('== 1st run turn-ins == [G65.6,24.2 Burning Steppes]Leave through the north exit of Blackrock Mountain and go to Flame Crest.[OC]',
+             '── 1차 보고 ── [G65.6,24.2 Burning Steppes]검은바위 산 북쪽 출구로 나가 화염 마루로 가세요.[OC]'),
+            ('[G66.1,21.9 Burning Steppes]Turn in to Yuka Screwspigot: [QT4136 Ribbly Screwspigot]',
+             '[G66.1,21.9 Burning Steppes]유카 스크류스피곳에게 퀘스트 완료: [QT4136 리블리 스크류스피곳]'),
+            ('[G65.2,23.9 Burning Steppes]Turn in to Maxwort Uberglint: [QT4123 The Heart of the Mountain][O]',
+             '[G65.2,23.9 Burning Steppes]맥스워트 우버글린트에게 퀘스트 완료: [QT4123 산의 정수][O]'),
+            ('[F Kargath]Fly to Kargath.[OC]',
+             '[F 카르가스]로 비행하세요.[OC]'),
+            ('[G3.3,48.3 Badlands]Turn in to Thunderheart: [QT3907 Disharmony of Fire]',
+             '[G3.3,48.3 Badlands]썬더하트에게 퀘스트 완료: [QT3907 불의 부조화]'),
+            ('[G2.9,47.8 Badlands]Turn in to Shadowmage Vivian Lagrave: [QT7201 The Last Element]',
+             '[G2.9,47.8 Badlands]어둠마법사 비비안 라그레이브에게 퀘스트 완료: [QT7201 마지막 원소]'),
+            ('[G2.9,47.8 Badlands]Turn in to Shadowmage Vivian Lagrave: [QT4134 Lost Thunderbrew Recipe]',
+             '[G2.9,47.8 Badlands]어둠마법사 비비안 라그레이브에게 퀘스트 완료: [QT4134 잃어버린 썬더브루 제조법]'),
+            ('[G5.8,47.5 Badlands]Turn in to Warlord Goretooth: [QT4081 KILL ON SIGHT: Dark Iron Dwarves]',
+             '[G5.8,47.5 Badlands]장군 고어투스에게 퀘스트 완료: [QT4081 죽음의 본보기: 검은무쇠단 드워프]'),
+            ('[G3.9,46.7 Badlands]Then click KILL ON SIGHT to accept (or get it shared): [QA4082 KILL ON SIGHT: High Ranking Dark Iron Officials] (the board next to it — 2nd run)',
+             '[G3.9,46.7 Badlands]이어서 사살 지령 — 클릭해 퀘스트 수락 (또는 파티원에게 공유받기): [QA4082 죽음의 본보기: 검은무쇠단 고위 관리] (옆 게시판 — 2차 런에서)'),
+        ]),
         ('[QA5213 ', None),  # The Active Agent: "next run" — no later run in the guide, it would sit in the log
     ],
     '06_25-30_BalCon': [
@@ -585,6 +678,11 @@ class Guide:
                 if lines is None:  # a line the route never finishes: taken out
                     del en[at], ko[at]
                     report['lines taken out'] += 1
+                    continue
+                if isinstance(lines, tuple) and lines[0] == 'cut':  # ('cut', end): this line through the next one with end
+                    stop = next(j for j in range(at, len(en)) if lines[1] in en[j])
+                    del en[at:stop + 1], ko[at:stop + 1]
+                    report['lines taken out'] += stop + 1 - at
                     continue
                 if isinstance(lines, tuple):  # ('sub', old, new): the same text change in both languages
                     _, a, b = lines

@@ -9,30 +9,6 @@ coords era
 # Written by tools/emit_guide.py from 09_50-60_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
 step
-  accept 3981 npc 9081
-
-step
-  turnin 3981 npc 9020
-
-step
-  accept 3982 npc 9020
-
-step
-  complete 3982 -- Hold off the guards and protect Gor'shak
-
-step
-  turnin 3982 npc 9020
-
-step
-  accept 4001 npc 9020
-
-step
-  complete 4001 -- Talk to Kharan Mighthammer in the next cell about the princess
-
-step
-  turnin 4001 npc 4949
-
-step
   accept 4002 npc 4949
 
 step
@@ -42,23 +18,21 @@ step
   accept 4003 npc 4949
 
 step
-  accept 4136 npc 9544
+  accept 4082 object 164868
 
 step
   zone map 1428
   goto 29,38 r 20 map 1428 -- Enter Blackrock Mountain and go down to the Blackrock Depths entrance
 
 step
-  complete 4136 -- Kill Ribbly Screwspigot in the Grim Guzzler kitchen and take his head
-
-step
+  complete 4082 -- Kill the high-ranking Dark Iron officials: KILL ON SIGHT
   complete 4003 -- Kill Emperor Dagran Thaurissan to free Princess Moira
   turnin 4003 -- Turn in to Princess Moira Bronzebeard
   accept 4004
 
 step
-  zone map 1428
-  turnin 4136 npc 9544
+  zone map 1418
+  turnin 4082 npc 9077
 
 step
   zone map 1454

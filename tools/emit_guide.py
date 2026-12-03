@@ -276,6 +276,15 @@ def hearth_notices(g):
     return out
 
 
+# Forever's new zones, offered like a dungeon at their level: Polestar's own guide (written from players' recordings)
+# opens in a new tab. Levels: the Horde guide's range (Riverglades 41-43, Shen'dralas 46-47, Mount Hyjal 56-58).
+ZONE_TABS = [
+    ('zone-riverglades', 'Riverglades', '강물터', 41, 43, 'forever/horde/40-50/01b-riverglades'),
+    ('zone-shendralas', "Shen'dralas", '셴드랄라스', 46, 47, 'forever/40-50/shendralas'),
+    ('zone-mount-hyjal', 'Mount Hyjal', '하이잘 산', 56, 58, 'forever/50-60/mount-hyjal'),
+]
+
+
 def guide_text(g, guides, lang, pack, stats):
     nxt = None
     if g.next:
@@ -402,11 +411,15 @@ def main():
             dguides.append((d, dg))
         setup = os.path.join(os.path.dirname(os.path.abspath(OUT)), 'setup', 'NoodGuide_Setup')
         if os.path.isdir(setup):
-            L = ['-- Written by tools/emit_guide.py: the dungeon guides Nood offers in a new tab, in route order.',
+            L = ['-- Written by tools/emit_guide.py: the dungeon guides Nood offers in a new tab, and the Forever zones whose',
+                 '-- Polestar guide it offers the same way (guide = Polestar\'s own id), in level order.',
                  'NoodGuideDungeons = {']
-            for d, dg in dguides:
-                L.append('\t{ slug = "%s", en = "%s", ko = "%s", min = %d, max = %d },'
-                         % (d['slug'], d['title_en'].replace('"', '\\"'), d['title_ko'].replace('"', '\\"'), dg.min, dg.max))
+            rows = [(dg.min, 0, '\t{ slug = "%s", en = "%s", ko = "%s", min = %d, max = %d },'
+                     % (d['slug'], d['title_en'].replace('"', '\\"'), d['title_ko'].replace('"', '\\"'), dg.min, dg.max))
+                    for d, dg in dguides]
+            rows += [(z[3], 1, '\t{ slug = "%s", en = "%s", ko = "%s", min = %d, max = %d, guide = "%s", zone = true },' % z[:6])
+                     for z in ZONE_TABS]
+            L += [r for _, _, r in sorted(rows, key=lambda r: (r[0], r[1]))]
             L.append('}')
             open(os.path.join(setup, 'Dungeons.lua'), 'w', encoding='utf-8', newline='\n').write('\n'.join(L) + '\n')
     for lang, pack in PACKS.items():

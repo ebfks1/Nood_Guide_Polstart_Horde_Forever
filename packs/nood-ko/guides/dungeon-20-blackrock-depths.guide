@@ -9,30 +9,6 @@ coords era
 # Written by tools/emit_guide.py from 09_50-60_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
 step
-  accept 3981 npc 9081
-
-step
-  turnin 3981 npc 9020
-
-step
-  accept 3982 npc 9020
-
-step
-  complete 3982 -- 몰려오는 경비병들을 막으며 고르샤크를 지키세요
-
-step
-  turnin 3982 npc 9020
-
-step
-  accept 4001 npc 9020
-
-step
-  complete 4001 -- 옆 감방의 카란 마이트해머와 대화해 공주 이야기를 들으세요
-
-step
-  turnin 4001 npc 4949
-
-step
   accept 4002 npc 4949
 
 step
@@ -42,23 +18,21 @@ step
   accept 4003 npc 4949
 
 step
-  accept 4136 npc 9544
+  accept 4082 object 164868
 
 step
   zone map 1428
   goto 29,38 r 20 map 1428 -- 검은바위 산으로 들어가 아래로 내려가 검은바위 나락 입구로 들어가세요
 
 step
-  complete 4136 -- 술집 그림 거즐러 부엌의 리블리 스크류스피곳을 처치하고 머리를 챙기세요
-
-step
+  complete 4082 -- 검은무쇠단 고위 관리들을 처치하세요: 죽음의 본보기
   complete 4003 -- 제왕 다그란 타우릿산을 처치해 공주 모이라를 풀어 주세요
   turnin 4003 -- 공주 모이라 브론즈비어드에게 퀘스트 완료
   accept 4004
 
 step
-  zone map 1428
-  turnin 4136 npc 9544
+  zone map 1418
+  turnin 4082 npc 9077
 
 step
   zone map 1454

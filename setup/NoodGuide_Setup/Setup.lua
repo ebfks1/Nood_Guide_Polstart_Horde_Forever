@@ -2,7 +2,7 @@
 -- Nood 가이드: 발컨 가이드처럼 동작하도록 Polestar 옵션 몇 가지를 처음 한 번만 맞춥니다 (새로 추가된 옵션은 업데이트 후 한 번).
 --   /nood                       다시 적용 · apply again
 --   /nood undo (되돌리기)        바꾸기 전 값으로 · back to the values from before
---   /nood 던전 (dungeon)         지금 레벨의 던전 탭 안내 다시 · offer the dungeon tab for your level again
+--   /nood 던전 (dungeon)         지금 레벨의 던전·지역 탭 안내 다시 · offer the dungeon / zone tab for your level again
 local KO = GetLocale and GetLocale() == "koKR"
 local TAG = "|cffffd200" .. "Nood" .. "|r: "
 
@@ -84,7 +84,8 @@ local function charDB()
 	return NoodGuideCharDB.dungeons
 end
 
-local function guideId(d) return (KO and "nood-ko/" or "nood/") .. d.slug end
+-- A zone row (d.zone) opens Polestar's own guide for that Forever zone (d.guide), written from players' recordings.
+local function guideId(d) return d.guide or ((KO and "nood-ko/" or "nood/") .. d.slug) end
 
 local function openTab(d)
 	local E = ready() and Polestar.Engine
@@ -92,7 +93,7 @@ local function openTab(d)
 	if E and E.OpenTab then ok, idx = pcall(E.OpenTab, guideId(d), true) end
 	if ok and idx then
 		charDB()[d.slug] = "open"
-		print(TAG .. (KO and (d.ko .. " 던전 탭을 열었습니다. 레벨업 가이드는 원래 탭에 그대로 있습니다.")
+		print(TAG .. (KO and (d.ko .. (d.zone and " 지역" or " 던전") .. " 탭을 열었습니다. 레벨업 가이드는 원래 탭에 그대로 있습니다.")
 			or ("opened the " .. d.en .. " tab. Your leveling guide stays in its own tab.")))
 	else
 		print(TAG .. (KO and "탭을 열지 못했습니다. Polestar 탭이 가득 찼다면(최대 6개) 하나를 닫고 /nood 던전 을 입력하세요."
@@ -122,22 +123,25 @@ end
 
 local function cardModel(d)
 	local Dg = Polestar.Dungeons
-	local key = Dg and Dg.Find and Dg.Find(d.en)
+	local key = not d.zone and Dg and Dg.Find and Dg.Find(d.en)
+	local kindKo, kindEn = d.zone and "지역" or "던전", d.zone and "ZONE" or "DUNGEON"
 	local m = {
-		head = KO and ("%d레벨 · 던전"):format(d.min) or ("LEVEL %d · DUNGEON"):format(d.min),
-		facts = KO and ("%d레벨 · 던전"):format(d.min) or ("Level %d · Dungeon"):format(d.min),
-		title = KO and ("%s 던전 탭을 열까요?"):format(d.ko) or ("Open the %s tab?"):format(d.en),
-		giver = KO and ("권장 %d~%d레벨 · 선행 퀘스트 → 던전 퀘스트 수락 → 입구 → 던전 → 제출\n레벨업 가이드는 원래 탭에서 그대로 이어집니다."):format(d.min, d.max)
-			or ("Best at %d-%d · prerequisites → pick up → the way in → the run → hand-ins\nYour leveling guide goes on in its own tab."):format(d.min, d.max),
+		head = KO and ("%d레벨 · %s"):format(d.min, kindKo) or ("LEVEL %d · %s"):format(d.min, kindEn),
+		facts = KO and ("%d레벨 · %s"):format(d.min, kindKo) or ("Level %d · %s"):format(d.min, d.zone and "Zone" or "Dungeon"),
+		title = KO and ("%s %s 탭을 열까요?"):format(d.ko, kindKo) or ("Open the %s tab?"):format(d.en),
+		giver = d.zone and (KO and ("권장 %d~%d레벨 · 포에버 신규 지역 퀘스트 (Polestar 가이드)\n레벨업 가이드는 원래 탭에서 그대로 이어집니다."):format(d.min, d.max)
+				or ("Best at %d-%d · Forever's new zone quests (Polestar's guide)\nYour leveling guide goes on in its own tab."):format(d.min, d.max))
+			or (KO and ("권장 %d~%d레벨 · 선행 퀘스트 → 던전 퀘스트 수락 → 입구 → 던전 → 제출\n레벨업 가이드는 원래 탭에서 그대로 이어집니다."):format(d.min, d.max)
+			or ("Best at %d-%d · prerequisites → pick up → the way in → the run → hand-ins\nYour leveling guide goes on in its own tab."):format(d.min, d.max)),
 		titleColor = "text", iconColor = "dungeon",
 		act = { label = KO and "탭 열기" or "Open the tab", run = function() openTab(d) hideCard() return true end },
-		more = { label = KO and "이 던전은 안 함" or "Skip this dungeon", run = function() charDB()[d.slug] = "skip" hideCard() return true end },
+		more = { label = KO and (d.zone and "이 지역은 안 함" or "이 던전은 안 함") or (d.zone and "Skip this zone" or "Skip this dungeon"), run = function() charDB()[d.slug] = "skip" hideCard() return true end },
 		later = { label = KO and "나중에" or "Later", run = function() charDB()[d.slug] = "later:" .. (UnitLevel("player") or 0) end },
 		nood = d.slug,
 	}
 	local Theme = Polestar.UI and Polestar.UI.Theme
 	if key and Dg.Art then m.art = Dg.Art(key) end
-	if Theme and Theme.Media then m.icon = Theme.Media("icon-dungeon") end
+	if Theme and Theme.Media then m.icon = Theme.Media(d.zone and "icon-forever" or "icon-dungeon") end
 	return m
 end
 
