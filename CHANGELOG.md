@@ -1,5 +1,18 @@
 # Nood 가이드 — 변경 내역 / Changelog
 
+## 1.0.15
+- 달라란을 30-40 힐스브래드 재방문(붉은십자군 수도원 뒤)으로 옮겼습니다. 달라란 퀘스트는 30레벨부터 받을 수 있는데 힐스브래드만으로는 30이 안 되기 때문입니다.
+  - 언더시티에서 Source of Power, 타렌 밀에서 감옥 습격·도시의 열쇠 수락 → 알터랙(비밀결사·돌 증표와 함께 열쇠·혈석) → 타렌 밀 제출 → 달라란 순찰 → 거리의 피 → 로더미어 호수 → 던전 → 제출.
+  - 달라란 탭 카드는 33레벨에 뜹니다. 던전 탭 번호는 그대로라 열어 둔 탭과 기록이 유지됩니다.
+- 30-40 시작: 썬더 블러프(복수의 운명·무쇠이빨 수락) → 멀고어 하늘감시자 고원 대지 고리회 퀘스트 3개(포에버 신규, 무리어미는 파티 선택) → 버섯구름 봉우리 → 톱니항 → 가시덩굴 우리 → 썬더 블러프 제출. 30~31레벨로 가시덩굴 우리에 들어갑니다.
+- 복수의 운명은 레벨업 가이드에서도 썬더 블러프에서 받습니다 (탭 카드가 뜨기 전에 지나가도 놓치지 않게).
+
+- Dalaran moved to the 30-40 Hillsbrad visit (after the Scarlet Monastery): its quests need level 30 and Hillsbrad alone ends short of it.
+  - Source of Power in Undercity, Prison Break In and Key to the City in Tarren Mill -> Alterac (the key and the bloodstones with the Syndicate and the stone tokens) -> Tarren Mill turn-ins -> Dalaran Patrols -> Blood in the Streets -> Lordamere Lake -> the dungeon -> turn-ins.
+  - The Dalaran card comes at 33. Dungeon tab numbers stay the same, so tabs you opened and your choices are kept.
+- 30-40 start: Thunder Bluff (A Vengeful Fate, Steelsnap) -> the Earthen Ring's three quests on Skywatcher Plateau in Mulgore (Forever new; the Broodmother is optional, for a group) -> Thousand Needles -> Ratchet -> Razorfen Kraul -> Thunder Bluff turn-ins. You reach the Kraul at 30-31.
+- A Vengeful Fate is also taken in Thunder Bluff in the leveling guide, so you don't miss it before the tab card shows.
+
 ## 1.0.14
 - 지역 탭 카드: 강물터(41~43), 셴드랄라스(46~47), 하이잘 산(56~58) 레벨이 되면 던전 탭처럼 카드가 뜨고, Polestar의 해당 지역 가이드를 새 탭으로 엽니다. "이 지역은 안 함"으로 끌 수 있고 /nood 던전 으로 다시 띄웁니다.
 - 카드는 가장 최근에 도달한 레벨의 것이 먼저 뜹니다 (41레벨이면 가라앉은 도시보다 강물터가 먼저).
