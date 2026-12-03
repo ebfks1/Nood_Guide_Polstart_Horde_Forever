@@ -1,0 +1,105 @@
+ok  nood-ko/01-durotar (Orc Warlock)
+ok  nood-ko/01-durotar (Orc Warrior)
+ok  nood-ko/01-durotar (Orc Hunter)
+ok  nood-ko/01-durotar (Orc Rogue)
+ok  nood-ko/01-durotar (Orc Shaman)
+ok  nood-ko/01-durotar (Orc Mage)
+ok  nood-ko/01-durotar (Troll Warlock)
+ok  nood-ko/01-durotar (Troll Warrior)
+ok  nood-ko/01-durotar (Troll Hunter)
+ok  nood-ko/01-durotar (Troll Rogue)
+ok  nood-ko/01-durotar (Troll Priest)
+ok  nood-ko/01-durotar (Troll Shaman)
+ok  nood-ko/01-durotar (Troll Mage)
+ok  nood-ko/02-mulgore (Tauren Druid)
+ok  nood-ko/02-mulgore (Tauren Hunter)
+ok  nood-ko/02-mulgore (Tauren Shaman)
+ok  nood-ko/02-mulgore (Tauren Warrior)
+ok  nood-ko/03-tirisfal (Undead Paladin)
+ok  nood-ko/03-tirisfal (Undead Priest)
+ok  nood-ko/03-tirisfal (Undead Warrior)
+ok  nood-ko/04-zephras (Skyborne Hunter)
+ok  nood-ko/04-zephras (Skyborne Rogue)
+ok  nood-ko/04-zephras (Skyborne Shaman)
+ok  nood-ko/04-zephras (Skyborne Druid)
+ok  nood-ko/04-zephras (Skyborne Warrior)
+fail nood-ko/05-12-25 (Tauren Warrior): no location for step 186 goal 1: accept Blackfathom Villainy
+fail nood-ko/05-12-25 (Tauren Shaman): no location for step 186 goal 1: accept Blackfathom Villainy
+fail nood-ko/05-12-25 (Tauren Hunter): no location for step 186 goal 1: accept Blackfathom Villainy
+fail nood-ko/05-12-25 (Skyborne Warrior): no location for step 186 goal 1: accept Blackfathom Villainy
+fail nood-ko/05-12-25 (Skyborne Shaman): no location for step 186 goal 1: accept Blackfathom Villainy
+fail nood-ko/05-12-25 (Skyborne Hunter): no location for step 186 goal 1: accept Blackfathom Villainy
+fail nood-ko/05-12-25 (Undead Warrior): no location for step 186 goal 1: accept Blackfathom Villainy
+fail nood-ko/05-12-25 (Undead Priest): no location for step 186 goal 1: accept Blackfathom Villainy
+fail nood-ko/05-12-25 (Undead Warlock): no location for step 186 goal 1: accept Blackfathom Villainy
+fail nood-ko/05-12-25 (Undead Paladin): no location for step 186 goal 1: accept Blackfathom Villainy
+fail nood-ko/05-12-25 (Orc Warrior): no location for step 186 goal 1: accept Blackfathom Villainy
+fail nood-ko/05-12-25 (Orc Shaman): no location for step 186 goal 1: accept Blackfathom Villainy
+fail nood-ko/05-12-25 (Orc Warlock): no location for step 186 goal 1: accept Blackfathom Villainy
+fail nood-ko/05-12-25 (Orc Hunter): no location for step 186 goal 1: accept Blackfathom Villainy
+fail nood-ko/05-12-25 (Troll Warrior): no location for step 186 goal 1: accept Blackfathom Villainy
+fail nood-ko/05-12-25 (Troll Shaman): no location for step 186 goal 1: accept Blackfathom Villainy
+fail nood-ko/05-12-25 (Troll Priest): no location for step 186 goal 1: accept Blackfathom Villainy
+fail nood-ko/05-12-25 (Troll Warlock): no location for step 186 goal 1: accept Blackfathom Villainy
+fail nood-ko/05-12-25 (Troll Hunter): no location for step 186 goal 1: accept Blackfathom Villainy
+ok  nood-ko/06-25-30 (Orc Warrior)
+ok  nood-ko/07-30-40 (Orc Warrior)
+ok  nood-ko/07-30-40 (Troll Warrior)
+ok  nood-ko/07-30-40 (Tauren Warrior)
+ok  nood-ko/08-40-50 (Orc Warrior)
+ok  nood-ko/09-50-60 (Orc Warrior)
+fail nood-ko/dungeon-01-ragefire-chasm (Orc Warrior): no location for step 12 goal 3: turnin Searching for the Lost Satchel
+fail nood-ko/dungeon-01-ragefire-chasm (Orc Warrior): no location for step 12 goal 4: accept Returning the Lost Satchel
+ok  nood-ko/dungeon-02-ruins-of-lordaeron (Orc Warrior)
+ok  nood-ko/dungeon-03-wailing-caverns (Orc Warrior)
+fail nood-ko/dungeon-04-shadowfang-keep (Orc Warrior): no location for step 5 goal 4: turnin Deathstalkers in Shadowfang
+fail nood-ko/dungeon-05-blackfathom-deeps (Orc Warrior): no location for step 3 goal 2: accept Blackfathom Villainy
+ok  nood-ko/dungeon-06-excavation-site-wetlands (Orc Warrior)
+fail nood-ko/dungeon-07-city-of-dalaran (Orc Warrior): no location for step 17 goal 1: accept Opportunistic Education
+fail nood-ko/dungeon-07-city-of-dalaran (Orc Warrior): no location for step 19 goal 1: turnin Opportunistic Education
+fail nood-ko/dungeon-08-razorfen-kraul (Orc Warrior): no location for step 7 goal 2: accept Willix the Importer
+fail nood-ko/dungeon-08-razorfen-kraul (Orc Warrior): no location for step 7 goal 4: turnin Willix the Importer
+fail nood-ko/dungeon-09-scarlet-monastery (Orc Warrior): no location for step 22 goal 1: accept Vorrel's Revenge
+fail nood-ko/dungeon-09-scarlet-monastery (Troll Warrior): no location for step 22 goal 1: accept Vorrel's Revenge
+fail nood-ko/dungeon-09-scarlet-monastery (Tauren Warrior): no location for step 22 goal 1: accept Vorrel's Revenge
+ok  nood-ko/dungeon-10-the-drowned-city (Orc Warrior)
+ok  nood-ko/dungeon-11-scarlet-monastery (Orc Warrior)
+fail nood-ko/dungeon-12-razorfen-downs (Orc Warrior): no location for step 6 goal 1: accept Scourge of the Downs
+fail nood-ko/dungeon-12-razorfen-downs (Orc Warrior): no location for step 6 goal 2: turnin Scourge of the Downs
+fail nood-ko/dungeon-12-razorfen-downs (Orc Warrior): no location for step 6 goal 3: accept Extinguishing the Idol
+fail nood-ko/dungeon-12-razorfen-downs (Orc Warrior): no location for step 6 goal 5: turnin Extinguishing the Idol
+fail nood-ko/dungeon-13-krol-dok-stronghold (Orc Warrior): no location for step 1 goal 3: accept 크롤독은 이제 그만!
+fail nood-ko/dungeon-13-krol-dok-stronghold (Orc Warrior): no location for step 7 goal 1: turnin 크롤독은 이제 그만!
+fail nood-ko/dungeon-14-uldaman (Orc Warrior): no location for step 15 goal 1: accept The Platinum Discs
+fail nood-ko/dungeon-14-uldaman (Orc Warrior): no location for step 15 goal 3: turnin The Platinum Discs
+fail nood-ko/dungeon-14-uldaman (Orc Warrior): no location for step 15 goal 4: accept The Platinum Discs
+ok  nood-ko/dungeon-15-zul-farrak (Orc Warrior)
+fail nood-ko/dungeon-16-maraudon (Orc Warrior): no location for step 11 goal 3: turnin Legends of Maraudon
+fail nood-ko/dungeon-16-maraudon (Orc Warrior): no location for step 11 goal 4: accept The Scepter of Celebras
+fail nood-ko/dungeon-16-maraudon (Orc Warrior): no location for step 11 goal 6: turnin The Scepter of Celebras
+fail nood-ko/dungeon-16-maraudon (Orc Warrior): no location for step 11 goal 8: accept Seed of Life
+fail nood-ko/dungeon-17-sunken-temple (Orc Warrior): no location for step 23 goal 2: turnin Into the Depths
+fail nood-ko/dungeon-17-sunken-temple (Orc Warrior): no location for step 23 goal 4: turnin Secret of the Circle
+fail nood-ko/dungeon-17-sunken-temple (Orc Warrior): no location for step 25 goal 1: turnin The Essence of Eranikus
+fail nood-ko/dungeon-18-blackrock-depths (Orc Warrior): no location for step 13 goal 1: turnin Commander Gor'shak
+fail nood-ko/dungeon-18-blackrock-depths (Orc Warrior): no location for step 13 goal 2: accept What Is Going On?
+fail nood-ko/dungeon-18-blackrock-depths (Orc Warrior): no location for step 13 goal 4: turnin What Is Going On?
+fail nood-ko/dungeon-18-blackrock-depths (Orc Warrior): no location for step 13 goal 5: accept What Is Going On?
+fail nood-ko/dungeon-19-blackrock-spire (Orc Warrior): no location for step 9 goal 1: accept Urok Doomhowl
+fail nood-ko/dungeon-19-blackrock-spire (Orc Warrior): no location for step 10 goal 1: accept Seal of Ascension
+fail nood-ko/dungeon-19-blackrock-spire (Orc Warrior): no location for step 11 goal 5: turnin Operative Bijou
+fail nood-ko/dungeon-19-blackrock-spire (Orc Warrior): no location for step 11 goal 6: accept Bijou's Belongings
+fail nood-ko/dungeon-19-blackrock-spire (Orc Warrior): no location for step 11 goal 8: turnin Bijou's Belongings
+fail nood-ko/dungeon-19-blackrock-spire (Orc Warrior): no location for step 12 goal 1: accept Bijou's Reconnaissance Report
+fail nood-ko/dungeon-19-blackrock-spire (Orc Warrior): no location for step 12 goal 2: accept Pip Quickwit, At Your Service!
+fail nood-ko/dungeon-19-blackrock-spire (Orc Warrior): no location for step 12 goal 3: accept The Matron Protectorate
+fail nood-ko/dungeon-19-blackrock-spire (Orc Warrior): no location for step 12 goal 6: turnin Urok Doomhowl
+fail nood-ko/dungeon-19-blackrock-spire (Orc Warrior): no location for step 13 goal 1: turnin Seal of Ascension
+fail nood-ko/dungeon-20-blackrock-depths (Orc Warrior): no location for step 6 goal 3: turnin The Royal Rescue
+fail nood-ko/dungeon-20-blackrock-depths (Orc Warrior): no location for step 6 goal 4: accept The Princess Saved?
+fail nood-ko/dungeon-21-stratholme (Orc Warrior): no location for step 27 goal 1: accept The Medallion of Faith
+fail nood-ko/dungeon-21-stratholme (Orc Warrior): no location for step 28 goal 1: turnin The Medallion of Faith
+fail nood-ko/dungeon-21-stratholme (Orc Warrior): no location for step 29 goal 1: accept Aurius' Reckoning
+fail nood-ko/dungeon-21-stratholme (Orc Warrior): no location for step 30 goal 1: turnin Aurius' Reckoning
+playtest failed: 30 guides, 73 plays: 0 stuck, 36 failed
+exit 1
