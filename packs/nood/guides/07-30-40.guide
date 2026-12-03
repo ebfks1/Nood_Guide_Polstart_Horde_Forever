@@ -24,6 +24,73 @@ step
   accept 1131 npc 3441
 
 step
+  zone map 1412
+  accept 96260 npc 264072
+
+step
+  zone map 1412
+  accept 96241 npc 264074
+
+step
+  zone map 1412
+  accept 96259 npc 259118
+
+step
+  zone map 1412
+  kill 264079 quest 96259.1 @31.8,10.8 map 1412 -- North at Gloomrise: kill the Gloomrise Hatchlings and Soldiers
+  kill 264083 quest 96259.2 @31.8,10.8 map 1412
+
+step
+  zone map 1412
+  collect 273181 quest 96260.1 @31.4,11.4 map 1412 -- Collect Crystalline Silk from the Gloomrise Spinners
+
+step
+  zone map 1412
+  collect 273001 quest 96241.1 @32.4,9.6 map 1412 -- Use the Toxin Extractor on the Gnawed Corpses for the toxin samples
+
+step
+  zone map 1412
+  turnin 96260 npc 264072
+
+step
+  zone map 1412
+  turnin 96241 npc 264074
+
+step
+  zone map 1412
+  turnin 96259 npc 259118
+
+step
+  along until q96261
+  zone map 1412
+  accept 96261 npc 259118 optional -- With a group
+
+step
+  along until q96261
+  zone map 1412
+  kill 264082 quest 96261.1 @33.7,6.8 map 1412 -- Broodmother Valraxx at the north end of Gloomrise
+
+step
+  along until q96294
+  accept 96294 item 273658 optional -- If she drops the Bloody Parchment, accept A Darker Truth
+
+step
+  when complete 96261
+  label q96261
+  zone map 1412
+  turnin 96261 npc 259118
+
+step
+  when onquest 96294
+  label q96294
+  zone map 1412
+  turnin 96294 npc 259118
+
+step
+  zone map 1456
+  goto 46.8,50 r 20 map 1456 -- Back up a lift into Thunder Bluff to the wind rider master
+
+step
   fly "Camp Taurajo"
 
 step
