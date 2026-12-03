@@ -103,14 +103,17 @@ end
 
 local function nextDungeon(force)
 	if type(NoodGuideDungeons) ~= "table" then return nil end
-	local lv, db = UnitLevel("player") or 1, charDB()
+	-- The newest row you have reached wins (a zone at 41 before a 35-40 dungeon still in its window);
+	-- the list is sorted by min, so at the same min the dungeon row (listed first) wins.
+	local lv, db, best = UnitLevel("player") or 1, charDB(), nil
 	for _, d in ipairs(NoodGuideDungeons) do
 		local st = db[d.slug]
 		local later = type(st) == "string" and tonumber(st:match("^later:(%d+)"))
 		if lv >= d.min and lv <= d.max + 3 and st ~= "open" and st ~= "skip" and (force or not later or later < lv) then
-			return d
+			if not best or d.min > best.min then best = d end
 		end
 	end
+	return best
 end
 
 -- The offer is a Polestar heads-up card (UI.ClassToast.ShowCard), the same card as its class-quest and dungeon
@@ -159,9 +162,14 @@ local function offer(force)
 	if CT and CT.ShowCard then ok, shown = pcall(CT.ShowCard, cardModel(d)) end
 	if not (ok and shown) then
 		-- No card (another one is up, or the guide window is hidden): say it in chat; the tab is also in the "+" menu.
+		if d.zone then
+			print(TAG .. (KO and ("%s 지역 레벨이 되었습니다. /nood 던전 으로 지역 탭을 열 수 있습니다."):format(d.ko)
+				or ("you're at the level for %s. Type /nood dungeon to open its zone tab."):format(d.en)))
+		else
 		print(TAG .. (KO and ("%s 던전 레벨이 되었습니다. 던전 탭은 Polestar 창 위쪽 \"+\"에서 \"던전: %s\"를 고르면 열립니다.")
 			:format(d.ko, d.ko) or ("you're at the level for %s. Open its tab from the \"+\" at the top of the Polestar window: \"Dungeon: %s\".")
 			:format(d.en, d.en)))
+		end
 		if not ok or CT == nil then charDB()[d.slug] = "later:" .. (UnitLevel("player") or 0) end
 	end
 end
