@@ -1,5 +1,14 @@
 # Nood 가이드 — 변경 내역 / Changelog
 
+## 1.0.13
+- 버섯구름 봉우리를 25-30에서 30-40 시작(가시덩굴 우리 제출 뒤)으로 옮겼습니다. 25-30은 힐스브래드 → 달라란(30레벨)으로 바로 이어집니다.
+- 버섯구름 봉우리는 한 번에: 무쇠이빨·초전도 장치 → 높새바람 봉우리(보급품, 비명소리, 집으로) → 믿음·인내·힘의 시험 → 지식의 시험 수락 → 썬더 블러프 제출. 붉은십자군 수도원 탭 때문에 다시 갈 필요가 없습니다.
+- 연계가 남은 퀘스트는 레벨이 높아도 건너뛰지 않습니다(믿음의 시험 등, 가이드가 추가한 줄 포함).
+
+- Thousand Needles moves from 25-30 to the start of 30-40 (after the Razorfen Kraul turn-ins). 25-30 now goes straight from Hillsbrad to Dalaran (level 30).
+- Thousand Needles in one visit: Steelsnap and the Hypercapacitor Gizmo, Freewind Post quests, then the Tests of Faith, Endurance and Strength and the Test of Lore pick-up; no extra trip for the Scarlet Monastery tab.
+- Chain quests are kept even when outlevelled (Test of Faith and others, also lines the guide adds).
+
 ## 1.0.12
 - 동선 전체를 게임 데이터(퀘스트티 포에버) 기준으로 다시 맞췄습니다. 받을 수 없는 퀘스트를 받으라고 하던 곳, 선행 퀘스트가 빠진 곳을 고쳤습니다.
 - 레벨이 높아 건너뛰던 퀘스트 중 뒤에 이어지는 퀘스트가 있는 것은 연계가 끝날 때까지 건너뛰지 않습니다 (중간에 연계가 끊기지 않게).
