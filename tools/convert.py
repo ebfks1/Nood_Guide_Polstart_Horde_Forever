@@ -289,21 +289,13 @@ PATCHES = {
         ('[QA5213 ', None),  # The Active Agent: "next run" — no later run in the guide, it would sit in the log
     ],
     '06_25-30_BalCon': [
-        # Blood in the Streets needs Dalaran Patrols handed in (official data): the patrols are done before the run,
-        # so Heart of Disruption is picked up before going in and the dungeon is run once
-        ('[QA92434 Blood', None),
-        ('[QC545 Dalaran Patrols]', None),
-        ('[QT545 Dalaran Patrols]', None),
-        ('Find the way into Dalaran along Lordamere Lake', [
-            ('[G22.4,56.6 Alterac Mountains]Go to the east side of Dalaran\'s walls and kill 6 Dalaran Summoners and 8 Enslaved Earth Elementals: [QC545 Dalaran Patrols]',
-             '[G22.4,56.6 Alterac Mountains]달라란 성벽 동쪽으로 가서 달라란 소환사 6명과 노예 바위 정령 8마리를 처치하세요: [QC545 달라란 순찰]'),
-            ('[G61.6,20.8 Hillsbrad Foothills]Back in Tarren Mill, turn in [QT545 Dalaran Patrols] — Dungeon chain (Dalaran)',
-             '[G61.6,20.8 Hillsbrad Foothills]타렌 밀로 돌아가 퀘스트 완료: [QT545 달라란 순찰] — ◆던전 연계(달라란)'),
-            ('[G61.6,20.8 Hillsbrad Foothills]Then accept [QA92434 Blood in the Streets] — Dungeon prereq (Dalaran)',
-             '[G61.6,20.8 Hillsbrad Foothills]이어서 퀘스트 수락: [QA92434 Blood in the Streets] — ◆던전 선행(달라란)'),
-        ]),
-        # Thousand Needles moves to the start of 30-40 (user, 12-02): Hillsbrad -> Dalaran stay together at 29-30 (the
-        # Dalaran quests need level 30), and Freewind Post is done once, with the Test of Endurance and Strength the
+        # Dalaran moves to the 30-40 Hillsbrad visit after the Scarlet Monastery (user, 12-03): its quests need level 30
+        # and Hillsbrad alone ends short of it; 30-40 comes back to Tarren Mill and the Dalaran outskirts anyway
+        ('== Dalaran prep == ', None), ('[QA96988 Source of Power]', None),
+        ('== Hillsbrad Foothills (right after picking up the Dalaran quests) ==', None),
+        ('* Dalaran — Lv30.1', ('cut', '[QT545 Dalaran Patrols]')),
+        ('[QT96988 Source of Power]', None),
+        # Thousand Needles moves to the start of 30-40 (user, 12-02): Freewind Post is done once, with the Test of Endurance and Strength the
         # Scarlet Monastery tab would otherwise send you back for
         ('! Order changed: since you hearthed to Orgrimmar', None),
         ('[G45.2,63.8 Orgrimmar][F Camp Taurajo]Fly to Camp Taurajo.', None),
@@ -315,13 +307,14 @@ PATCHES = {
         ('[F Orgrimmar]Fly to Orgrimmar.[OC]', None),
     ],
     '07_30-40_BalCon': [
-        # after the Razorfen Kraul turn-ins in Thunder Bluff: Camp Taurajo -> Thousand Needles -> back to Thunder Bluff
-        # for Steelsnap -> Ratchet (Blueleaf Tubers) -> Orgrimmar, as before
-        ("[F Ratchet]Fly to Ratchet (if you don't have the flight path, run).", [
+        # Thousand Needles before Razorfen Kraul (12-03): Hillsbrad ends at about 29, Freewind Post brings you to 30-31
+        # for the Kraul, and the Great Lift is next to it: Thunder Bluff -> Camp Taurajo -> Thousand Needles -> Ratchet
+        # (Blueleaf Tubers) -> Razorfen Kraul -> Thunder Bluff turn-ins (Steelsnap too)
+        ('[G46.8,50 Thunder Bluff][F Ratchet]Fly to Ratchet.[OC]', [
             ('[G61.5,80.9 Thunder Bluff]On the Hunter Rise, accept from Melor Stonehoof: [QA1131 Steelsnap]',
              '[G61.5,80.9 Thunder Bluff]사냥꾼의 봉우리 멜로르 스톤후프에게 퀘스트 수락: [QA1131 무쇠이빨]'),
-            ("! Thousand Needles now, after the Razorfen Kraul turn-ins: Freewind Post once, with the Tests of Faith, Endurance and Strength (the Scarlet Monastery's Test of Lore chain). (click to close)[O]",
-             '※ 가시덩굴 우리 제출을 마친 김에 지금 버섯구름 봉우리를 합니다: 높새바람 봉우리 한 번에 믿음·인내·힘의 시험까지 (붉은십자군 수도원 지식의 시험 연계). (확인했으면 눌러 닫기)[O]'),
+            ("! Thousand Needles first: Freewind Post once, with the Tests of Faith, Endurance and Strength (the Scarlet Monastery's Test of Lore chain), takes you to 30-31 for Razorfen Kraul next to the Great Lift. (click to close)[O]",
+             '※ 버섯구름 봉우리를 먼저 합니다: 높새바람 봉우리 한 번에 믿음·인내·힘의 시험까지 (붉은십자군 수도원 지식의 시험 연계) 하면 30~31레벨이 되고, 가시덩굴 우리는 거대 승강기 바로 옆입니다. (확인했으면 눌러 닫기)[O]'),
             ('[G46.8,50 Thunder Bluff][F Camp Taurajo]Fly to Camp Taurajo.[OC]',
              '[G46.8,50 Thunder Bluff][F 타우라조 야영지]로 비행하세요.[OC]'),
             ('[G32,22 Thousand Needles]Go to the Great Lift at this point.[OC]',
@@ -378,10 +371,72 @@ PATCHES = {
              '[G53.9,41.5 Thousand Needles]도른 플레인스토커에게 퀘스트 완료: [QT1151 힘의 시험]'),
             ('[G53.9,41.5 Thousand Needles]Then accept [QA1152 Test of Lore] (taken to Parqual Fintallas in Undercity — the Scarlet Monastery tab goes on from there)',
              '[G53.9,41.5 Thousand Needles]이어서 퀘스트 수락: [QA1152 지식의 시험] (언더시티 파쿠알 핀탈라스에게 — 이후는 붉은십자군 수도원 탭이 이어 갑니다)'),
-            ('[G53.9,41.5 Thousand Needles][F Thunder Bluff]Fly back to Thunder Bluff from Freewind Post.[OC]',
-             '[G53.9,41.5 Thousand Needles][F 썬더 블러프]높새바람 봉우리에서 썬더 블러프로 돌아가세요.[OC]'),
+            ('[G45.6,50.6 Thousand Needles][F Ratchet]Fly to Ratchet from Freewind Post (for Razorfen Kraul).[OC]',
+             '[G45.6,50.6 Thousand Needles][F 톱니항]높새바람 봉우리에서 톱니항으로 비행하세요 (가시덩굴 우리 준비).[OC]'),
+        ]),
+        ('[G46.8,50 Thunder Bluff][F Ratchet]Fly to Ratchet.[OC]', None),
+        ('[G34.4,46.9 Thunder Bluff]Accept from Sage Truthseeker', [
             ('[G61.5,80.9 Thunder Bluff]On the Hunter Rise, turn in to Melor Stonehoof: [QT1131 Steelsnap]',
              '[G61.5,80.9 Thunder Bluff]사냥꾼의 봉우리 멜로르 스톤후프에게 퀘스트 완료: [QT1131 무쇠이빨]'),
+        ]),
+        # Dalaran on the Hillsbrad visit after the Scarlet Monastery (about 33.5): Source of Power in the Apothecarium,
+        # the Tarren Mill quests with the others, the key and the bloodstones with the Alterac stop, then the patrols
+        # (Blood in the Streets needs them handed in, game data), the way along the lake and the run
+        ('[G56.2,92.2 Undercity]In the Royal Quarter, accept from Varimathras (or get it shared): [QA1048', [
+            ('[G46.6,74.4 Undercity]Accept from Doctor Martin Felben in the Apothecarium (or get it shared): [QA96988 Source of Power] — Dungeon prereq (Dalaran)',
+             '[G46.6,74.4 Undercity]연금술 실험실 박사 마틴 펠벤에게 퀘스트 수락 (또는 파티원에게 공유받기): [QA96988 Source of Power] — ◆던전 선행(달라란)'),
+        ]),
+        ('[S Tarren Mill]Set your Hearthstone to Tarren Mill.', [
+            ('* Dalaran — Lv33.5 -> about Lv34.5 · recommended Lv33 (quests require level 30; done on this Hillsbrad visit)',
+             '★ 달라란 — Lv33.5 → 약 Lv34.5 · 권장 Lv33 (퀘스트 요구 레벨 30, 이번 힐스브래드 방문에 함께)'),
+            ('[G62.6,20.6 Hillsbrad Foothills]Accept from Melisara in Tarren Mill (or get it shared): [QA96986 The Grave Knight]',
+             '[G62.6,20.6 Hillsbrad Foothills]타렌 밀농장 멜리사라에게 퀘스트 수락 (또는 파티원에게 공유받기): [QA96986 무덤 기사]'),
+            ('[G61.6,20.8 Hillsbrad Foothills]Accept from Magus Wordeen Voidglare (or get it shared): [QA93680 Key to the City] — Dungeon prereq (Dalaran)',
+             '[G61.6,20.8 Hillsbrad Foothills]학자 워딘 보이드글레어에게 퀘스트 수락 (또는 파티원에게 공유받기): [QA93680 Key to the City] — ◆던전 선행(달라란)'),
+            ('[G61.6,20.8 Hillsbrad Foothills]Accept (or get it shared): [QA544 Prison Break In] — Dungeon prereq (Dalaran)',
+             '[G61.6,20.8 Hillsbrad Foothills]퀘스트 수락 (또는 파티원에게 공유받기): [QA544 감옥 습격] — ◆던전 선행(달라란)'),
+        ]),
+        ('[G21,80 Alterac Mountains]Kill the Dalaran mobs outside Dalaran', [
+            ('[G16.4,89.3 Alterac Mountains]Loot the Grimy Key from the Jailor\'s Locker in southwestern Alterac Mountains (toward Lordamere Lake): [QC93680 Key to the City]',
+             '[G16.4,89.3 Alterac Mountains]알터랙 산맥 남서쪽(로더미어 호수 쪽) 교도관의 사물함에서 때 묻은 열쇠: [QC93680 Key to the City]'),
+            ('[G21,84 Alterac Mountains]Just north, at the Dalaran internment camp: loot 4 Bloodstones from the 4 undead traitors (Ricter, Alina, Dermot, Kegan): [QC544 Prison Break In]',
+             '[G21,84 Alterac Mountains]바로 북쪽 달라란 수용소: 언데드 배반자 4명(릭터·알리나·더모트·케건)에게서 혈석 4개: [QC544 감옥 습격]'),
+        ]),
+        ('[G52,53 Hillsbrad Foothills]Go to this spot.', [
+            ('[G61.6,20.8 Hillsbrad Foothills]Turn in to Magus Wordeen Voidglare: [QT93680 Key to the City] — Dungeon prereq (Dalaran)',
+             '[G61.6,20.8 Hillsbrad Foothills]학자 워딘 보이드글레어에게 퀘스트 완료: [QT93680 Key to the City] — ◆던전 선행(달라란)'),
+            ('[G61.6,20.8 Hillsbrad Foothills]Turn in [QT544 Prison Break In] — Dungeon prereq (Dalaran)',
+             '[G61.6,20.8 Hillsbrad Foothills]퀘스트 완료: [QT544 감옥 습격] — ◆던전 선행(달라란)'),
+            ('[G61.6,20.8 Hillsbrad Foothills]Then accept (or get it shared): [QA545 Dalaran Patrols] — Dungeon chain (Dalaran)',
+             '[G61.6,20.8 Hillsbrad Foothills]이어서 퀘스트 수락 (또는 파티원에게 공유받기): [QA545 달라란 순찰] — ◆던전 연계(달라란)'),
+            ('[G22.4,56.6 Alterac Mountains]Go to the east side of Dalaran\'s walls and kill 6 Dalaran Summoners and 8 Enslaved Earth Elementals: [QC545 Dalaran Patrols]',
+             '[G22.4,56.6 Alterac Mountains]달라란 성벽 동쪽으로 가서 달라란 소환사 6명과 노예 바위 정령 8마리를 처치하세요: [QC545 달라란 순찰]'),
+            ('[G61.6,20.8 Hillsbrad Foothills]Back in Tarren Mill, turn in [QT545 Dalaran Patrols] — Dungeon chain (Dalaran)',
+             '[G61.6,20.8 Hillsbrad Foothills]타렌 밀로 돌아가 퀘스트 완료: [QT545 달라란 순찰] — ◆던전 연계(달라란)'),
+            ('[G61.6,20.8 Hillsbrad Foothills]Then accept [QA92434 Blood in the Streets] — Dungeon prereq (Dalaran)',
+             '[G61.6,20.8 Hillsbrad Foothills]이어서 퀘스트 수락: [QA92434 Blood in the Streets] — ◆던전 선행(달라란)'),
+            ('Find the way into Dalaran along Lordamere Lake: [QC92434 Blood in the Streets]',
+             '로더미어 호수를 따라 달라란으로 들어가는 길을 찾으세요: [QC92434 Blood in the Streets]'),
+            ('[G68.4,45.2 Silverpine Forest]Turn in to the image of Archmage Modera: [QT92434 Blood in the Streets] — Dungeon prereq (Dalaran)',
+             '[G68.4,45.2 Silverpine Forest]대마법사 모데라의 환영에게 퀘스트 완료: [QT92434 Blood in the Streets] — ◆던전 선행(달라란)'),
+            ('[G68.4,45.2 Silverpine Forest]Then accept (or get it shared): [QA96984 Heart of Disruption]',
+             '[G68.4,45.2 Silverpine Forest]이어서 퀘스트 수락 (또는 파티원에게 공유받기): [QA96984 Heart of Disruption]'),
+            ('Enter the Dalaran dungeon and collect 6 Cracked Warden Cores from the Broken Wardens: [QC96988 Source of Power]',
+             '달라란 던전 입구로 들어가세요 부서진 파수꾼에게서 금 간 파수꾼 핵 6개: [QC96988 Source of Power]'),
+            ('Kill the Grave Knight Atrexis: [QC96986 The Grave Knight]', '무덤 기사 아트렉시스를 처치하세요: [QC96986 무덤 기사]'),
+            ('Collect the arcane motes inside Dalaran: [QC96984 Heart of Disruption]', '달라란 안의 비전 티끌을 모으세요: [QC96984 Heart of Disruption]'),
+            ('If Lexi Copperclutch near the entrance offers it, accept [QA96987 Opportunistic Education][OC]',
+             '입구 근처 렉시 코퍼클러치에게 받을 수 있다면 퀘스트 수락: [QA96987 Opportunistic Education][OC]'),
+            ('The book "The Founding of Dalaran": [QC96987 Opportunistic Education][OC]', '"달라란의 창건" 책: [QC96987 Opportunistic Education][OC]'),
+            ('Turn in to Lexi Copperclutch: [QT96987 Opportunistic Education][O]', '렉시 코퍼클러치에게 퀘스트 완료: [QT96987 Opportunistic Education][O]'),
+            ('[G62.6,20.6 Hillsbrad Foothills]Leave the dungeon and go back to Tarren Mill; turn in to Melisara: [QT96986 The Grave Knight]',
+             '[G62.6,20.6 Hillsbrad Foothills]던전을 나와 타렌 밀농장으로 돌아가 멜리사라에게 퀘스트 완료: [QT96986 무덤 기사]'),
+            ('[G61.6,20.8 Hillsbrad Foothills]Turn in to Magus Wordeen Voidglare: [QT96984 Heart of Disruption]',
+             '[G61.6,20.8 Hillsbrad Foothills]학자 워딘 보이드글레어에게 퀘스트 완료: [QT96984 Heart of Disruption]'),
+        ]),
+        ('[G61.9,59.1 Tirisfal Glades]Take the zeppelin to Stranglethorn Vale', [
+            ('[G46.6,74.4 Undercity]In the Apothecarium, turn in to Doctor Martin Felben: [QT96988 Source of Power]',
+             '[G46.6,74.4 Undercity]연금술 실험실 박사 마틴 펠벤에게 퀘스트 완료: [QT96988 Source of Power]'),
         ]),
         ('enter the Library wing (keep collecting', [
             ('[G56.2,92.2 Undercity]Level 33 now and no "Into The Scarlet Monastery" yet? Accept it from Varimathras in the Royal Quarter before the Library (its Houndmaster Loksey objective is only there): [QA1048 Into The Scarlet Monastery]',

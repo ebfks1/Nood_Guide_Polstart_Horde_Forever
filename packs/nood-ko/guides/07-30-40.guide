@@ -13,30 +13,11 @@ step
   hearth "Orgrimmar"
 
 step
-  fly "Thunder Bluff" -- 비행 지점이 없으면 달려가세요
+  fly "Thunder Bluff"
 
 step
-  when complete 95664
-  label q95664
   zone map 1456
-  turnin 95664 npc 9087
-
-step
-  along until q98823
-  zone map 1456
-  accept 98823 npc 9087 optional -- 바샤나 룬토템에게 이어서 퀘스트 수락
-
-step
-  only Orc,Troll,Tauren
-  label q6561
-  zone map 1456
-  accept 1049 npc 3978
-
-step
-  when onquest 98823
-  label q98823
-  zone map 1412
-  turnin 98823 npc 259118
+  accept 1102 npc 4451
 
 step
   zone map 1456
@@ -154,11 +135,34 @@ step
   accept 1152 npc 2986
 
 step
-  fly "Thunder Bluff"
+  fly "Thunder Bluff" -- 비행 지점이 없으면 달려가세요
 
 step
+  when complete 95664
+  label q95664
+  zone map 1456
+  turnin 95664 npc 9087
+
+step
+  along until q98823
+  zone map 1456
+  accept 98823 npc 9087 optional -- 바샤나 룬토템에게 이어서 퀘스트 수락
+
+step
+  label q6561
   zone map 1456
   turnin 1131 npc 3441
+
+step
+  only Orc,Troll,Tauren
+  zone map 1456
+  accept 1049 npc 3978
+
+step
+  when onquest 98823
+  label q98823
+  zone map 1412
+  turnin 98823 npc 259118
 
 step
   fly "Ratchet" -- 비행 지점이 없으면 달려가세요
@@ -187,6 +191,10 @@ step
 step
   zone map 1458
   accept 1113 npc 2055
+
+step
+  zone map 1458
+  accept 96988 npc 11044
 
 step
   zone map 1420
@@ -219,6 +227,14 @@ step
   when level<38
   zone map 1424
   accept 533 npc 2229
+
+step
+  zone map 1424
+  accept 93680 npc 2410
+
+step
+  zone map 1424
+  accept 544 npc 2410
 
 step
   zone map 1424
@@ -261,7 +277,7 @@ step
 
 step
   zone map 1416
-  goto 57.6,69.4 r 20 map 1416 -- [알림] 곧 귀환석으로 타렌 밀농장 — 귀환석 아껴 두기 · 알터랙 산맥으로 진입하세요
+  goto 57.6,69.4 r 20 map 1416 -- 알터랙 산맥으로 진입하세요
 
 step
   when level<38
@@ -272,6 +288,14 @@ step
   when level<37
   zone map 1416
   interact 1770 quest 553.3 @38,66 map 1416 -- 동굴 안에서 불꽃의 힘을 불어넣으세요
+
+step
+  zone map 1416
+  complete 93680 @16.4,89.3 map 1416 -- 알터랙 산맥 남서쪽 교도관의 사물함에서 때 묻은 열쇠
+
+step
+  zone map 1416
+  complete 544 @21,84 map 1416 -- [알림] 곧 귀환석으로 타렌 밀농장 — 귀환석 아껴 두기 · 바로 북쪽 달라란 수용소: 언데드 배반자 4명에게서 혈석 4개
 
 step
   when level<36
@@ -304,6 +328,28 @@ step
   turnin 556 npc 2437
 
 step
+  zone map 1424
+  turnin 93680 npc 2410
+
+step
+  zone map 1424
+  turnin 544 npc 2410
+
+step
+  zone map 1424
+  accept 545 npc 2410
+
+step
+  zone map 1416
+  kill 2358 quest 545.1 @22.4,56.6 map 1416 -- 달라란 성벽 동쪽으로 가서 달라란 소환사 6명과 노예 바위 정령 8마리를 처치하세요
+  kill 2359 quest 545.2 @22.4,56.6 map 1416
+
+step
+  zone map 1424
+  turnin 545 npc 2410
+
+step
+  label q96987
   zone map 1424
   goto 52,53 r 20 map 1424
 

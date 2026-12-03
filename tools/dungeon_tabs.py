@@ -284,6 +284,7 @@ def slugify(en, n):
 # the level the tab is offered at, where the author's own runs differ from BalCon's recommendation
 OFFER = {'Ruins of Lordaeron': 16, 'Wailing Caverns': 18, 'Shadowfang Keep': 22, 'Blackfathom Deeps': 24,
          'Blackrock Spire': 57}  # Spire: The Darkstone Tablet and The Matron Protectorate need level 57 (game data)
+BOTH = {1102}
 EXTRA = {'Scarlet Monastery': [1160]}  # dungeon quests BalCon leaves out whose chains Nood's tab does (Test of Faith...)
 
 
@@ -337,6 +338,12 @@ def apply(g, log):
                          and all(x['t'] == 'goto' for x in _work(steps[k]))), None)
             if door is not None:
                 lead.append(door)
+        # pick-ups the leveling guide keeps too: A Vengeful Fate is taken in Thunder Bluff before Thousand Needles, which
+        # comes before the Kraul (1.0.15); the tab ticks it off when the leveling guide did it
+        both = [k for k in picks if all(x['t'] != 'accept' or x.get('quest') in BOTH for x in steps[k]['goals'])
+                and any(x['t'] == 'accept' for x in steps[k]['goals'])]
+        picks = [k for k in picks if k not in both]
+        lead = [k for k in lead if k not in both]
         idx = sorted(set(lead + ins + picks))
         # the section's own prerequisite work before the door (Dalaran: the key, the bloodstones, the patrols, the
         # way along the lake): copied into the tab in BalCon's order; the leveling guide keeps it too (same quests,
@@ -346,7 +353,11 @@ def apply(g, log):
                   and [x for x in steps[k]['goals'] if x['t'] != 'note']
                   and all(x['t'] in ('accept', 'turnin') + WORK_T and x.get('quest') in closure
                           for x in steps[k]['goals'] if x['t'] != 'note')]
+        copies = sorted(set(copies) | set(both))
         n = len(DUNGEONS) + 1
+        # Dalaran moved after Razorfen Kraul and the Scarlet Monastery (1.0.15): the tabs keep their numbers, so a tab
+        # a player already opened (Polestar keys it by the guide id) and the saved "open / skip" stay theirs
+        n = {7: 8, 8: 9, 9: 7}.get(n, n)
         d = {'slug': slugify(en, n), 'en': en, 'ko': ko, 'title_ko': ko_title, 'title_en': en_title, 'min': lo, 'max': hi,
              'stem': g.stem, 'zone': g.zone, 'idx': idx, 'copies': set(copies),
              'inside': {x['quest'] for k in ins + picks for x in steps[k]['goals'] if x['t'] == 'accept'},

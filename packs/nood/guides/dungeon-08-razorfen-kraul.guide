@@ -12,9 +12,6 @@ step
   accept 1109 npc 2055
 
 step
-  fly "Thunder Bluff"
-
-step
   zone map 1456
   accept 1102 npc 4451
 

@@ -1,12 +1,12 @@
 guide nood-ko/dungeon-07-city-of-dalaran
 title 던전: 달라란
-levels 30-30
-zone map 1440
+levels 33-33
+zone map 1456
 faction Horde
 folder Nood 가이드
-why 30레벨에 Nood 가이드가 새 탭으로 엽니다: 달라란 선행 퀘스트, 던전 퀘스트 수락, 입구까지, 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
+why 33레벨에 Nood 가이드가 새 탭으로 엽니다: 달라란 선행 퀘스트, 던전 퀘스트 수락, 입구까지, 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
 coords era
-# Written by tools/emit_guide.py from 06_25-30_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+# Written by tools/emit_guide.py from 07_30-40_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
 step
   accept 96988 npc 11044

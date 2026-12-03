@@ -392,10 +392,6 @@ step
   goto 50.8,13.6 r 20 map 1411 -- Take the zeppelin to Undercity from the tower outside Orgrimmar's no…
 
 step
-  zone map 1458
-  accept 96988 npc 11044
-
-step
   fly "Tarren Mill"
 
 step
@@ -504,44 +500,6 @@ step
   turnin 509 npc 2216
 
 step
-  zone map 1424
-  accept 93680 npc 2410
-
-step
-  zone map 1424
-  accept 544 npc 2410
-
-step
-  zone map 1416
-  complete 93680 @16.4,89.3 map 1416 -- Loot the Grimy Key from the Jailor's Locker in southwestern Alterac…
-
-step
-  zone map 1416
-  complete 544 @21,84 map 1416 -- Just north, at the Dalaran internment camp: loot 4 Bloodstones from…
-
-step
-  zone map 1424
-  turnin 93680 npc 2410
-
-step
-  zone map 1424
-  turnin 544 npc 2410
-
-step
-  zone map 1424
-  accept 545 npc 2410
-
-step
-  zone map 1416
-  kill 2358 quest 545.1 @22.4,56.6 map 1416 -- Go to the east side of Dalaran's walls and kill 6 Dalaran Summoners…
-  kill 2359 quest 545.2 @22.4,56.6 map 1416
-
-step
-  zone map 1424
-  turnin 545 npc 2410
-
-step
-  label q96987
   fly "Undercity"
 
 step

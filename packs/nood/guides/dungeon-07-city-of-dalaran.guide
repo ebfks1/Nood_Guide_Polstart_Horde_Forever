@@ -1,12 +1,12 @@
 guide nood/dungeon-07-city-of-dalaran
 title Dungeon: Dalaran
-levels 30-30
-zone map 1440
+levels 33-33
+zone map 1456
 faction Horde
 folder Nood Guide
-why Opened by Nood Guide in its own tab at level 30: the quests before City of Dalaran, picking up its quests, the way in, the run and the hand-ins. Your leveling guide goes on in its own tab.
+why Opened by Nood Guide in its own tab at level 33: the quests before City of Dalaran, picking up its quests, the way in, the run and the hand-ins. Your leveling guide goes on in its own tab.
 coords era
-# Written by tools/emit_guide.py from 06_25-30_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
+# Written by tools/emit_guide.py from 07_30-40_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
 step
   accept 96988 npc 11044
