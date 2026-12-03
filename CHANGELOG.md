@@ -1,5 +1,24 @@
 # Nood 가이드 — 변경 내역 / Changelog
 
+## 1.0.14
+- 지역 탭 카드: 강물터(41~43), 셴드랄라스(46~47), 하이잘 산(56~58) 레벨이 되면 던전 탭처럼 카드가 뜨고, Polestar의 해당 지역 가이드를 새 탭으로 엽니다. "이 지역은 안 함"으로 끌 수 있고 /nood 던전 으로 다시 띄웁니다.
+- 카드는 가장 최근에 도달한 레벨의 것이 먼저 뜹니다 (41레벨이면 가라앉은 도시보다 강물터가 먼저).
+- 검은바위 나락을 두 번 들어가는 동선으로 다시 짰습니다.
+  - 1차 전: 토륨 거점 → 채석장 파이론 → 불꽃마루(유카·맥스워트) → 카르가스(3906 제출, 3907·3981·7201 수락) → 토륨 거점에서 입장.
+  - 1차: 4081 처치, 고르샥 연계, 인센디우스, 마지막 정령, 리블리. 산의 심장은 선택.
+  - 1차 뒤: 불꽃마루·카르가스 제출, 2차용 4082 수락.
+  - 2차: 스랄 연계(4002·4003), 4082, 황제(4003→4004), 마무리 제출.
+- 검은바위 첨탑 탭에 있던 맥스워트·유카 줄은 나락 1차 준비로 옮겼습니다.
+
+- Zone tab cards: at the levels for the Riverglades (41-43), Shen'dralas (46-47) and Mount Hyjal (56-58) a card offers Polestar's guide for that zone in a new tab, like the dungeon tabs. "Skip this zone" turns it off; /nood dungeon shows it again.
+- The card for the level you reached most recently comes first (at 41 the Riverglades before The Drowned City).
+- Blackrock Depths is now planned as two runs.
+  - Before run 1: Thorium Point -> Pyron at the quarry -> Flame Crest (Yuka, Maxwort) -> Kargath (turn in 3906, take 3907, 3981, 7201) -> enter from Thorium Point.
+  - Run 1: the 4081 kills, the Gor'shak chain, Incendius, the Last Element, Ribbly. Heart of the Mountain is optional.
+  - After run 1: turn-ins at Flame Crest and Kargath, take 4082 for run 2.
+  - Run 2: the Thrall chain (4002, 4003), 4082, the Emperor (4003 -> 4004), final turn-ins.
+- The Maxwort and Yuka lines moved from the Blackrock Spire tab to the run 1 prep.
+
 ## 1.0.13
 - 버섯구름 봉우리를 25-30에서 30-40 시작(가시덩굴 우리 제출 뒤)으로 옮겼습니다. 25-30은 힐스브래드 → 달라란(30레벨)으로 바로 이어집니다.
 - 버섯구름 봉우리는 한 번에: 무쇠이빨·초전도 장치 → 높새바람 봉우리(보급품, 비명소리, 집으로) → 믿음·인내·힘의 시험 → 지식의 시험 수락 → 썬더 블러프 제출. 붉은십자군 수도원 탭 때문에 다시 갈 필요가 없습니다.
