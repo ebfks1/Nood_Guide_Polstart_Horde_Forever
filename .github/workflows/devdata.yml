@@ -33,10 +33,15 @@ jobs:
       - name: Pack the addon data
         run: |
           test "${{ steps.cache.outputs.cache-hit }}" = "true" || { echo "no cache"; exit 1; }
-          cd ~/polestar-tools/polestar/addon
-          ls
-          tar czf $RUNNER_TEMP/addon-data.tgz Polestar_QuestDB Polestar/Nav Polestar/Core Polestar_Guides Polestar_Guides_Horde Polestar_Guides_Alliance
-          ls -la $RUNNER_TEMP/addon-data.tgz
+          cd ~/polestar-tools/polestar
+          find . \( -name 'Quests.lua' -o -name 'Npcs.lua' -o -name 'TravelData.lua' -o -name 'Levels.lua' \) -not -path '*/node_modules/*' | head -40
+          Q=$(dirname "$(find . -path '*Polestar_QuestDB/Quests.lua' -not -path './tests/*' | head -n1)")
+          echo "questdb: $Q"
+          mkdir -p $RUNNER_TEMP/a/Polestar
+          cp -r "$Q" $RUNNER_TEMP/a/Polestar_QuestDB
+          cp -r addon/Polestar/Nav addon/Polestar/Core $RUNNER_TEMP/a/Polestar/
+          for d in addon/Polestar_Guides*; do cp -r "$d" $RUNNER_TEMP/a/; done
+          cd $RUNNER_TEMP/a && tar czf $RUNNER_TEMP/addon-data.tgz . && ls -la $RUNNER_TEMP/addon-data.tgz
       - uses: actions/upload-artifact@v4
         with:
           name: addon-data
