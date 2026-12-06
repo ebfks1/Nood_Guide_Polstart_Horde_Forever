@@ -34,7 +34,10 @@ jobs:
         run: |
           test "${{ steps.cache.outputs.cache-hit }}" = "true" || { echo "no cache"; exit 1; }
           cd ~/polestar-tools/polestar
-          Q=$(dirname "$(find . -path '*Polestar_QuestDB/Quests.lua' -not -path './tests/*' | head -n1)")
+          find . -name 'Quests.lua' -not -path '*/node_modules/*' | head -20
+          find . -maxdepth 4 -type d -iname '*questdb*' | head -20
+          Q=$(dirname "$(find . -name 'Quests.lua' -not -path './tests/*' -not -path '*/node_modules/*' -not -path '*Recorder*' | head -n1)")
+          echo "Q=$Q"; ls "$Q" | head
           A=$RUNNER_TEMP/a; mkdir -p $A/Polestar_QuestDB $A/Polestar/Nav $A/Polestar/Core
           cp $Q/Quests.lua $Q/Npcs.lua $Q/Objects.lua $Q/Items.lua $A/Polestar_QuestDB/
           cp addon/Polestar/Nav/TravelData.lua $A/Polestar/Nav/; cp addon/Polestar/Core/Levels.lua $A/Polestar/Core/
