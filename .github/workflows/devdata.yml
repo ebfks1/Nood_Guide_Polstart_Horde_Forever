@@ -1,0 +1,44 @@
+name: Dev data (temporary)
+
+# Temporary helper for the route revamp branch: hands the Polestar reference data that the converter in tools/ reads
+# (the built addon folders) to the author's machine as an artifact. Restores the same cache as build.yml.
+on:
+  push:
+    branches: ['nood/**']
+    paths: ['.github/workflows/devdata.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Polestar commit
+        id: ref
+        run: |
+          r=$(head -n1 tools/polestar.ref | tr -d '[:space:]')
+          if [ "$r" = "latest" ]; then
+            tag=$(git ls-remote --tags https://github.com/fitzforge/polestar.git | grep -oE 'refs/tags/v[0-9]+(\.[0-9]+)+$' | sed 's#refs/tags/##' | sort -V | tail -n1)
+            r=$(git ls-remote https://github.com/fitzforge/polestar.git "refs/tags/$tag^{}" | cut -f1)
+            [ -n "$r" ] || r=$(git ls-remote https://github.com/fitzforge/polestar.git "refs/tags/$tag" | cut -f1)
+          fi
+          echo "sha=$r" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: ~/polestar-tools
+          key: polestar-tools-${{ steps.ref.outputs.sha }}-v4
+      - name: Pack the addon data
+        run: |
+          test "${{ steps.cache.outputs.cache-hit }}" = "true" || { echo "no cache"; exit 1; }
+          cd ~/polestar-tools/polestar/addon
+          ls
+          tar czf $RUNNER_TEMP/addon-data.tgz Polestar_QuestDB Polestar/Nav Polestar/Core Polestar_Guides Polestar_Guides_Horde Polestar_Guides_Alliance
+          ls -la $RUNNER_TEMP/addon-data.tgz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: addon-data
+          path: ${{ runner.temp }}/addon-data.tgz
+          retention-days: 3
