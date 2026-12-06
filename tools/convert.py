@@ -218,6 +218,70 @@ PATCHES = {
         ("[G62,72 Badlands]*Find* and kill Boss Tho'grun", ('sub', '[G62,72 Badlands]', '[G12.6,75.5 Badlands]')),
     ],
     '09_50-60_BalCon': [
+        # Forever's Azshara quests on BalCon's Azshara loop (Polestar's Felwood/Azshara guide takes them; web quest XP):
+        # Long Walks on the Beach (Izvi Gildfizz, Valormok; 4,900) - fragments from the burrowers and sand on the Shattered
+        # Strand, where the naga are; Blue Gold (Izvi; 3,950) - the wand from the Blood Elf Arcanists; Seals of the
+        # Sin'dorei (the tome by the Betrayed altar, after Betrayed; 5,250) - the three officers of the same camp;
+        # The Legashi Threat (Ekkal, 42,38.9 on the way; 5,250) - the satyrs east of Kim'jael's camp.
+        ('[G22,49.6 Azshara]Discover the flight path', [
+            ('[G22.5,51.9 Azshara]Accept from Izvi Gildfizz: [QA91568 Long Walks on the Beach] (new in Forever)',
+             '[G22.5,51.9 Azshara]Izvi Gildfizz에게 퀘스트 수락: [QA91568 Long Walks on the Beach] (포에버 신규)'),
+            ('[G22.5,51.9 Azshara]Accept from Izvi Gildfizz: [QA91569 Blue Gold] (new in Forever)',
+             '[G22.5,51.9 Azshara]Izvi Gildfizz에게 퀘스트 수락: [QA91569 Blue Gold] (포에버 신규)'),
+        ]),
+        ('Kill hippogryphs on the way to get *2 feathers*', [
+            ('[G42,38.9 Azshara]On the way northeast, accept from Ekkal: [QA86746 The Legashi Threat] (new in Forever)',
+             '[G42,38.9 Azshara]북동쪽으로 가는 길에 Ekkal에게 퀘스트 수락: [QA86746 The Legashi Threat] (포에버 신규)'),
+        ]),
+        ('[G57,30.6 Azshara]Complete the quest: [QC3505', [
+            ('[G61,20.5 Azshara]East of the camp, kill Legashi satyrs, rogues and hellcallers: [QC86746 The Legashi Threat]',
+             '[G61,20.5 Azshara]야영지 동쪽에서 레가쉬 사티로스·도적·지옥소환사를 처치하세요: [QC86746 The Legashi Threat]'),
+        ]),
+        ('[G53.4,21.8 Azshara]Turn in [QT3601', [
+            ("[G59.5,31.3 Azshara]By the altar, accept from the Sin'dorei Tome of Summoning: [QA91497 Seals of the Sin'dorei] (new in Forever)",
+             "[G59.5,31.3 Azshara]제단 옆 신도레이 소환서에서 퀘스트 수락: [QA91497 Seals of the Sin'dorei] (포에버 신규)"),
+            ("[G67,28 Azshara]In the blood elf camp east of the altar, kill Magister Hawkhelm (57,28), Lieutenant Suncrest (67,27.6) and Ranger Lydrea (70.4,29.6) for their seals: [QC91497 Seals of the Sin'dorei]",
+             "[G67,28 Azshara]제단 동쪽 블러드 엘프 야영지에서 Magister Hawkhelm(57,28)·Lieutenant Suncrest(67,27.6)·Ranger Lydrea(70.4,29.6)를 처치해 인장을 모으세요: [QC91497 Seals of the Sin'dorei]"),
+            ('[G68.8,29.1 Azshara]Kill Blood Elf Arcanists in the same camp for the wand: [QC91569 Blue Gold]',
+             '[G68.8,29.1 Azshara]같은 야영지의 블러드 엘프 비전술사를 잡아 마나흡수 마법봉을 얻으세요: [QC91569 Blue Gold]'),
+            ("[G59.5,31.3 Azshara]Turn in at the tome: [QT91497 Seals of the Sin'dorei]",
+             "[G59.5,31.3 Azshara]소환서에 퀘스트 완료: [QT91497 Seals of the Sin'dorei]"),
+        ]),
+        ('[G45,37 Azshara]Find the Shattered Strand', [
+            ('[G42,38.9 Azshara]Turn in to Ekkal: [QT86746 The Legashi Threat]',
+             '[G42,38.9 Azshara]Ekkal에게 퀘스트 완료: [QT86746 The Legashi Threat]'),
+        ]),
+        ('Kill naga to finish collecting the *rune*', [
+            ('[G46,54 Azshara]On the Shattered Strand, kill Makrinni Burrowers and dig the Loose Sand for the fragments: [QC91568 Long Walks on the Beach]',
+             '[G46,54 Azshara]부서진 해안에서 마크리니 굴파기를 잡고 느슨한 모래를 파서 명가 보물 조각을 모으세요: [QC91568 Long Walks on the Beach]'),
+        ]),
+        ('[G22.3,51.5 Azshara]Turn in [QT3506', [
+            ('[G22.5,51.9 Azshara]Turn in to Izvi Gildfizz: [QT91568 Long Walks on the Beach]',
+             '[G22.5,51.9 Azshara]Izvi Gildfizz에게 퀘스트 완료: [QT91568 Long Walks on the Beach]'),
+            ('[G22.5,51.9 Azshara]Turn in to Izvi Gildfizz: [QT91569 Blue Gold]',
+             '[G22.5,51.9 Azshara]Izvi Gildfizz에게 퀘스트 완료: [QT91569 Blue Gold]'),
+        ]),
+        # Forever's Felwood quests on the Silver Heart run: A Sampling of Putrescence (Kelek Skykeeper, Emerald Sanctuary;
+        # 5,650 XP) - organs from the same bears and wolves; Stag Lord's Bauble - the Statue of Malorne at 42.1,47.3 on the
+        # way north, handed in to Winna Hazzard by the Bloodvenom flight master.
+        ('[G49,27 Felwood]Kill Irontree', [
+            ('[G51.1,81.8 Felwood]Accept from Kelek Skykeeper: [QA86577 A Sampling of Putrescence] (new in Forever)',
+             '[G51.1,81.8 Felwood]켈레크 스카이키퍼에게 퀘스트 수락: [QA86577 A Sampling of Putrescence] (포에버 신규)'),
+            ("[G42.1,47.3 Felwood]On the way north, click the Statue of Malorne: [QA86612 Stag Lord's Bauble] (new in Forever)",
+             "[G42.1,47.3 Felwood]북쪽으로 가는 길에 말로른 석상을 클릭해 퀘스트 수락: [QA86612 Stag Lord's Bauble] (포에버 신규)"),
+        ]),
+        ('[G51.2,81.6 Felwood]Back at the Emerald Sanctuary', [
+            ('[G57,19 Felwood]The same bears and wolves give the organs: [QC86577 A Sampling of Putrescence]',
+             '[G57,19 Felwood]같은 곰·늑대에게서 부패한 곰 장기·부패한 늑대 장기를 모으세요: [QC86577 A Sampling of Putrescence]'),
+        ]),
+        ('Accept [QA4005 Aquementas]', [
+            ('[G51.1,81.8 Felwood]Turn in to Kelek Skykeeper: [QT86577 A Sampling of Putrescence]',
+             '[G51.1,81.8 Felwood]켈레크 스카이키퍼에게 퀘스트 완료: [QT86577 A Sampling of Putrescence]'),
+        ]),
+        ('[G34.4,53.8 Felwood][F Gadgetzan]', [
+            ("[G34.2,52.3 Felwood]Turn in to Winna Hazzard: [QT86612 Stag Lord's Bauble]",
+             "[G34.2,52.3 Felwood]위나 해저드에게 퀘스트 완료: [QT86612 Stag Lord's Bauble]"),
+        ]),
         # Forever's Uncanny Crystal (Torwa Pathfinder; level 55, 5,650 XP in the web quest data): one Damaged Blue Crystal
         # at 66.2,75.1, a few steps from Torwa. Taken and turned in with The Fare of Lar'korwi (Polestar's Un'Goro guide).
         ("Accept [QA4289 The Apes of Un'Goro]", [
@@ -342,6 +406,20 @@ PATCHES = {
         ('[F Orgrimmar]Fly to Orgrimmar.[OC]', None),
     ],
     '07_30-40_BalCon': [
+        # Forever's Carved Centaur Totems (Gurda Wildmane, Ghost Walker Post; level 40, 2,350 XP): the totems drop from
+        # the Kolkar around Khan Dez'hepah, so it is taken and handed in with the Khan.
+        ("[G55.4,55.8 Desolace]Accept [QA5386", [
+            ('[G56.3,59.7 Desolace]Accept from Gurda Wildmane: [QA93225 Carved Centaur Totems] (new in Forever)',
+             '[G56.3,59.7 Desolace]구르다 와일드메인에게 퀘스트 수락: [QA93225 Carved Centaur Totems] (포에버 신규)'),
+        ]),
+        ('Kill the Khan: [QC1365', [
+            ('[G72,46 Desolace]Kill Kolkar centaurs around the Khan for the totems: [QC93225 Carved Centaur Totems]',
+             '[G72,46 Desolace]칸 주변의 콜카르 켄타우로스를 잡아 조각한 켄타우로스 토템을 모으세요: [QC93225 Carved Centaur Totems]'),
+        ]),
+        ('[G55.4,55.8 Desolace]Turn in [QT5386', [
+            ('[G56.3,59.7 Desolace]Turn in to Gurda Wildmane: [QT93225 Carved Centaur Totems]',
+             '[G56.3,59.7 Desolace]구르다 와일드메인에게 퀘스트 완료: [QT93225 Carved Centaur Totems]'),
+        ]),
         # Forever's Silky Sutures (Doctor Gregory Victor, Hammerfall; level 36, in Polestar's Arathi guide): Surgical
         # Spidersilk from the plains creepers on the way to and from the trolls. Its follow-up, Ward Restocking, sends you
         # back to 60.2,58.9 alone, so it is left out.

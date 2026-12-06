@@ -643,11 +643,15 @@ STRIP_PRE = {
     'City of Dalaran': [96988, 96986, 93680, 544, 545, 92434, 96984],  # the key, the bloodstones, the patrols, the lake
     'The Drowned City': [95748, 95770, 95773],  # the book at Zul'Kunda, the cave, the tridents
 }
-KEEP_ON_ROUTE = {1149, 1150, 1151, 1152, 629}
+# Quests the leveling guide still takes because it passes their giver before the tab's card shows (the tab would send
+# you back): Shadowshard Fragments in Orgrimmar (~44, Maraudon 48), Tiara of the Deep in Dustwallow (~44, Zul'Farrak 45),
+# Jammal'an in the Hinterlands and Into the Depths / Secret of the Circle / The God Hakkar in Tanaris (~50, Sunken Temple
+# 51), the Uldaman quests in the Badlands at the start of 40-50 (~41, Uldaman 43), The Royal Rescue in Orgrimmar and KILL ON SIGHT at Kargath (~55, the second Blackrock Depths 57). The rest are taken where the tab is open.
+KEEP_ON_ROUTE = {1149, 1150, 1151, 1152, 629, 7068, 2846, 1446, 3446, 3447, 3528, 4003, 4082, 2418, 709, 2202}
 PRE_KO = {'City of Dalaran': '달라란', 'The Drowned City': '가라앉은 도시'}
 
 
-def strip(guides, log, stems=('07',)):
+def strip(guides, log, stems=('07', '08', '09')):
     owner = {}
     for d in DUNGEONS:
         tab_acc = {x['quest'] for st in d['steps'] for x in st['goals'] if x['t'] == 'accept' and x.get('quest')}

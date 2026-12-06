@@ -1296,18 +1296,6 @@ step
   turnin 2864 npc 7876
 
 step
-  zone map 1446
-  accept 2865 npc 7876
-
-step
-  zone map 1446
-  accept 3042 npc 7804
-
-step
-  zone map 1446
-  accept 2768 npc 7407
-
-step
   when level<47
   zone map 1446
   accept 1690 npc 7407
@@ -1334,7 +1322,7 @@ step
 
 step
   zone map 1446
-  sethome "Gadgetzan"
+  sethome "Gadgetzan" -- ◆ 여기서 받는 줄파락 퀘스트·선행은 던전 탭에서 안내합니다
 
 step
   when level<47

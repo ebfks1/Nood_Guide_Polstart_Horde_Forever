@@ -964,6 +964,10 @@ step
   accept 1365 npc 5395
 
 step
+  zone map 1443
+  accept 93225 npc 5412
+
+step
   when level<41
   zone map 1443
   accept 5386 npc 11259
@@ -1048,6 +1052,10 @@ step
   complete 1368 @73,73 map 1443 -- 겔키스에게 약간 우호적 평판이 될 때까지 마그람 일족 켄타우로스들을 처치하세요
 
 step
+  zone map 1443
+  collect 254432 quest 93225.1 @72,46 map 1443 -- 칸 주변의 콜카르 켄타우로스를 잡아 조각한 켄타우로스 토템을 모으세요
+
+step
   when level<39
   zone map 1443
   collect 6066 quest 1365.1 -- 칸을 처치하세요
@@ -1062,6 +1070,10 @@ step
   when complete 1365
   zone map 1443
   turnin 1365 npc 5395
+
+step
+  zone map 1443
+  turnin 93225 npc 5412
 
 step
   when level<41

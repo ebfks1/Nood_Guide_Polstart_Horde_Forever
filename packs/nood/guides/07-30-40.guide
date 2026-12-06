@@ -964,6 +964,10 @@ step
   accept 1365 npc 5395
 
 step
+  zone map 1443
+  accept 93225 npc 5412
+
+step
   when level<41
   zone map 1443
   accept 5386 npc 11259
@@ -1048,6 +1052,10 @@ step
   complete 1368 @73,73 map 1443 -- Kill Magram centaurs until you are Friendly with the Gelkis
 
 step
+  zone map 1443
+  collect 254432 quest 93225.1 @72,46 map 1443 -- Kill Kolkar centaurs around the Khan for the totems
+
+step
   when level<39
   zone map 1443
   collect 6066 quest 1365.1 -- Kill the Khan
@@ -1062,6 +1070,10 @@ step
   when complete 1365
   zone map 1443
   turnin 1365 npc 5395
+
+step
+  zone map 1443
+  turnin 93225 npc 5412
 
 step
   when level<41
