@@ -571,8 +571,7 @@ step
 
 step
   zone map 1411
-  kill 266850 quest 96821.1 @50.4,54.6 map 1411 -- Kill Ridgeshade Creepers and Lurkers on the ridge to the south
-  kill 266849 quest 96821.2 @50.4,54.6 map 1411
+  complete 96821 @50.4,54.6 map 1411 -- Kill Ridgeshade Creepers and Lurkers on the ridge to the south
 
 step
   zone map 1411

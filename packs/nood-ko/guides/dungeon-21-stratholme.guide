@@ -44,6 +44,9 @@ step
   accept 5742 npc 1855
 
 step
+  complete 5742
+
+step
   turnin 5742 npc 1855
 
 step

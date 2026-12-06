@@ -17,10 +17,6 @@ step
 
 step
   zone map 1456
-  accept 1102 npc 4451
-
-step
-  zone map 1456
   accept 1131 npc 3441
 
 step
@@ -149,7 +145,8 @@ step
   kill 4104 quest 98070.3 @26.8,54.5 map 1441
 
 step
-  complete 98069 -- Collect 8 Stolen Freewind Supplies in the same area
+  zone map 1441
+  collect 279383 quest 98069.1 -- Collect 8 Stolen Freewind Supplies in the same area
 
 step
   zone map 1441
@@ -169,7 +166,13 @@ step
   complete 4770 -- A simple escort quest
 
 step
-  when onquest 4770
+  when level<33
+  zone map 1441
+  turnin 4770 npc 10428
+
+step
+  when level>=33
+  when complete 4770
   zone map 1441
   turnin 4770 npc 10428
 
@@ -221,18 +224,13 @@ step
   turnin 1131 npc 3441
 
 step
-  only Orc,Troll,Tauren
-  zone map 1456
-  accept 1049 npc 3978
-
-step
   when onquest 98823
   label q98823
   zone map 1412
   turnin 98823 npc 259118
 
 step
-  fly "Ratchet" -- No flight path yet? Run there
+  fly "Ratchet" -- Dungeon tab: the Scarlet Monastery (Graveyard and Library together) quests and their prerequisites from here are in its tab
 
 step
   label q1221
@@ -252,20 +250,8 @@ step
   fly "Undercity"
 
 step
-  zone map 1458
-  accept 6521 npc 2425
-
-step
-  zone map 1458
-  accept 1113 npc 2055
-
-step
-  zone map 1458
-  accept 96988 npc 11044
-
-step
   zone map 1420
-  goto 82.6,33.8 r 20 map 1420 -- Go to the Scarlet Monastery and enter the Library wing
+  goto 82.6,33.8 r 20 map 1420 -- Dungeon tab: the Razorfen Downs, Scarlet Monastery (Armory + Cathedral together), Dalaran quests and their prerequisites from here are in its tab
 
 step
   fly "Tarren Mill" -- No flight path yet? Run there
@@ -294,14 +280,6 @@ step
   when level<38
   zone map 1424
   accept 533 npc 2229
-
-step
-  zone map 1424
-  accept 93680 npc 2410
-
-step
-  zone map 1424
-  accept 544 npc 2410
 
 step
   zone map 1424
@@ -344,7 +322,7 @@ step
 
 step
   zone map 1416
-  goto 57.6,69.4 r 20 map 1416 -- Enter the Alterac Mountains
+  goto 57.6,69.4 r 20 map 1416 -- [Heads-up] Hearth to Tarren Mill soon — keep your Hearthstone · Enter the Alterac Mountains
 
 step
   when level<38
@@ -355,14 +333,6 @@ step
   when level<37
   zone map 1416
   interact 1770 quest 553.3 @38,66 map 1416 -- Infuse the flame inside the cave
-
-step
-  zone map 1416
-  complete 93680 @16.4,89.3 map 1416 -- Loot the Grimy Key from the Jailor's Locker in southwestern Alterac…
-
-step
-  zone map 1416
-  complete 544 @21,84 map 1416 -- [Heads-up] Hearth to Tarren Mill soon — keep your Hearthstone · Just north, at the Dalaran internment camp: loot 4 Bloodstones from…
 
 step
   when level<36
@@ -393,27 +363,6 @@ step
   when complete 556
   zone map 1424
   turnin 556 npc 2437
-
-step
-  zone map 1424
-  turnin 93680 npc 2410
-
-step
-  zone map 1424
-  turnin 544 npc 2410
-
-step
-  zone map 1424
-  accept 545 npc 2410
-
-step
-  zone map 1416
-  kill 2358 quest 545.1 @22.4,56.6 map 1416 -- Go to the east side of Dalaran's walls and kill 6 Dalaran Summoners…
-  kill 2359 quest 545.2 @22.4,56.6 map 1416
-
-step
-  zone map 1424
-  turnin 545 npc 2410
 
 step
   label q96987
@@ -496,6 +445,14 @@ step
   accept 672 npc 2706
 
 step
+  zone map 1417
+  accept 97539 npc 12920
+
+step
+  zone map 1417
+  collect 278225 quest 97539.1 @66.4,50.8 map 1417 -- On the way south, kill Plains Creepers for the Surgical Spidersilk
+
+step
   when level<42
   zone map 1417
   complete 677 @67,63.4 map 1417 -- Kill trolls to complete
@@ -504,6 +461,10 @@ step
   when level<41
   zone map 1417
   collect 4512 quest 672.1 -- Kill raptors on the way back to Hammerfall to finish collecting the…
+
+step
+  zone map 1417
+  turnin 97539 npc 12920
 
 step
   when level<42
@@ -598,6 +559,40 @@ step
 
 step
   zone map 1434
+  goto 27,77 r 20 map 1434 -- Run south along the coast road to Booty Bay: its quests are worked t…
+
+step
+  zone map 1434
+  getfp "Booty Bay"
+
+step
+  zone map 1434
+  accept 575 npc 2495
+
+step
+  when level<45
+  zone map 1434
+  accept 605 npc 2498
+
+step
+  when level<46
+  zone map 1434
+  accept 189 npc 737
+
+step
+  when level<40
+  zone map 1434
+  accept 213 npc 737
+
+step
+  zone map 1434
+  accept 201 npc 773
+
+step
+  fly "Grom'gol"
+
+step
+  zone map 1434
   goto 35.6,10.8 r 20 map 1434 -- Head north to Nesingwary's Expedition
 
 step
@@ -619,6 +614,14 @@ step
 step
   zone map 1434
   accept 194 npc 715
+
+step
+  zone map 1434
+  complete 201 @35.6,10.6 map 1434 -- Walk among the tents of Nesingwary's camp for Krazek
+
+step
+  zone map 1434
+  complete 575 @36.6,13.6 map 1434 -- River Crocolisks lie along the river below the camp: take their skin…
 
 step
   zone map 1434
@@ -649,7 +652,12 @@ step
 step
   when level<41
   zone map 1434
-  kill 682 quest 186.1 @31,14.4 map 1434 -- Kill Stranglethorn Tigers to complete
+  kill 682 quest 186.1 @45,15 map 1434 -- Kill Stranglethorn Tigers to complete
+
+step
+  when level<40
+  zone map 1434
+  collect 4106 quest 213.1 @46.3,21.4 map 1434 -- The Venture Co
 
 step
   when level<44
@@ -658,7 +666,40 @@ step
 
 step
   zone map 1434
+  accept 97328 object 661516
+
+step
+  when level<45
+  zone map 1434
+  collect 3918 quest 605.1 @24,16 map 1434 -- Kill the Crystal Spine Basilisks on the rocks
+
+step
+  zone map 1434
   kill 685 quest 194.1 @27.6,17.4 map 1434 -- Kill Stranglethorn Raptors
+
+step
+  zone map 1434
+  accept 97329 npc 268992
+
+step
+  zone map 1434
+  collect 277953 quest 97328.1 @24.3,12.2 map 1434 -- Pick up the Stolen Shipments in the southern ruins by Zimmix
+
+step
+  zone map 1434
+  collect 277957 quest 97329.1 -- The Bloodscalp Scouts, Hunters and Mystics carry the Primitive Key;…
+
+step
+  zone map 1434
+  turnin 97329 npc 268992
+
+step
+  zone map 1434
+  accept 97331 npc 268992
+
+step
+  zone map 1434
+  complete 97331 @26.8,11.4 map 1434 -- Escort Zimmix out of the ruins and keep him alive
 
 step
   zone map 1434
@@ -672,6 +713,11 @@ step
   when level<46
   zone map 1434
   collect 3915 quest 596.1 @29.8,21.4 map 1434 -- Kill Bloodscalp trolls to complete
+
+step
+  when level<46
+  zone map 1434
+  collect 1519 quest 189.1 @29.8,21.4 map 1434 -- Keep killing Bloodscalp trolls for their ears
 
 step
   when level<50
@@ -793,8 +839,67 @@ step
   accept 582 npc 2497
 
 step
+  fly "Booty Bay"
+
+step
   zone map 1434
-  goto 32.4,29.2 r 20 map 1434 -- Take the zeppelin to Orgrimmar from the Grom'gol zeppelin tower
+  turnin 575 npc 2495
+
+step
+  zone map 1434
+  accept 577 npc 2495
+
+step
+  when level<45
+  zone map 1434
+  turnin 605 npc 2498
+
+step
+  when level>=45
+  when complete 605
+  zone map 1434
+  turnin 605 npc 2498
+
+step
+  when level<46
+  zone map 1434
+  turnin 189 npc 737
+
+step
+  when level>=46
+  when complete 189
+  zone map 1434
+  turnin 189 npc 737
+
+step
+  when level<40
+  zone map 1434
+  turnin 213 npc 737
+
+step
+  when level>=40
+  when complete 213
+  zone map 1434
+  turnin 213 npc 737
+
+step
+  zone map 1434
+  turnin 201 npc 773
+
+step
+  zone map 1434
+  turnin 97328 npc 4631
+
+step
+  zone map 1434
+  turnin 97331 npc 4631
+
+step
+  zone map 1434
+  goto 25.9,73.1 r 20 map 1434 -- Take the boat to Ratchet from the Booty Bay docks
+
+step
+  fly "Orgrimmar"
 
 step
   zone map 1454
@@ -857,6 +962,10 @@ step
   when level<39
   zone map 1443
   accept 1365 npc 5395
+
+step
+  zone map 1443
+  accept 93225 npc 5412
 
 step
   when level<41
@@ -943,6 +1052,10 @@ step
   complete 1368 @73,73 map 1443 -- Kill Magram centaurs until you are Friendly with the Gelkis
 
 step
+  zone map 1443
+  collect 254432 quest 93225.1 @72,46 map 1443 -- Kill Kolkar centaurs around the Khan for the totems
+
+step
   when level<39
   zone map 1443
   collect 6066 quest 1365.1 -- Kill the Khan
@@ -957,6 +1070,10 @@ step
   when complete 1365
   zone map 1443
   turnin 1365 npc 5395
+
+step
+  zone map 1443
+  turnin 93225 npc 5412
 
 step
   when level<41
@@ -1190,32 +1307,6 @@ step
   goto 50.8,13.6 r 20 map 1411 -- Take the zeppelin to Grom'gol from the tower outside Orgrimmar's nor…
 
 step
-  zone map 1434
-  goto 27,77 r 20 map 1434 -- Run south along the road to Booty Bay
-
-step
-  zone map 1434
-  getfp "Booty Bay"
-
-step
-  when level<45
-  zone map 1434
-  accept 605 npc 2498
-
-step
-  when level<46
-  zone map 1434
-  accept 189 npc 737
-
-step
-  when level<40
-  zone map 1434
-  accept 213 npc 737
-
-step
-  fly "Grom'gol"
-
-step
   when level<45
   zone map 1434
   accept 570 npc 2465
@@ -1224,10 +1315,6 @@ step
   when level<41
   zone map 1434
   accept 638 npc 2497
-
-step
-  zone map 1434
-  accept 95748 npc 2519
 
 step
   when level<44
@@ -1241,23 +1328,13 @@ step
   collect 3839 quest 570.2
 
 step
-  when level<45
   zone map 1434
-  collect 3918 quest 605.1 @24,16 map 1434 -- Kill basilisks to complete
-
-step
-  when level<46
-  zone map 1434
-  collect 1519 quest 189.1 @29.8,21.4 map 1434 -- Kill Bloodscalp trolls to finish collecting the ears
+  collect 4104 quest 577.1 @39.9,28.4 map 1434 -- Dungeon tab: the The Drowned City quests and their prerequisites from here are in its tab
 
 step
   when level<50
   zone map 1434
   complete 582 @21.4,11.4 map 1434 -- Kill trolls to complete
-
-step
-  zone map 1434
-  collect 2007 quest 95748.1 @23,12 map 1434 -- At the Ruins of Zul'Kunda, click the "Fall of Gurubashi" book
 
 step
   when level<41
@@ -1290,11 +1367,6 @@ step
   when level<44
   zone map 1434
   accept 193 npc 718
-
-step
-  when level<40
-  zone map 1434
-  collect 4106 quest 213.1 @42,18 map 1434 -- Kill the Venture Co
 
 step
   when level<40
@@ -1345,75 +1417,23 @@ step
   accept 572 npc 2465
 
 step
-  zone map 1434
-  turnin 95748 npc 2519
-
-step
-  zone map 1434
-  accept 95770 npc 2519
-
-step
-  zone map 1434
-  accept 95773 npc 2464
-
-step
-  zone map 1434
-  complete 95770 @21.4,27.9 map 1434 -- Swim west past the Vile Reef and find the underwater cave
-
-step
-  zone map 1434
-  collect 270305 quest 95773.1 @23.1,30.6 map 1434 -- Kill Brinescale Skirmishers around the cave for 10 tridents
-
-step
-  zone map 1434
-  turnin 95770 npc 2519
-
-step
-  zone map 1434
-  turnin 95773 npc 2464
-
-step
   label q95775
   fly "Booty Bay"
 
 step
-  when level<45
   label q95776
   zone map 1434
-  turnin 605 npc 2498
+  turnin 577 npc 2495
 
 step
-  when level>=45
-  when complete 605
+  along
   zone map 1434
-  turnin 605 npc 2498
+  accept 97332 npc 4631 optional -- On the pier, accept from Wharfmaster Lozgil
 
 step
   when level<45
   zone map 1434
   accept 600 npc 2498
-
-step
-  when level<46
-  zone map 1434
-  turnin 189 npc 737
-
-step
-  when level>=46
-  when complete 189
-  zone map 1434
-  turnin 189 npc 737
-
-step
-  when level<40
-  zone map 1434
-  turnin 213 npc 737
-
-step
-  when level>=40
-  when complete 213
-  zone map 1434
-  turnin 213 npc 737
 
 step
   when level<46
@@ -1477,30 +1497,18 @@ step
   hearth "Orgrimmar"
 
 step
-  zone map 1454
-  accept 2283 npc 6986
-
-step
   zone map 1411
-  goto 50.8,13.6 r 20 map 1411 -- Take the zeppelin to Undercity from the tower outside Orgrimmar's no…
+  goto 50.8,13.6 r 20 map 1411 -- Dungeon tab: the Uldaman quests and their prerequisites from here are in its tab
 
 step
   zone map 1458
   sethome "Undercity"
 
 step
-  level 38
-
-step
-  zone map 1458
-  accept 3341 npc 2308 -- [Heads-up] Hearth to Undercity soon — keep your Hearthstone
+  level 38 -- [Heads-up] Hearth to Undercity soon — keep your Hearthstone
 
 step
   hearth "Undercity"
-
-step
-  zone map 1458
-  accept 2342 npc 5651
 
 step
   zone map 1420

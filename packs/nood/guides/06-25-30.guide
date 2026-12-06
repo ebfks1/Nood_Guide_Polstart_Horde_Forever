@@ -100,7 +100,7 @@ step
 step
   when level<32
   zone map 1424
-  accept 567 object 556669
+  accept 567 object 2008
 
 step
   zone map 1424

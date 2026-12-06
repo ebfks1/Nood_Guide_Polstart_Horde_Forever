@@ -460,7 +460,13 @@ step
   accept 3441 npc 8479
 
 step
-  when onquest 3441
+  when level<56
+  zone map 1427
+  turnin 3441 npc 8479
+
+step
+  when level>=56
+  when complete 3441
   zone map 1427
   turnin 3441 npc 8479
 
@@ -693,7 +699,13 @@ step
   accept 3453 npc 8479
 
 step
-  when onquest 3453
+  when level<56
+  zone map 1427
+  turnin 3453 npc 8479
+
+step
+  when level>=56
+  when complete 3453
   zone map 1427
   turnin 3453 npc 8479
 
@@ -864,6 +876,14 @@ step
   accept 4290 npc 9619
 
 step
+  zone map 1449
+  accept 87492 npc 9619
+
+step
+  zone map 1449
+  collect 280417 quest 87492.1 @66.2,75.1 map 1449 -- 토르와 바로 서쪽의 손상된 파란색 수정을 클릭하세요
+
+step
   when level<59
   zone map 1449
   accept 4289 npc 9619
@@ -895,6 +915,10 @@ step
   when complete 4290
   zone map 1449
   turnin 4290 npc 9619
+
+step
+  zone map 1449
+  turnin 87492 npc 9619
 
 step
   when level<60
@@ -1010,7 +1034,7 @@ step
 step
   when level<57
   zone map 1449
-  complete 4285 @56,12 map 1449 -- 북쪽 수정탑을 클릭하세요
+  interact 164955 quest 4285.1 @56,12 map 1449 -- 북쪽 수정탑을 클릭하세요
 
 step
   when level<59
@@ -1037,7 +1061,7 @@ step
 step
   when level<57
   zone map 1449
-  complete 4287 @76,48 map 1449 -- 동쪽 수정탑을 클릭하세요
+  interact 164957 quest 4287.1 @76,48 map 1449 -- 동쪽 수정탑을 클릭하세요
 
 step
   when level<59
@@ -1082,7 +1106,7 @@ step
 step
   when level<57
   zone map 1449
-  complete 4288 @23,57 map 1449 -- 서쪽 수정탑을 클릭하세요
+  interact 164956 quest 4288.1 @23,57 map 1449 -- 서쪽 수정탑을 클릭하세요
 
 step
   when level<56
@@ -1126,17 +1150,35 @@ step
   turnin 3881 npc 9270
 
 step
-  when onquest 4288
+  when level<57
   zone map 1449
   turnin 4288 npc 9117
 
 step
-  when onquest 4287
+  when level>=57
+  when complete 4288
+  zone map 1449
+  turnin 4288 npc 9117
+
+step
+  when level<57
   zone map 1449
   turnin 4287 npc 9117
 
 step
-  when onquest 4285
+  when level>=57
+  when complete 4287
+  zone map 1449
+  turnin 4287 npc 9117
+
+step
+  when level<57
+  zone map 1449
+  turnin 4285 npc 9117
+
+step
+  when level>=57
+  when complete 4285
   zone map 1449
   turnin 4285 npc 9117
 
@@ -1191,7 +1233,6 @@ step
   turnin 3504 npc 8576
 
 step
-  when level<60
   zone map 1447
   accept 3505 npc 8576
 
@@ -1202,7 +1243,19 @@ step
 
 step
   zone map 1447
+  accept 91568 npc 247473
+
+step
+  zone map 1447
+  accept 91569 npc 247473
+
+step
+  zone map 1447
   getfp "Valormok"
+
+step
+  zone map 1447
+  accept 86746 npc 235903
 
 step
   zone map 1447
@@ -1222,7 +1275,10 @@ step
   collect 10718 quest 3601.4
 
 step
-  when level<60
+  zone map 1447
+  complete 86746 @61,20.5 map 1447 -- 야영지 동쪽에서 레가쉬 사티로스·도적·지옥소환사를 처치하세요
+
+step
   zone map 1447
   kill 6199 quest 3505.1 @57,30.6 map 1447
   kill 6198 quest 3505.2 @57,30.6 map 1447
@@ -1232,13 +1288,6 @@ step
   goto 59,31 r 20 map 1447 -- 돌 구조물로 이동하여, 제단을 클릭하세요
 
 step
-  when level<60
-  zone map 1447
-  turnin 3505 object 151286
-
-step
-  when level>=60
-  when complete 3505
   zone map 1447
   turnin 3505 object 151286
 
@@ -1251,6 +1300,22 @@ step
   when level<60
   zone map 1447
   collect 10597 quest 3506.1 -- 3개의 떠도는 수정이 나타납니다
+
+step
+  zone map 1447
+  accept 91497 npc 247449
+
+step
+  zone map 1447
+  complete 91497 @67,28 map 1447 -- 제단 동쪽 블러드 엘프 야영지에서 Magister Hawkhelm·Lieutenant Suncrest·Ranger Lydr…
+
+step
+  zone map 1447
+  collect 246680 quest 91569.1 @68.8,29.1 map 1447 -- 같은 야영지의 블러드 엘프 비전술사를 잡아 마나흡수 마법봉을 얻으세요
+
+step
+  zone map 1447
+  turnin 91497 npc 247449
 
 step
   when level<57
@@ -1270,6 +1335,10 @@ step
 
 step
   zone map 1447
+  turnin 86746 npc 235903
+
+step
+  zone map 1447
   goto 45,37 r 20 map 1447 -- 지점에 있는 조각난 해안을 찾으세요
 
 step
@@ -1285,6 +1354,10 @@ step
   collect 10541 quest 3517.4
 
 step
+  zone map 1447
+  collect 246684 quest 91568.1 @46,54 map 1447 -- 부서진 해안에서 마크리니 굴파기를 잡고 느슨한 모래를 파서 명가 보물 조각을 모으세요
+
+step
   when level<57
   zone map 1447
   collect 13815 quest 5534.1 -- 나가들을 처치하며 *어떤 룬* 획득을 완수하세요
@@ -1292,6 +1365,14 @@ step
 step
   zone map 1447
   goto 46,39 r 20 map 1447 -- 조각난 해안에서 지점의 높은 지대로 이동할 수 있는 경사로를 찾으세요
+
+step
+  zone map 1447
+  turnin 91568 npc 247473
+
+step
+  zone map 1447
+  turnin 91569 npc 247473
 
 step
   when level<60
@@ -1434,7 +1515,8 @@ step
   goto 34.8,83.9 r 20 map 1427 -- 남쪽 검은바위 산 안쪽으로 가서 사슬을 따라 검은바위 나락 문 앞 채석장까지 내려가세요
 
 step
-  complete 3906 -- 던전 문 밖 채석장의 감독관 파이론을 처치하세요
+  zone map 1427
+  kill 9026 quest 3906.1 -- 던전 문 밖 채석장의 감독관 파이론을 처치하세요
 
 step
   zone map 1428
@@ -1711,6 +1793,14 @@ step
 
 step
   zone map 1448
+  accept 86577 npc 10920
+
+step
+  zone map 1448
+  accept 86612 object 661778
+
+step
+  zone map 1448
   collect 11173 quest 4084.2 @49,27 map 1448 -- 분화구 북쪽 녹색 웅덩이 주변에서 강철나무정령을 처치하여 강철나무 심장을 획득하세요
 
 step
@@ -1719,11 +1809,24 @@ step
 
 step
   zone map 1448
+  collect 277958 quest 86577.1 @57,19 map 1448 -- 같은 곰·늑대에게서 부패한 곰 장기·부패한 늑대 장기를 모으세요
+  collect 277959 quest 86577.2 @57,19 map 1448
+
+step
+  zone map 1448
   turnin 4084 npc 9116
 
 step
   zone map 1448
+  turnin 86577 npc 10920
+
+step
+  zone map 1448
   accept 4005 npc 9116
+
+step
+  zone map 1448
+  turnin 86612 npc 9996
 
 step
   fly "Gadgetzan"
@@ -1899,23 +2002,7 @@ step
 
 step
   zone map 1423
-  accept 5212 npc 11035
-
-step
-  zone map 1423
-  accept 5214 npc 11033
-
-step
-  zone map 1423
-  accept 5243 npc 11036
-
-step
-  zone map 1423
-  accept 5251 npc 11039
-
-step
-  zone map 1423
-  turnin 5542 npc 1855
+  turnin 5542 npc 1855 -- ◆ 여기서 받는 스트라솔름 퀘스트·선행은 던전 탭에서 안내합니다
 
 step
   zone map 1423
@@ -2026,10 +2113,6 @@ step
 step
   zone map 1422
   turnin 5846 npc 11936
-
-step
-  zone map 1422
-  accept 5848 npc 11936
 
 step
   level 59 -- [알림] 곧 귀환석으로 언더시티 — 귀환석 아껴 두기

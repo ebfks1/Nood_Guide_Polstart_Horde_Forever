@@ -283,8 +283,12 @@ def slugify(en, n):
 
 # the level the tab is offered at, where the author's own runs differ from BalCon's recommendation
 OFFER = {'Ruins of Lordaeron': 16, 'Wailing Caverns': 18, 'Shadowfang Keep': 22, 'Blackfathom Deeps': 24,
-         'Blackrock Spire': 57}  # Spire: The Darkstone Tablet and The Matron Protectorate need level 57 (game data)
-BOTH = {1102}
+         'Blackrock Spire': 57,  # Spire: The Darkstone Tablet and The Matron Protectorate need level 57 (game data)
+         # players' recorded entry levels (Polestar data/codex/recorded.json, 25th percentile; user 12-06 "38 or more"):
+         # The Drowned City 37.7 (its quests are 38-40), Krol'dok 43.7 (Polestar's own floor 43; it lies at the end of the
+         # Riverglades, offered at 42), Uldaman 43.2 (BalCon's own "at least 43" before it)
+         'The Drowned City': 38, "Krol'dok Stronghold": 43, 'Uldaman': 43}
+BOTH = set()  # 1.0.15 kept A Vengeful Fate in the leveling guide too; since 12-06 the Kraul tab alone takes it (strip)
 EXTRA = {'Scarlet Monastery': [1160]}  # dungeon quests BalCon leaves out whose chains Nood's tab does (Test of Faith...)
 
 
@@ -628,3 +632,60 @@ def finish(guides, log):
                 have = {w.get('q') for w in (st.get('when') or []) if w.get('k') == 'complete'}
                 d['steps'][i] = dict(st, when=list(st.get('when') or []) + [{'k': 'complete', 'q': q} for q in ti if q not in have])
                 log.append('%s: hand-in of %s waits for the quest (worked in two tabs)' % (d['slug'], ti))
+
+
+# The leveling guides do normal quests only (user 12-06: "30-40 is unblocked with normal quests only; gather the
+# prerequisites in the dungeon tab when it opens, and the normal route just says so in a line"). After finish(): every
+# goal of a quest a dungeon tab takes care of (the dungeon's own quests, and the prerequisite chains below) leaves the
+# leveling guide; the first place it stood gets a short note naming the tab. Normal quests on the route that only
+# happen to sit in a chain (the Tests of Faith, Endurance and Strength in Thousand Needles, The Vile Reef) stay.
+STRIP_PRE = {
+    'City of Dalaran': [96988, 96986, 93680, 544, 545, 92434, 96984],  # the key, the bloodstones, the patrols, the lake
+    'The Drowned City': [95748, 95770, 95773],  # the book at Zul'Kunda, the cave, the tridents
+}
+# Quests the leveling guide still takes because it passes their giver before the tab's card shows (the tab would send
+# you back): Shadowshard Fragments in Orgrimmar (~44, Maraudon 48), Tiara of the Deep in Dustwallow (~44, Zul'Farrak 45),
+# Jammal'an in the Hinterlands and Into the Depths / Secret of the Circle / The God Hakkar in Tanaris (~50, Sunken Temple
+# 51), the Uldaman quests in the Badlands at the start of 40-50 (~41, Uldaman 43), The Royal Rescue in Orgrimmar and KILL ON SIGHT at Kargath (~55, the second Blackrock Depths 57). The rest are taken where the tab is open.
+KEEP_ON_ROUTE = {1149, 1150, 1151, 1152, 629, 7068, 2846, 1446, 3446, 3447, 3528, 4003, 4082, 2418, 709, 2202}
+PRE_KO = {'City of Dalaran': '달라란', 'The Drowned City': '가라앉은 도시'}
+
+
+def strip(guides, log, stems=('07', '08', '09')):
+    owner = {}
+    for d in DUNGEONS:
+        tab_acc = {x['quest'] for st in d['steps'] for x in st['goals'] if x['t'] == 'accept' and x.get('quest')}
+        for q in d['quests'] | set(STRIP_PRE.get(d['en'], [])):
+            if q in tab_acc and q not in KEEP_ON_ROUTE:
+                owner.setdefault(q, d)
+    for g in guides:
+        if not any(g.stem.startswith(s) for s in stems):
+            continue
+        out, pending, said = [], [], set()
+        for st in g.steps:
+            gone = [x for x in st['goals'] if x.get('quest') in owner and x['t'] in ('accept', 'turnin') + WORK_T]
+            if gone:
+                for x in gone:
+                    d = owner[x['quest']]
+                    if d['slug'] not in said:
+                        said.add(d['slug'])
+                        pending.append(d)
+                log.append('%s: %s left to the dungeon tabs' % (g.stem, [(x['t'], x['quest']) for x in gone]))
+                rest = [x for x in st['goals'] if x not in gone]
+                if not [x for x in rest if x['t'] != 'note']:
+                    continue
+                st = dict(st, goals=rest)
+            if pending and not st.get('along') and not st.get('when'):
+                real = [i for i, x in enumerate(st['goals']) if x['t'] != 'note']
+                if real:
+                    names_ko = ', '.join(dict.fromkeys(d['title_ko'] for d in pending))
+                    names_en = ', '.join(dict.fromkeys(d['title_en'] for d in pending))
+                    i = real[0]
+                    goals = list(st['goals'])
+                    goals[i] = dict(goals[i], keepnote=True, note=T(
+                        'Dungeon tab: the %s quests and their prerequisites from here are in its tab' % names_en,
+                        '◆ 여기서 받는 %s 퀘스트·선행은 던전 탭에서 안내합니다' % names_ko))
+                    st = dict(st, goals=goals)
+                    pending = []
+            out.append(st)
+        g.steps = out

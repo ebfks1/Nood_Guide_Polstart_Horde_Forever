@@ -1,10 +1,10 @@
 guide nood/dungeon-14-uldaman
 title Dungeon: Uldaman
-levels 42-43
+levels 43-44
 zone map 1458
 faction Horde
 folder Nood Guide
-why Opened by Nood Guide in its own tab at level 42: the quests before Uldaman, picking up its quests, the way in, the run and the hand-ins. Your leveling guide goes on in its own tab.
+why Opened by Nood Guide in its own tab at level 43: the quests before Uldaman, picking up its quests, the way in, the run and the hand-ins. Your leveling guide goes on in its own tab.
 coords era
 # Written by tools/emit_guide.py from 08_40-50_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 

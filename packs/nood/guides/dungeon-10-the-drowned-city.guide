@@ -1,10 +1,10 @@
 guide nood/dungeon-10-the-drowned-city
 title Dungeon: The Drowned City
-levels 35-40
+levels 38-40
 zone map 1456
 faction Horde
 folder Nood Guide
-why Opened by Nood Guide in its own tab at level 35: the quests before The Drowned City, picking up its quests, the way in, the run and the hand-ins. Your leveling guide goes on in its own tab.
+why Opened by Nood Guide in its own tab at level 38: the quests before The Drowned City, picking up its quests, the way in, the run and the hand-ins. Your leveling guide goes on in its own tab.
 coords era
 # Written by tools/emit_guide.py from 07_30-40_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
@@ -63,7 +63,6 @@ step
   complete 95776 -- Kill Var'Taka, leader of the Brinescale naga
 
 step
-  when onquest 95776
   zone map 1434
   turnin 95776 npc 2464
 

@@ -61,7 +61,7 @@ step
 step
   only Paladin,Undead
   zone map 1420
-  complete 90902 @31.4,64.8 map 1420 -- Heal 5 wounded Deathguards with Holy Light
+  kill 259377 quest 90902.1 @31.4,64.8 map 1420 -- Heal 5 wounded Deathguards with Holy Light
 
 step
   only Paladin,Undead
@@ -107,7 +107,7 @@ step
 step
   only Paladin,Undead
   zone map 1420
-  kill 246143 quest 91208.1 @27.6,63.8 map 1420 -- Talk to the frightened paladin on the way to the spider cave
+  complete 91208 @27.6,63.8 map 1420 -- Talk to the frightened paladin on the way to the spider cave
 
 step
   along until q3902

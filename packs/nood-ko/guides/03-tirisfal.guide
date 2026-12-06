@@ -61,7 +61,7 @@ step
 step
   only Paladin,Undead
   zone map 1420
-  complete 90902 @31.4,64.8 map 1420 -- 성스러운 빛으로 상처 입은 죽음의경비병 5명을 치유하세요
+  kill 259377 quest 90902.1 @31.4,64.8 map 1420 -- 성스러운 빛으로 상처 입은 죽음의경비병 5명을 치유하세요
 
 step
   only Paladin,Undead
@@ -107,7 +107,7 @@ step
 step
   only Paladin,Undead
   zone map 1420
-  kill 246143 quest 91208.1 @27.6,63.8 map 1420 -- 거미굴 가는 길의 겁에 질린 성기사에게 말을 거세요
+  complete 91208 @27.6,63.8 map 1420 -- 거미굴 가는 길의 겁에 질린 성기사에게 말을 거세요
 
 step
   along until q3902

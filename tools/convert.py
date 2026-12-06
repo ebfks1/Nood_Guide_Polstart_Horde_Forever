@@ -189,10 +189,109 @@ PATCHES = {
         ]),
     ],
     '08_40-50_BalCon': [
+        # Forever's Mudsprocket trio (Drazzit Dripvalve / Gizzix Grimegurgle, 41,75.7; level 44, 3,750 XP each in the
+        # web quest data): whelps, shed scales and Wyrmtail all in the Wyrmbog, the same ground as Army of the Black
+        # Dragon / Identifying the Brood. Polestar's Dustwallow guide takes them; turned in on the way to the strongbox.
+        ('[G46.4,66.4 Dustwallow Marsh]Kill the dragons to complete: [QC1168', [
+            ('[G41,75.7 Dustwallow Marsh]Keep going south to Mudsprocket and accept from Drazzit Dripvalve: [QA98205 Whelps are the Worst!] (new in Forever)',
+             '[G41,75.7 Dustwallow Marsh]남쪽 고블린 마을(41,75.7)로 가서 Drazzit Dripvalve에게 퀘스트 수락: [QA98205 Whelps are the Worst!] (포에버 신규)'),
+            ('[G41,75.7 Dustwallow Marsh]Accept from Drazzit Dripvalve: [QA98215 Dragon Scales, Post Burnt Tails] (new in Forever)',
+             '[G41,75.7 Dustwallow Marsh]Drazzit Dripvalve에게 퀘스트 수락: [QA98215 Dragon Scales, Post Burnt Tails] (포에버 신규)'),
+            ('[G41,75.7 Dustwallow Marsh]Accept from Gizzix Grimegurgle: [QA98231 Active Ingredient] (new in Forever)',
+             '[G41,75.7 Dustwallow Marsh]Gizzix Grimegurgle에게 퀘스트 수락: [QA98231 Active Ingredient] (포에버 신규)'),
+            ('[G45.4,76.3 Dustwallow Marsh]In the Wyrmbog, kill Searing Hatchlings and Whelps: [QC98205 Whelps are the Worst!]',
+             '[G45.4,76.3 Dustwallow Marsh]용의 늪에서 갓 부화한 화염 새끼용·화염 새끼용을 처치하세요: [QC98205 Whelps are the Worst!]'),
+            ('[G44,78.2 Dustwallow Marsh]Pick up the shed dragon scales on the ground (the whelps drop them too): [QC98215 Dragon Scales, Post Burnt Tails]',
+             '[G44,78.2 Dustwallow Marsh]바닥의 떨어진 어두운 용비늘을 주우세요 (새끼용도 떨어뜨립니다): [QC98215 Dragon Scales, Post Burnt Tails]'),
+            ('[G46.2,80.2 Dustwallow Marsh]Pick the Wyrmtail plants around the bog: [QC98231 Active Ingredient]',
+             '[G46.2,80.2 Dustwallow Marsh]늪 곳곳의 용꼬리를 채집하세요: [QC98231 Active Ingredient]'),
+        ]),
+        ('[G36.6,69.6 Dustwallow Marsh]Get the strongbox', [
+            ('[G41,75.7 Dustwallow Marsh]Turn in at Mudsprocket: [QT98205 Whelps are the Worst!]',
+             '[G41,75.7 Dustwallow Marsh]고블린 마을로 돌아가 퀘스트 완료: [QT98205 Whelps are the Worst!]'),
+            ('[G41,75.7 Dustwallow Marsh]Turn in: [QT98215 Dragon Scales, Post Burnt Tails]',
+             '[G41,75.7 Dustwallow Marsh]퀘스트 완료: [QT98215 Dragon Scales, Post Burnt Tails]'),
+            ('[G41,75.7 Dustwallow Marsh]Turn in: [QT98231 Active Ingredient]',
+             '[G41,75.7 Dustwallow Marsh]퀘스트 완료: [QT98231 Active Ingredient]'),
+        ]),
         # Boss Tho'grun stands at Camp Cagg in the southwest (game data), not in the southeast
         ("[G62,72 Badlands]*Find* and kill Boss Tho'grun", ('sub', '[G62,72 Badlands]', '[G12.6,75.5 Badlands]')),
     ],
     '09_50-60_BalCon': [
+        # Forever's Azshara quests on BalCon's Azshara loop (Polestar's Felwood/Azshara guide takes them; web quest XP):
+        # Long Walks on the Beach (Izvi Gildfizz, Valormok; 4,900) - fragments from the burrowers and sand on the Shattered
+        # Strand, where the naga are; Blue Gold (Izvi; 3,950) - the wand from the Blood Elf Arcanists; Seals of the
+        # Sin'dorei (the tome by the Betrayed altar, after Betrayed; 5,250) - the three officers of the same camp;
+        # The Legashi Threat (Ekkal, 42,38.9 on the way; 5,250) - the satyrs east of Kim'jael's camp.
+        ('[G22,49.6 Azshara]Discover the flight path', [
+            ('[G22.5,51.9 Azshara]Accept from Izvi Gildfizz: [QA91568 Long Walks on the Beach] (new in Forever)',
+             '[G22.5,51.9 Azshara]Izvi Gildfizz에게 퀘스트 수락: [QA91568 Long Walks on the Beach] (포에버 신규)'),
+            ('[G22.5,51.9 Azshara]Accept from Izvi Gildfizz: [QA91569 Blue Gold] (new in Forever)',
+             '[G22.5,51.9 Azshara]Izvi Gildfizz에게 퀘스트 수락: [QA91569 Blue Gold] (포에버 신규)'),
+        ]),
+        ('Kill hippogryphs on the way to get *2 feathers*', [
+            ('[G42,38.9 Azshara]On the way northeast, accept from Ekkal: [QA86746 The Legashi Threat] (new in Forever)',
+             '[G42,38.9 Azshara]북동쪽으로 가는 길에 Ekkal에게 퀘스트 수락: [QA86746 The Legashi Threat] (포에버 신규)'),
+        ]),
+        ('[G57,30.6 Azshara]Complete the quest: [QC3505', [
+            ('[G61,20.5 Azshara]East of the camp, kill Legashi satyrs, rogues and hellcallers: [QC86746 The Legashi Threat]',
+             '[G61,20.5 Azshara]야영지 동쪽에서 레가쉬 사티로스·도적·지옥소환사를 처치하세요: [QC86746 The Legashi Threat]'),
+        ]),
+        ('[G53.4,21.8 Azshara]Turn in [QT3601', [
+            ("[G59.5,31.3 Azshara]By the altar, accept from the Sin'dorei Tome of Summoning: [QA91497 Seals of the Sin'dorei] (new in Forever)",
+             "[G59.5,31.3 Azshara]제단 옆 신도레이 소환서에서 퀘스트 수락: [QA91497 Seals of the Sin'dorei] (포에버 신규)"),
+            ("[G67,28 Azshara]In the blood elf camp east of the altar, kill Magister Hawkhelm (57,28), Lieutenant Suncrest (67,27.6) and Ranger Lydrea (70.4,29.6) for their seals: [QC91497 Seals of the Sin'dorei]",
+             "[G67,28 Azshara]제단 동쪽 블러드 엘프 야영지에서 Magister Hawkhelm(57,28)·Lieutenant Suncrest(67,27.6)·Ranger Lydrea(70.4,29.6)를 처치해 인장을 모으세요: [QC91497 Seals of the Sin'dorei]"),
+            ('[G68.8,29.1 Azshara]Kill Blood Elf Arcanists in the same camp for the wand: [QC91569 Blue Gold]',
+             '[G68.8,29.1 Azshara]같은 야영지의 블러드 엘프 비전술사를 잡아 마나흡수 마법봉을 얻으세요: [QC91569 Blue Gold]'),
+            ("[G59.5,31.3 Azshara]Turn in at the tome: [QT91497 Seals of the Sin'dorei]",
+             "[G59.5,31.3 Azshara]소환서에 퀘스트 완료: [QT91497 Seals of the Sin'dorei]"),
+        ]),
+        ('[G45,37 Azshara]Find the Shattered Strand', [
+            ('[G42,38.9 Azshara]Turn in to Ekkal: [QT86746 The Legashi Threat]',
+             '[G42,38.9 Azshara]Ekkal에게 퀘스트 완료: [QT86746 The Legashi Threat]'),
+        ]),
+        ('Kill naga to finish collecting the *rune*', [
+            ('[G46,54 Azshara]On the Shattered Strand, kill Makrinni Burrowers and dig the Loose Sand for the fragments: [QC91568 Long Walks on the Beach]',
+             '[G46,54 Azshara]부서진 해안에서 마크리니 굴파기를 잡고 느슨한 모래를 파서 명가 보물 조각을 모으세요: [QC91568 Long Walks on the Beach]'),
+        ]),
+        ('[G22.3,51.5 Azshara]Turn in [QT3506', [
+            ('[G22.5,51.9 Azshara]Turn in to Izvi Gildfizz: [QT91568 Long Walks on the Beach]',
+             '[G22.5,51.9 Azshara]Izvi Gildfizz에게 퀘스트 완료: [QT91568 Long Walks on the Beach]'),
+            ('[G22.5,51.9 Azshara]Turn in to Izvi Gildfizz: [QT91569 Blue Gold]',
+             '[G22.5,51.9 Azshara]Izvi Gildfizz에게 퀘스트 완료: [QT91569 Blue Gold]'),
+        ]),
+        # Forever's Felwood quests on the Silver Heart run: A Sampling of Putrescence (Kelek Skykeeper, Emerald Sanctuary;
+        # 5,650 XP) - organs from the same bears and wolves; Stag Lord's Bauble - the Statue of Malorne at 42.1,47.3 on the
+        # way north, handed in to Winna Hazzard by the Bloodvenom flight master.
+        ('[G49,27 Felwood]Kill Irontree', [
+            ('[G51.1,81.8 Felwood]Accept from Kelek Skykeeper: [QA86577 A Sampling of Putrescence] (new in Forever)',
+             '[G51.1,81.8 Felwood]켈레크 스카이키퍼에게 퀘스트 수락: [QA86577 A Sampling of Putrescence] (포에버 신규)'),
+            ("[G42.1,47.3 Felwood]On the way north, click the Statue of Malorne: [QA86612 Stag Lord's Bauble] (new in Forever)",
+             "[G42.1,47.3 Felwood]북쪽으로 가는 길에 말로른 석상을 클릭해 퀘스트 수락: [QA86612 Stag Lord's Bauble] (포에버 신규)"),
+        ]),
+        ('[G51.2,81.6 Felwood]Back at the Emerald Sanctuary', [
+            ('[G57,19 Felwood]The same bears and wolves give the organs: [QC86577 A Sampling of Putrescence]',
+             '[G57,19 Felwood]같은 곰·늑대에게서 부패한 곰 장기·부패한 늑대 장기를 모으세요: [QC86577 A Sampling of Putrescence]'),
+        ]),
+        ('Accept [QA4005 Aquementas]', [
+            ('[G51.1,81.8 Felwood]Turn in to Kelek Skykeeper: [QT86577 A Sampling of Putrescence]',
+             '[G51.1,81.8 Felwood]켈레크 스카이키퍼에게 퀘스트 완료: [QT86577 A Sampling of Putrescence]'),
+        ]),
+        ('[G34.4,53.8 Felwood][F Gadgetzan]', [
+            ("[G34.2,52.3 Felwood]Turn in to Winna Hazzard: [QT86612 Stag Lord's Bauble]",
+             "[G34.2,52.3 Felwood]위나 해저드에게 퀘스트 완료: [QT86612 Stag Lord's Bauble]"),
+        ]),
+        # Forever's Uncanny Crystal (Torwa Pathfinder; level 55, 5,650 XP in the web quest data): one Damaged Blue Crystal
+        # at 66.2,75.1, a few steps from Torwa. Taken and turned in with The Fare of Lar'korwi (Polestar's Un'Goro guide).
+        ("Accept [QA4289 The Apes of Un'Goro]", [
+            ("Accept [QA87492 Uncanny Crystal] (new in Forever)", "퀘스트 수락: [QA87492 Uncanny Crystal] (포에버 신규)"),
+            ('[G66.2,75.1 Un\'Goro Crater]Just west of Torwa, click the Damaged Blue Crystal: [QC87492 Uncanny Crystal]',
+             '[G66.2,75.1 Un\'Goro Crater]토르와 바로 서쪽의 손상된 파란색 수정을 클릭하세요: [QC87492 Uncanny Crystal]'),
+        ]),
+        ("Accept [QA4291 The Scent of Lar'korwi]", [
+            ("Turn in [QT87492 Uncanny Crystal]", "퀘스트 완료: [QT87492 Uncanny Crystal]"),
+        ]),
         # Blackrock Depths in two runs (game data): everything that can be done before the Emperor in the first run at
         # 54-55, its pick-ups made before going in (Pyron in the quarry outside the door, Flame Crest's Ribbly and Heart of
         # the Mountain, the Kargath follow-ups); Thrall in between; the Emperor and the officials in the second run at 58.
@@ -307,6 +406,33 @@ PATCHES = {
         ('[F Orgrimmar]Fly to Orgrimmar.[OC]', None),
     ],
     '07_30-40_BalCon': [
+        # Forever's Carved Centaur Totems (Gurda Wildmane, Ghost Walker Post; level 40, 2,350 XP): the totems drop from
+        # the Kolkar around Khan Dez'hepah, so it is taken and handed in with the Khan.
+        ("[G55.4,55.8 Desolace]Accept [QA5386", [
+            ('[G56.3,59.7 Desolace]Accept from Gurda Wildmane: [QA93225 Carved Centaur Totems] (new in Forever)',
+             '[G56.3,59.7 Desolace]구르다 와일드메인에게 퀘스트 수락: [QA93225 Carved Centaur Totems] (포에버 신규)'),
+        ]),
+        ('Kill the Khan: [QC1365', [
+            ('[G72,46 Desolace]Kill Kolkar centaurs around the Khan for the totems: [QC93225 Carved Centaur Totems]',
+             '[G72,46 Desolace]칸 주변의 콜카르 켄타우로스를 잡아 조각한 켄타우로스 토템을 모으세요: [QC93225 Carved Centaur Totems]'),
+        ]),
+        ('[G55.4,55.8 Desolace]Turn in [QT5386', [
+            ('[G56.3,59.7 Desolace]Turn in to Gurda Wildmane: [QT93225 Carved Centaur Totems]',
+             '[G56.3,59.7 Desolace]구르다 와일드메인에게 퀘스트 완료: [QT93225 Carved Centaur Totems]'),
+        ]),
+        # Forever's Silky Sutures (Doctor Gregory Victor, Hammerfall; level 36, in Polestar's Arathi guide): Surgical
+        # Spidersilk from the plains creepers on the way to and from the trolls. Its follow-up, Ward Restocking, sends you
+        # back to 60.2,58.9 alone, so it is left out.
+        ('[G67,63.4 Arathi Highlands]Kill trolls to complete: [QC677', [
+            ('[G73.4,36.9 Arathi Highlands]Accept from Doctor Gregory Victor: [QA97539 Silky Sutures] (new in Forever)',
+             '[G73.4,36.9 Arathi Highlands]의사 그레고리 빅터에게 퀘스트 수락: [QA97539 Silky Sutures] (포에버 신규)'),
+            ('[G66.4,50.8 Arathi Highlands]On the way south, kill Plains Creepers for the Surgical Spidersilk: [QC97539 Silky Sutures]',
+             '[G66.4,50.8 Arathi Highlands]남쪽으로 가며 평원타란툴라를 잡아 외과용 거미줄을 모으세요: [QC97539 Silky Sutures]'),
+        ]),
+        ('[G74.2,33.9 Arathi Highlands]Turn in to Drum Fel: [QT677', [
+            ('[G73.4,36.9 Arathi Highlands]Turn in to Doctor Gregory Victor: [QT97539 Silky Sutures]',
+             '[G73.4,36.9 Arathi Highlands]의사 그레고리 빅터에게 퀘스트 완료: [QT97539 Silky Sutures]'),
+        ]),
         # Thousand Needles before Razorfen Kraul (12-03): Hillsbrad ends at about 29, Freewind Post brings you to 30-31
         # for the Kraul, and the Great Lift is next to it: Thunder Bluff -> Camp Taurajo -> Thousand Needles -> Ratchet
         # (Blueleaf Tubers) -> Razorfen Kraul -> Thunder Bluff turn-ins (Steelsnap too)
@@ -512,6 +638,111 @@ PATCHES = {
             ("[G32.2,28.9 Stranglethorn Vale]Turn in to Commander Aggro'gosh: [QT95773 Enemies in the Water]",
              '[G32.2,28.9 Stranglethorn Vale]사령관 아그로고쉬에게 퀘스트 완료: [QT95773 물속의 적]'),
         ]),
+        # Stranglethorn in one sweep (user 12-06: Booty Bay's and Grom'gol's quests overlap, e.g. the river crocolisk
+        # skins and the young tigers): Booty Bay's quests are taken on the FIRST visit and worked with Nesingwary's hunts,
+        # like Polestar's own route (forever/horde/30-40/03-stranglethorn-vale). The walk Grom'gol -> Booty Bay moves from
+        # the second visit to the first (same distance), and Forever's Zimmix chain (97328/97329/97331, 2,750 XP each, by
+        # the Bloodscalp ruins the route passes) goes with it. Deletions of the second visit's lines come first: the same
+        # objectives are added to the first visit below.
+        ('[G27,77 Stranglethorn Vale]Run south along the road to Booty Bay.', ('cut', "[F Grom'gol Base Camp]Fly to Grom'gol Base Camp.")),
+        ('[QC605 Singing Blue Shards]', None), ('[QC189 Bloodscalp Ears]', None), ('[QC213 Hostile Takeover]', None),
+        ('[QT605 Singing Blue Shards]', None), ('[QT189 Bloodscalp Ears]', None), ('[QT213 Hostile Takeover]', None),
+        ('[QA600 Venture Company Mining]', ('sub', 'Then accept from Crank Fizzlebub', 'Accept from Crank Fizzlebub')),
+        ('[QA209 Skullsplitter Tusks]', ('sub', 'Then accept from Kebok', 'Accept from Kebok')),
+        ('[QA600 Venture Company Mining]', ('sub', '이어서 크랭크 피즐버브에게', '크랭크 피즐버브에게')),
+        ('[QA209 Skullsplitter Tusks]', ('sub', '이어서 케복에게', '케복에게')),
+        # second visit: the Snapjaw skins by the Shadowmaw panthers, handed in at Booty Bay with the others
+        ("[G21.4,11.4 Stranglethorn Vale]Kill trolls to complete: [QC582", [
+            ('[G39.9,28.4 Stranglethorn Vale]On the river just west of the panthers, kill Snapjaw Crocolisks for their skins: [QC577 Some Assembly Required]',
+             '[G39.9,28.4 Stranglethorn Vale]퓨마 서쪽 강가의 무쇠턱 악어를 잡아 가죽을 모으세요: [QC577 무쇠턱 악어 가죽]'),
+        ]),
+        ('[QA600 Venture Company Mining]', [
+            ('[G28.2,76.2 Stranglethorn Vale]Turn in to Drizzlik: [QT577 Some Assembly Required]',
+             '[G28.2,76.2 Stranglethorn Vale]드리즐릭에게 퀘스트 완료: [QT577 무쇠턱 악어 가죽]'),
+            ('[G26.8,73.6 Stranglethorn Vale]On the pier, accept from Wharfmaster Lozgil: [QA97332 Twice Misplaced Trust] (a package for Powderfuse Port in the Riverglades — new in Forever)[O]',
+             '[G26.8,73.6 Stranglethorn Vale]부두의 부두관리인 로즈길에게 퀘스트 수락: [QA97332 두 번 어긋난 믿음] (강물터 화약도화선 항구로 가는 꾸러미 — 포에버 신규)[O]'),
+        ]),
+        # first visit: Grom'gol -> Booty Bay (flight path and its quests) -> fly back -> Nesingwary
+        ("[G35.6,10.8 Stranglethorn Vale]Head north to Nesingwary's Expedition.", [
+            ("[G27,77 Stranglethorn Vale]Run south along the coast road to Booty Bay: its quests are worked together with Nesingwary's hunts up north.[OC]",
+             '[G27,77 Stranglethorn Vale]남쪽 해안 길을 따라 무법항까지 달려가세요: 무법항 퀘스트를 북쪽 네싱워리 사냥과 함께 합니다.[OC]'),
+            ('[G26.8,77 Stranglethorn Vale]Discover the flight path: [P Booty Bay][OC]',
+             '[G26.8,77 Stranglethorn Vale]새로운 비행 지점을 발견하세요: [P 무법항][OC]'),
+            ('[G28.2,76.2 Stranglethorn Vale]Accept from Drizzlik: [QA575 Supply and Demand]',
+             '[G28.2,76.2 Stranglethorn Vale]드리즐릭에게 퀘스트 수락: [QA575 민물 악어 가죽]'),
+            ('[G27.1,77.2 Stranglethorn Vale]Accept from Crank Fizzlebub: [QA605 Singing Blue Shards]',
+             '[G27.1,77.2 Stranglethorn Vale]크랭크 피즐버브에게 퀘스트 수락: [QA605 노래하는 수정 조각]'),
+            ('[G27,77.1 Stranglethorn Vale]Accept from Kebok: [QA189 Bloodscalp Ears]',
+             '[G27,77.1 Stranglethorn Vale]케복에게 퀘스트 수락: [QA189 붉은머리부족의 귀]'),
+            ('[G27,77.1 Stranglethorn Vale]Accept from Kebok: [QA213 Hostile Takeover]',
+             '[G27,77.1 Stranglethorn Vale]케복에게 퀘스트 수락: [QA213 적대적 탈취]'),
+            ('[G27,77.1 Stranglethorn Vale]Accept from Krazek: [QA201 Investigate the Camp]',
+             '[G27,77.1 Stranglethorn Vale]크라젝에게 퀘스트 수락: [QA201 야영지 조사]'),
+            ("[F Grom'gol Base Camp]Fly back to Grom'gol Base Camp.[OC]",
+             '[F 그롬골 주둔지]로 다시 비행하세요.[OC]'),
+        ]),
+        ('[G33.8,13.2 Stranglethorn Vale]Kill Young Stranglethorn Tigers', [
+            ("[G35.6,10.6 Stranglethorn Vale]Walk among the tents of Nesingwary's camp for Krazek: [QC201 Investigate the Camp]",
+             '[G35.6,10.6 Stranglethorn Vale]네싱워리 야영지 천막 사이를 둘러보세요: [QC201 야영지 조사]'),
+            ('[G36.6,13.6 Stranglethorn Vale]River Crocolisks lie along the river below the camp: take their skins while you hunt the young tigers: [QC575 Supply and Demand]',
+             '[G36.6,13.6 Stranglethorn Vale]야영지 아래 강가의 민물 악어를 새끼 호랑이와 함께 잡아 가죽을 모으세요: [QC575 민물 악어 가죽]'),
+        ]),
+        # the Stranglethorn Tigers east of the camp, by the geologists (Polestar's way): one trip east, then west
+        ('[G31,14.4 Stranglethorn Vale]Kill Stranglethorn Tigers', ('sub', '[G31,14.4 Stranglethorn Vale]', '[G45,15 Stranglethorn Vale]')),
+        ('Kill Panthers to complete: [QC191 Panther Mastery]', [
+            ('[G46.3,21.4 Stranglethorn Vale]The Venture Co. Geologists at the eastern camps by Lake Nazferiti carry Tumbled Crystals (stay clear of the Agents by the house in the west): [QC213 Hostile Takeover]',
+             '[G46.3,21.4 Stranglethorn Vale]나즈페리티 호수 동쪽 야영지의 투자개발회사 지질학자에게서 굴러다니는 수정을 모으세요 (서쪽 건물 옆 요원은 피하세요): [QC213 적대적 탈취]'),
+        ]),
+        ('The trolls elsewhere are level 36-37 and harder. Complete the quest: [QC581', [
+            ('[G29.8,21.4 Stranglethorn Vale]Keep killing Bloodscalp trolls for their ears: [QC189 Bloodscalp Ears]',
+             '[G29.8,21.4 Stranglethorn Vale]붉은머리부족 트롤을 잡아 귀를 모으세요: [QC189 붉은머리부족의 귀]'),
+        ]),
+        ('[G27.6,17.4 Stranglethorn Vale]Kill Stranglethorn Raptors', [
+            ('[G31.5,12.9 Stranglethorn Vale]On the walk west, click the Thoroughly Scavenged Supplies by the path: [QA97328 Anything of Value] (new in Forever)',
+             '[G31.5,12.9 Stranglethorn Vale]서쪽으로 가는 길가의 뒤져진 보급품을 클릭해 퀘스트 수락: [QA97328 돈 될 만한 물건] (포에버 신규)'),
+            ('[G24,16 Stranglethorn Vale]Kill the Crystal Spine Basilisks on the rocks: [QC605 Singing Blue Shards]',
+             '[G24,16 Stranglethorn Vale]바위 위 수정가시 바실리스크를 처치하세요: [QC605 노래하는 수정 조각]'),
+        ]),
+        ('[G24,22 Stranglethorn Vale]Swim to this spot.', [
+            ("[G23.5,12.8 Stranglethorn Vale]At the east edge of the Ruins of Zul'Kunda, accept from Zimmix Sputterspark: [QA97329 Where's the Key?] (new in Forever)",
+             '[G23.5,12.8 Stranglethorn Vale]줄쿤다 폐허 동쪽 끝 지믹스 스퍼터스파크에게 퀘스트 수락: [QA97329 열쇠는 어디에?] (포에버 신규)'),
+            ('[G24.3,12.2 Stranglethorn Vale]Pick up the Stolen Shipments in the southern ruins by Zimmix: [QC97328 Anything of Value]',
+             '[G24.3,12.2 Stranglethorn Vale]지믹스 옆 남쪽 폐허의 도난당한 화물을 주우세요: [QC97328 돈 될 만한 물건]'),
+            ('The Bloodscalp Scouts, Hunters and Mystics carry the Primitive Key; their ears count for Kebok too: [QC97329 Where\'s the Key?]',
+             '붉은머리부족 정찰병·사냥꾼·신비술사가 원시 열쇠를 떨어뜨립니다 (귀도 같이 모입니다): [QC97329 열쇠는 어디에?]'),
+            ("[G23.5,12.8 Stranglethorn Vale]Turn in to Zimmix: [QT97329 Where's the Key?]",
+             '[G23.5,12.8 Stranglethorn Vale]지믹스에게 퀘스트 완료: [QT97329 열쇠는 어디에?]'),
+            ("[G23.5,12.8 Stranglethorn Vale]Then accept: [QA97331 Zimmix's Great Escape]",
+             '[G23.5,12.8 Stranglethorn Vale]이어서 퀘스트 수락: [QA97331 지믹스의 대탈출]'),
+            ("[G26.8,11.4 Stranglethorn Vale]Escort Zimmix out of the ruins and keep him alive: [QC97331 Zimmix's Great Escape]",
+             '[G26.8,11.4 Stranglethorn Vale]지믹스를 폐허 밖까지 호위하세요: [QC97331 지믹스의 대탈출]'),
+        ]),
+        # first visit ends at Booty Bay (the hand-ins), then the boat to Ratchet and a flight to Orgrimmar for Desolace
+        ("[G32.4,29.2 Stranglethorn Vale]Take the zeppelin to Orgrimmar from the Grom'gol zeppelin tower.", [
+            ('[G32.4,29.2 Stranglethorn Vale][F Booty Bay]Fly to Booty Bay.[OC]',
+             '[G32.4,29.2 Stranglethorn Vale][F 무법항]으로 비행하세요.[OC]'),
+            ('[G28.2,76.2 Stranglethorn Vale]Turn in to Drizzlik: [QT575 Supply and Demand]',
+             '[G28.2,76.2 Stranglethorn Vale]드리즐릭에게 퀘스트 완료: [QT575 민물 악어 가죽]'),
+            ('[G28.2,76.2 Stranglethorn Vale]Then accept from Drizzlik: [QA577 Some Assembly Required] (Snapjaw skins on the next visit)',
+             '[G28.2,76.2 Stranglethorn Vale]이어서 드리즐릭에게 퀘스트 수락: [QA577 무쇠턱 악어 가죽] (다음 방문에서 완수)'),
+            ('[G27.1,77.2 Stranglethorn Vale]Turn in to Crank Fizzlebub: [QT605 Singing Blue Shards]',
+             '[G27.1,77.2 Stranglethorn Vale]크랭크 피즐버브에게 퀘스트 완료: [QT605 노래하는 수정 조각]'),
+            ('[G27,77.1 Stranglethorn Vale]Turn in to Kebok: [QT189 Bloodscalp Ears]',
+             '[G27,77.1 Stranglethorn Vale]케복에게 퀘스트 완료: [QT189 붉은머리부족의 귀]'),
+            ('[G27,77.1 Stranglethorn Vale]Turn in to Kebok: [QT213 Hostile Takeover]',
+             '[G27,77.1 Stranglethorn Vale]케복에게 퀘스트 완료: [QT213 적대적 탈취]'),
+            ('[G27,77.1 Stranglethorn Vale]Turn in to Krazek: [QT201 Investigate the Camp]',
+             '[G27,77.1 Stranglethorn Vale]크라젝에게 퀘스트 완료: [QT201 야영지 조사]'),
+            ('[G26.8,73.6 Stranglethorn Vale]On the pier, turn in to Wharfmaster Lozgil: [QT97328 Anything of Value]',
+             '[G26.8,73.6 Stranglethorn Vale]부두의 부두관리인 로즈길에게 퀘스트 완료: [QT97328 돈 될 만한 물건]'),
+            ("[G26.8,73.6 Stranglethorn Vale]Turn in to Wharfmaster Lozgil: [QT97331 Zimmix's Great Escape]",
+             '[G26.8,73.6 Stranglethorn Vale]부두관리인 로즈길에게 퀘스트 완료: [QT97331 지믹스의 대탈출]'),
+            ('[G25.9,73.1 Stranglethorn Vale]Take the boat to Ratchet from the Booty Bay docks.[OC]',
+             '[G25.9,73.1 Stranglethorn Vale]무법항 부두에서 톱니항행 배를 타세요.[OC]'),
+            ('[G63.1,37.2 The Barrens][F Orgrimmar]In Ratchet, fly to Orgrimmar.[OC]',
+             '[G63.1,37.2 The Barrens][F 오그리마]톱니항에서 오그리마로 비행하세요.[OC]'),
+        ]),
+        ("[G32.4,29.2 Stranglethorn Vale]Take the zeppelin to Orgrimmar from the Grom'gol zeppelin tower.", None),
     ],
 }
 

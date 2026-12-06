@@ -21,7 +21,8 @@ step
   accept 4081 object 164867
 
 step
-  complete 3906 -- Kill Overmaster Pyron in the quarry, outside the dungeon door
+  zone map 1427
+  kill 9026 quest 3906.1 -- Kill Overmaster Pyron in the quarry, outside the dungeon door
 
 step
   zone map 1428

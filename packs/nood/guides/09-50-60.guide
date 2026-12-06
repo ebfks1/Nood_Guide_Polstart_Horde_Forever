@@ -460,7 +460,13 @@ step
   accept 3441 npc 8479
 
 step
-  when onquest 3441
+  when level<56
+  zone map 1427
+  turnin 3441 npc 8479
+
+step
+  when level>=56
+  when complete 3441
   zone map 1427
   turnin 3441 npc 8479
 
@@ -693,7 +699,13 @@ step
   accept 3453 npc 8479
 
 step
-  when onquest 3453
+  when level<56
+  zone map 1427
+  turnin 3453 npc 8479
+
+step
+  when level>=56
+  when complete 3453
   zone map 1427
   turnin 3453 npc 8479
 
@@ -864,6 +876,14 @@ step
   accept 4290 npc 9619
 
 step
+  zone map 1449
+  accept 87492 npc 9619
+
+step
+  zone map 1449
+  collect 280417 quest 87492.1 @66.2,75.1 map 1449 -- Just west of Torwa, click the Damaged Blue Crystal
+
+step
   when level<59
   zone map 1449
   accept 4289 npc 9619
@@ -895,6 +915,10 @@ step
   when complete 4290
   zone map 1449
   turnin 4290 npc 9619
+
+step
+  zone map 1449
+  turnin 87492 npc 9619
 
 step
   when level<60
@@ -1010,7 +1034,7 @@ step
 step
   when level<57
   zone map 1449
-  complete 4285 @56,12 map 1449 -- Click the northern pylon
+  interact 164955 quest 4285.1 @56,12 map 1449 -- Click the northern pylon
 
 step
   when level<59
@@ -1037,7 +1061,7 @@ step
 step
   when level<57
   zone map 1449
-  complete 4287 @76,48 map 1449 -- Click the eastern pylon
+  interact 164957 quest 4287.1 @76,48 map 1449 -- Click the eastern pylon
 
 step
   when level<59
@@ -1082,7 +1106,7 @@ step
 step
   when level<57
   zone map 1449
-  complete 4288 @23,57 map 1449 -- Click the western pylon
+  interact 164956 quest 4288.1 @23,57 map 1449 -- Click the western pylon
 
 step
   when level<56
@@ -1126,17 +1150,35 @@ step
   turnin 3881 npc 9270
 
 step
-  when onquest 4288
+  when level<57
   zone map 1449
   turnin 4288 npc 9117
 
 step
-  when onquest 4287
+  when level>=57
+  when complete 4288
+  zone map 1449
+  turnin 4288 npc 9117
+
+step
+  when level<57
   zone map 1449
   turnin 4287 npc 9117
 
 step
-  when onquest 4285
+  when level>=57
+  when complete 4287
+  zone map 1449
+  turnin 4287 npc 9117
+
+step
+  when level<57
+  zone map 1449
+  turnin 4285 npc 9117
+
+step
+  when level>=57
+  when complete 4285
   zone map 1449
   turnin 4285 npc 9117
 
@@ -1191,7 +1233,6 @@ step
   turnin 3504 npc 8576
 
 step
-  when level<60
   zone map 1447
   accept 3505 npc 8576
 
@@ -1202,7 +1243,19 @@ step
 
 step
   zone map 1447
+  accept 91568 npc 247473
+
+step
+  zone map 1447
+  accept 91569 npc 247473
+
+step
+  zone map 1447
   getfp "Valormok"
+
+step
+  zone map 1447
+  accept 86746 npc 235903
 
 step
   zone map 1447
@@ -1222,7 +1275,10 @@ step
   collect 10718 quest 3601.4
 
 step
-  when level<60
+  zone map 1447
+  complete 86746 @61,20.5 map 1447 -- East of the camp, kill Legashi satyrs, rogues and hellcallers
+
+step
   zone map 1447
   kill 6199 quest 3505.1 @57,30.6 map 1447
   kill 6198 quest 3505.2 @57,30.6 map 1447
@@ -1232,13 +1288,6 @@ step
   goto 59,31 r 20 map 1447 -- Go to the stone structure and click the altar
 
 step
-  when level<60
-  zone map 1447
-  turnin 3505 object 151286
-
-step
-  when level>=60
-  when complete 3505
   zone map 1447
   turnin 3505 object 151286
 
@@ -1251,6 +1300,22 @@ step
   when level<60
   zone map 1447
   collect 10597 quest 3506.1 -- Three floating crystals appear
+
+step
+  zone map 1447
+  accept 91497 npc 247449
+
+step
+  zone map 1447
+  complete 91497 @67,28 map 1447 -- In the blood elf camp east of the altar, kill Magister Hawkhelm, Lie…
+
+step
+  zone map 1447
+  collect 246680 quest 91569.1 @68.8,29.1 map 1447 -- Kill Blood Elf Arcanists in the same camp for the wand
+
+step
+  zone map 1447
+  turnin 91497 npc 247449
 
 step
   when level<57
@@ -1270,6 +1335,10 @@ step
 
 step
   zone map 1447
+  turnin 86746 npc 235903
+
+step
+  zone map 1447
   goto 45,37 r 20 map 1447 -- Find the Shattered Strand here
 
 step
@@ -1285,6 +1354,10 @@ step
   collect 10541 quest 3517.4
 
 step
+  zone map 1447
+  collect 246684 quest 91568.1 @46,54 map 1447 -- On the Shattered Strand, kill Makrinni Burrowers and dig the Loose S…
+
+step
   when level<57
   zone map 1447
   collect 13815 quest 5534.1 -- Kill naga to finish collecting the *rune*
@@ -1292,6 +1365,14 @@ step
 step
   zone map 1447
   goto 46,39 r 20 map 1447 -- From the Shattered Strand find the ramp up to the high ground here
+
+step
+  zone map 1447
+  turnin 91568 npc 247473
+
+step
+  zone map 1447
+  turnin 91569 npc 247473
 
 step
   when level<60
@@ -1434,7 +1515,8 @@ step
   goto 34.8,83.9 r 20 map 1427 -- Go south into Blackrock Mountain and follow the chains down to the q…
 
 step
-  complete 3906 -- Kill Overmaster Pyron in the quarry, outside the dungeon door
+  zone map 1427
+  kill 9026 quest 3906.1 -- Kill Overmaster Pyron in the quarry, outside the dungeon door
 
 step
   zone map 1428
@@ -1711,6 +1793,14 @@ step
 
 step
   zone map 1448
+  accept 86577 npc 10920
+
+step
+  zone map 1448
+  accept 86612 object 661778
+
+step
+  zone map 1448
   collect 11173 quest 4084.2 @49,27 map 1448 -- Kill Irontree Stompers around the green pools north of the crater fo…
 
 step
@@ -1719,11 +1809,24 @@ step
 
 step
   zone map 1448
+  collect 277958 quest 86577.1 @57,19 map 1448 -- The same bears and wolves give the organs
+  collect 277959 quest 86577.2 @57,19 map 1448
+
+step
+  zone map 1448
   turnin 4084 npc 9116
 
 step
   zone map 1448
+  turnin 86577 npc 10920
+
+step
+  zone map 1448
   accept 4005 npc 9116
+
+step
+  zone map 1448
+  turnin 86612 npc 9996
 
 step
   fly "Gadgetzan"
@@ -1899,23 +2002,7 @@ step
 
 step
   zone map 1423
-  accept 5212 npc 11035
-
-step
-  zone map 1423
-  accept 5214 npc 11033
-
-step
-  zone map 1423
-  accept 5243 npc 11036
-
-step
-  zone map 1423
-  accept 5251 npc 11039
-
-step
-  zone map 1423
-  turnin 5542 npc 1855
+  turnin 5542 npc 1855 -- Dungeon tab: the Stratholme quests and their prerequisites from here are in its tab
 
 step
   zone map 1423
@@ -2026,10 +2113,6 @@ step
 step
   zone map 1422
   turnin 5846 npc 11936
-
-step
-  zone map 1422
-  accept 5848 npc 11936
 
 step
   level 59 -- [Heads-up] Hearth to Undercity soon — keep your Hearthstone

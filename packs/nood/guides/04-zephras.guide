@@ -142,7 +142,7 @@ step
   turnin 93552 npc 251363
 
 step
-  when onquest 94414
+  when complete 94414
   label q94414
   zone map 2521
   turnin 94414 npc 257554
@@ -153,7 +153,7 @@ step
   turnin 92598 npc 251487
 
 step
-  when onquest 92474
+  when complete 92474
   label q92474
   zone map 2521
   turnin 92474 npc 251361
@@ -807,7 +807,7 @@ step
 
 step
   zone map 2521
-  complete 93165 @63.7,37.3 map 2521 -- Same Al'Aketh
+  collect 258771 quest 93165.1 @63.7,37.3 map 2521 -- Same Al'Aketh
 
 step
   zone map 2521
@@ -1011,7 +1011,7 @@ step
 
 step
   zone map 2521
-  collect 255658 quest 93740.1 @64,65 map 2521 -- Kill the Al'Aketh cultists north of Valanaar
+  complete 93740 @64,65 map 2521 -- Kill the Al'Aketh cultists north of Valanaar
 
 step
   only Druid

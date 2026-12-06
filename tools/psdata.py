@@ -29,7 +29,8 @@ def _decode(payload):
             t = f[1:]
             vals.append(_unhex(t) if '%' in t else t)
         elif f.startswith('{'):
-            vals.append([float(e) if '.' in e else int(e) for e in f[1:].split(',') if e != ''])
+            # an empty entry is a nil (the quest tables leave an objective's count out: "{2,277128,,2,275716,1}")
+            vals.append([None if e == '' else float(e) if '.' in e else int(e) for e in f[1:].split(',')])
         elif f == '':
             vals.append(None)
         else:
@@ -89,7 +90,8 @@ class DB:
                 return []
             return v if isinstance(v, list) else [v]
         obj = lst(r[11])
-        objs = [(int(obj[k]), int(obj[k + 1]), int(obj[k + 2])) for k in range(0, len(obj) - 2, 3)]
+        obj = obj + [None] * (-len(obj) % 3)  # a trailing count left out
+        objs = [(int(obj[k]), int(obj[k + 1]), int(obj[k + 2] or 1)) for k in range(0, len(obj) - 2, 3) if obj[k] is not None and obj[k + 1] is not None]
         return dict(title=r[0], level=r[1], min=r[2], start=[int(x) for x in lst(r[6])], finish=[int(x) for x in lst(r[7])],
                     startItem=r[8], objs=objs, zone=r[12],
                     pre=[int(x) for x in lst(r[9])], preAll=[int(x) for x in lst(r[16])])
