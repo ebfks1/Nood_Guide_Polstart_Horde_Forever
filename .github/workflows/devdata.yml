@@ -41,6 +41,7 @@ jobs:
           cp addon/Polestar/Nav/TravelData.lua $A/Polestar/Nav/; cp addon/Polestar/Core/Levels.lua $A/Polestar/Core/
           for d in addon/Polestar_Guides*; do mkdir -p $A/$(basename $d); cp $d/Guides.lua $A/$(basename $d)/ 2>/dev/null || true; done
           mkdir -p $A/Polestar_koKR; cp addon/Polestar_koKR/Names.lua $A/Polestar_koKR/ || true
+          for p in nood nood-ko; do ~/polestar-tools/bin/forge guide lint "$GITHUB_WORKSPACE/packs/$p" --root . > $A/lint-$p.txt 2>&1 || true; tail -n 5 $A/lint-$p.txt; done
           du -sh $A; cd $A
           git init -q && git checkout -q -b devdata-tmp && git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "temporary reference data"

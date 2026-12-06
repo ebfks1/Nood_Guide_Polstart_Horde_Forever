@@ -460,7 +460,13 @@ step
   accept 3441 npc 8479
 
 step
-  when onquest 3441
+  when level<56
+  zone map 1427
+  turnin 3441 npc 8479
+
+step
+  when level>=56
+  when complete 3441
   zone map 1427
   turnin 3441 npc 8479
 
@@ -693,7 +699,13 @@ step
   accept 3453 npc 8479
 
 step
-  when onquest 3453
+  when level<56
+  zone map 1427
+  turnin 3453 npc 8479
+
+step
+  when level>=56
+  when complete 3453
   zone map 1427
   turnin 3453 npc 8479
 
@@ -864,6 +876,14 @@ step
   accept 4290 npc 9619
 
 step
+  zone map 1449
+  accept 87492 npc 9619
+
+step
+  zone map 1449
+  collect 280417 quest 87492.1 @66.2,75.1 map 1449 -- Just west of Torwa, click the Damaged Blue Crystal
+
+step
   when level<59
   zone map 1449
   accept 4289 npc 9619
@@ -895,6 +915,10 @@ step
   when complete 4290
   zone map 1449
   turnin 4290 npc 9619
+
+step
+  zone map 1449
+  turnin 87492 npc 9619
 
 step
   when level<60
@@ -1010,7 +1034,7 @@ step
 step
   when level<57
   zone map 1449
-  complete 4285 @56,12 map 1449 -- Click the northern pylon
+  interact 164955 quest 4285.1 @56,12 map 1449 -- Click the northern pylon
 
 step
   when level<59
@@ -1037,7 +1061,7 @@ step
 step
   when level<57
   zone map 1449
-  complete 4287 @76,48 map 1449 -- Click the eastern pylon
+  interact 164957 quest 4287.1 @76,48 map 1449 -- Click the eastern pylon
 
 step
   when level<59
@@ -1082,7 +1106,7 @@ step
 step
   when level<57
   zone map 1449
-  complete 4288 @23,57 map 1449 -- Click the western pylon
+  interact 164956 quest 4288.1 @23,57 map 1449 -- Click the western pylon
 
 step
   when level<56
@@ -1126,17 +1150,35 @@ step
   turnin 3881 npc 9270
 
 step
-  when onquest 4288
+  when level<57
   zone map 1449
   turnin 4288 npc 9117
 
 step
-  when onquest 4287
+  when level>=57
+  when complete 4288
+  zone map 1449
+  turnin 4288 npc 9117
+
+step
+  when level<57
   zone map 1449
   turnin 4287 npc 9117
 
 step
-  when onquest 4285
+  when level>=57
+  when complete 4287
+  zone map 1449
+  turnin 4287 npc 9117
+
+step
+  when level<57
+  zone map 1449
+  turnin 4285 npc 9117
+
+step
+  when level>=57
+  when complete 4285
   zone map 1449
   turnin 4285 npc 9117
 
@@ -1434,7 +1476,8 @@ step
   goto 34.8,83.9 r 20 map 1427 -- Go south into Blackrock Mountain and follow the chains down to the q…
 
 step
-  complete 3906 -- Kill Overmaster Pyron in the quarry, outside the dungeon door
+  zone map 1427
+  kill 9026 quest 3906.1 -- Kill Overmaster Pyron in the quarry, outside the dungeon door
 
 step
   zone map 1428

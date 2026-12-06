@@ -1,10 +1,10 @@
 guide nood-ko/dungeon-10-the-drowned-city
 title 던전: 가라앉은 도시
-levels 35-40
+levels 38-40
 zone map 1456
 faction Horde
 folder Nood 가이드
-why 35레벨에 Nood 가이드가 새 탭으로 엽니다: 가라앉은 도시 선행 퀘스트, 던전 퀘스트 수락, 입구까지, 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
+why 38레벨에 Nood 가이드가 새 탭으로 엽니다: 가라앉은 도시 선행 퀘스트, 던전 퀘스트 수락, 입구까지, 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
 coords era
 # Written by tools/emit_guide.py from 07_30-40_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
@@ -63,7 +63,6 @@ step
   complete 95776 -- 브라인스케일 나가의 우두머리 바르타카를 처치하세요
 
 step
-  when onquest 95776
   zone map 1434
   turnin 95776 npc 2464
 

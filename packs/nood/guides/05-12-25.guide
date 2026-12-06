@@ -187,7 +187,7 @@ step
   turnin 848 npc 3390
 
 step
-  when onquest 870
+  when complete 870
   label q870
   zone map 1413
   turnin 870 npc 3448
@@ -371,10 +371,10 @@ step
 step
   along until q452
   zone map 1421
-  complete 452 @46.5,74.4 map 1421 -- Help Faerleia kill the Pyrewood council
+  kill 2060 quest 452.1 @46.5,74.4 map 1421 -- Help Faerleia kill the Pyrewood council
 
 step
-  when onquest 452
+  when complete 452
   label q452
   zone map 1421
   turnin 452 npc 2058
@@ -876,13 +876,27 @@ step
 
 step
   only Tauren,Skyborne
-  when onquest 4921
+  when level<24
+  zone map 1413
+  turnin 4921 npc 3432
+
+step
+  only Tauren,Skyborne
+  when level>=24
+  when complete 4921
   zone map 1413
   turnin 4921 npc 3432
 
 step
   only Undead,Orc,Troll
-  when onquest 4921
+  when level<24
+  zone map 1413
+  turnin 4921 npc 3432
+
+step
+  only Undead,Orc,Troll
+  when level>=24
+  when complete 4921
   zone map 1413
   turnin 4921 npc 3432
 

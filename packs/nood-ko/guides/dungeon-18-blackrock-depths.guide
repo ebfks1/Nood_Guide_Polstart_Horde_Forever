@@ -21,7 +21,8 @@ step
   accept 4081 object 164867
 
 step
-  complete 3906 -- 던전 문 밖 채석장의 감독관 파이론을 처치하세요
+  zone map 1427
+  kill 9026 quest 3906.1 -- 던전 문 밖 채석장의 감독관 파이론을 처치하세요
 
 step
   zone map 1428

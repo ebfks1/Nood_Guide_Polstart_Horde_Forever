@@ -17,10 +17,6 @@ step
 
 step
   zone map 1456
-  accept 1102 npc 4451
-
-step
-  zone map 1456
   accept 1131 npc 3441
 
 step
@@ -149,7 +145,8 @@ step
   kill 4104 quest 98070.3 @26.8,54.5 map 1441
 
 step
-  complete 98069 -- 같은 곳에서 도둑맞은 보급품 8개를 모으세요
+  zone map 1441
+  collect 279383 quest 98069.1 -- 같은 곳에서 도둑맞은 보급품 8개를 모으세요
 
 step
   zone map 1441
@@ -169,7 +166,13 @@ step
   complete 4770 -- 단순한 호위 퀘스트입니다
 
 step
-  when onquest 4770
+  when level<33
+  zone map 1441
+  turnin 4770 npc 10428
+
+step
+  when level>=33
+  when complete 4770
   zone map 1441
   turnin 4770 npc 10428
 
@@ -221,18 +224,13 @@ step
   turnin 1131 npc 3441
 
 step
-  only Orc,Troll,Tauren
-  zone map 1456
-  accept 1049 npc 3978
-
-step
   when onquest 98823
   label q98823
   zone map 1412
   turnin 98823 npc 259118
 
 step
-  fly "Ratchet" -- 비행 지점이 없으면 달려가세요
+  fly "Ratchet" -- ◆ 여기서 받는 붉은십자군 수도원 (묘지·도서관 함께) 퀘스트·선행은 던전 탭에서 안내합니다
 
 step
   label q1221
@@ -252,20 +250,8 @@ step
   fly "Undercity"
 
 step
-  zone map 1458
-  accept 6521 npc 2425
-
-step
-  zone map 1458
-  accept 1113 npc 2055
-
-step
-  zone map 1458
-  accept 96988 npc 11044
-
-step
   zone map 1420
-  goto 82.6,33.8 r 20 map 1420 -- 붉은십자군 수도원으로 가서 도서관 날개로 들어가세요
+  goto 82.6,33.8 r 20 map 1420 -- ◆ 여기서 받는 가시덩굴 구릉, 붉은십자군 수도원 (무기고·대성당 함께), 달라란 퀘스트·선행은 던전 탭에서 안내합니다
 
 step
   fly "Tarren Mill" -- 비행 지점이 없으면 달려가세요
@@ -294,14 +280,6 @@ step
   when level<38
   zone map 1424
   accept 533 npc 2229
-
-step
-  zone map 1424
-  accept 93680 npc 2410
-
-step
-  zone map 1424
-  accept 544 npc 2410
 
 step
   zone map 1424
@@ -344,7 +322,7 @@ step
 
 step
   zone map 1416
-  goto 57.6,69.4 r 20 map 1416 -- 알터랙 산맥으로 진입하세요
+  goto 57.6,69.4 r 20 map 1416 -- [알림] 곧 귀환석으로 타렌 밀농장 — 귀환석 아껴 두기 · 알터랙 산맥으로 진입하세요
 
 step
   when level<38
@@ -355,14 +333,6 @@ step
   when level<37
   zone map 1416
   interact 1770 quest 553.3 @38,66 map 1416 -- 동굴 안에서 불꽃의 힘을 불어넣으세요
-
-step
-  zone map 1416
-  complete 93680 @16.4,89.3 map 1416 -- 알터랙 산맥 남서쪽 교도관의 사물함에서 때 묻은 열쇠
-
-step
-  zone map 1416
-  complete 544 @21,84 map 1416 -- [알림] 곧 귀환석으로 타렌 밀농장 — 귀환석 아껴 두기 · 바로 북쪽 달라란 수용소: 언데드 배반자 4명에게서 혈석 4개
 
 step
   when level<36
@@ -393,27 +363,6 @@ step
   when complete 556
   zone map 1424
   turnin 556 npc 2437
-
-step
-  zone map 1424
-  turnin 93680 npc 2410
-
-step
-  zone map 1424
-  turnin 544 npc 2410
-
-step
-  zone map 1424
-  accept 545 npc 2410
-
-step
-  zone map 1416
-  kill 2358 quest 545.1 @22.4,56.6 map 1416 -- 달라란 성벽 동쪽으로 가서 달라란 소환사 6명과 노예 바위 정령 8마리를 처치하세요
-  kill 2359 quest 545.2 @22.4,56.6 map 1416
-
-step
-  zone map 1424
-  turnin 545 npc 2410
 
 step
   label q96987
@@ -496,6 +445,14 @@ step
   accept 672 npc 2706
 
 step
+  zone map 1417
+  accept 97539 npc 12920
+
+step
+  zone map 1417
+  collect 278225 quest 97539.1 @66.4,50.8 map 1417 -- 남쪽으로 가며 평원타란툴라를 잡아 외과용 거미줄을 모으세요
+
+step
   when level<42
   zone map 1417
   complete 677 @67,63.4 map 1417 -- 트롤들을 처치해 완수하세요
@@ -504,6 +461,10 @@ step
   when level<41
   zone map 1417
   collect 4512 quest 672.1 -- 해머폴로 돌아가며 랩터를 처치해 눈 획득을 완수하세요
+
+step
+  zone map 1417
+  turnin 97539 npc 12920
 
 step
   when level<42
@@ -598,6 +559,40 @@ step
 
 step
   zone map 1434
+  goto 27,77 r 20 map 1434 -- 남쪽 해안 길을 따라 무법항까지 달려가세요
+
+step
+  zone map 1434
+  getfp "Booty Bay"
+
+step
+  zone map 1434
+  accept 575 npc 2495
+
+step
+  when level<45
+  zone map 1434
+  accept 605 npc 2498
+
+step
+  when level<46
+  zone map 1434
+  accept 189 npc 737
+
+step
+  when level<40
+  zone map 1434
+  accept 213 npc 737
+
+step
+  zone map 1434
+  accept 201 npc 773
+
+step
+  fly "Grom'gol"
+
+step
+  zone map 1434
   goto 35.6,10.8 r 20 map 1434 -- 북쪽 네싱워리 원정대로 이동하세요
 
 step
@@ -619,6 +614,14 @@ step
 step
   zone map 1434
   accept 194 npc 715
+
+step
+  zone map 1434
+  complete 201 @35.6,10.6 map 1434 -- 네싱워리 야영지 천막 사이를 둘러보세요
+
+step
+  zone map 1434
+  complete 575 @36.6,13.6 map 1434 -- 야영지 아래 강가의 민물 악어를 새끼 호랑이와 함께 잡아 가죽을 모으세요
 
 step
   zone map 1434
@@ -649,7 +652,12 @@ step
 step
   when level<41
   zone map 1434
-  kill 682 quest 186.1 @31,14.4 map 1434 -- 가시덤불 호랑이를 처치해 완수하세요
+  kill 682 quest 186.1 @45,15 map 1434 -- 가시덤불 호랑이를 처치해 완수하세요
+
+step
+  when level<40
+  zone map 1434
+  collect 4106 quest 213.1 @46.3,21.4 map 1434 -- 나즈페리티 호수 동쪽 야영지의 투자개발회사 지질학자에게서 굴러다니는 수정을 모으세요
 
 step
   when level<44
@@ -658,7 +666,40 @@ step
 
 step
   zone map 1434
+  accept 97328 object 661516
+
+step
+  when level<45
+  zone map 1434
+  collect 3918 quest 605.1 @24,16 map 1434 -- 바위 위 수정가시 바실리스크를 처치하세요
+
+step
+  zone map 1434
   kill 685 quest 194.1 @27.6,17.4 map 1434 -- 가시덤불랩터들을 처치하세요
+
+step
+  zone map 1434
+  accept 97329 npc 268992
+
+step
+  zone map 1434
+  collect 277953 quest 97328.1 @24.3,12.2 map 1434 -- 지믹스 옆 남쪽 폐허의 도난당한 화물을 주우세요
+
+step
+  zone map 1434
+  collect 277957 quest 97329.1 -- 붉은머리부족 정찰병·사냥꾼·신비술사가 원시 열쇠를 떨어뜨립니다
+
+step
+  zone map 1434
+  turnin 97329 npc 268992
+
+step
+  zone map 1434
+  accept 97331 npc 268992
+
+step
+  zone map 1434
+  complete 97331 @26.8,11.4 map 1434 -- 지믹스를 폐허 밖까지 호위하세요
 
 step
   zone map 1434
@@ -672,6 +713,11 @@ step
   when level<46
   zone map 1434
   collect 3915 quest 596.1 @29.8,21.4 map 1434 -- 붉은머리부족 트롤들을 처치해 완수하세요
+
+step
+  when level<46
+  zone map 1434
+  collect 1519 quest 189.1 @29.8,21.4 map 1434 -- 붉은머리부족 트롤을 잡아 귀를 모으세요
 
 step
   when level<50
@@ -793,8 +839,67 @@ step
   accept 582 npc 2497
 
 step
+  fly "Booty Bay"
+
+step
   zone map 1434
-  goto 32.4,29.2 r 20 map 1434 -- 그롬골 비행선 탑에서 오그리마행 비행선을 타세요
+  turnin 575 npc 2495
+
+step
+  zone map 1434
+  accept 577 npc 2495
+
+step
+  when level<45
+  zone map 1434
+  turnin 605 npc 2498
+
+step
+  when level>=45
+  when complete 605
+  zone map 1434
+  turnin 605 npc 2498
+
+step
+  when level<46
+  zone map 1434
+  turnin 189 npc 737
+
+step
+  when level>=46
+  when complete 189
+  zone map 1434
+  turnin 189 npc 737
+
+step
+  when level<40
+  zone map 1434
+  turnin 213 npc 737
+
+step
+  when level>=40
+  when complete 213
+  zone map 1434
+  turnin 213 npc 737
+
+step
+  zone map 1434
+  turnin 201 npc 773
+
+step
+  zone map 1434
+  turnin 97328 npc 4631
+
+step
+  zone map 1434
+  turnin 97331 npc 4631
+
+step
+  zone map 1434
+  goto 25.9,73.1 r 20 map 1434 -- 무법항 부두에서 톱니항행 배를 타세요
+
+step
+  fly "Orgrimmar"
 
 step
   zone map 1454
@@ -1190,32 +1295,6 @@ step
   goto 50.8,13.6 r 20 map 1411 -- 오그리마 북문 밖 비행선 탑에서 그롬골행 비행선을 타세요
 
 step
-  zone map 1434
-  goto 27,77 r 20 map 1434 -- 남쪽 해안 길을 따라 무법항까지 달려가세요
-
-step
-  zone map 1434
-  getfp "Booty Bay"
-
-step
-  when level<45
-  zone map 1434
-  accept 605 npc 2498
-
-step
-  when level<46
-  zone map 1434
-  accept 189 npc 737
-
-step
-  when level<40
-  zone map 1434
-  accept 213 npc 737
-
-step
-  fly "Grom'gol"
-
-step
   when level<45
   zone map 1434
   accept 570 npc 2465
@@ -1224,10 +1303,6 @@ step
   when level<41
   zone map 1434
   accept 638 npc 2497
-
-step
-  zone map 1434
-  accept 95748 npc 2519
 
 step
   when level<44
@@ -1241,23 +1316,13 @@ step
   collect 3839 quest 570.2
 
 step
-  when level<45
   zone map 1434
-  collect 3918 quest 605.1 @24,16 map 1434 -- 바실리스크들을 처치해 완수하세요
-
-step
-  when level<46
-  zone map 1434
-  collect 1519 quest 189.1 @29.8,21.4 map 1434 -- 붉은머리부족 트롤들을 처치해 귀 획득을 완수하세요
+  collect 4104 quest 577.1 @39.9,28.4 map 1434 -- ◆ 여기서 받는 가라앉은 도시 퀘스트·선행은 던전 탭에서 안내합니다
 
 step
   when level<50
   zone map 1434
   complete 582 @21.4,11.4 map 1434 -- 트롤들을 처치해 완수하세요
-
-step
-  zone map 1434
-  collect 2007 quest 95748.1 @23,12 map 1434 -- 줄쿤다 폐허에서 "구루바시의 몰락" 책을 클릭하세요
 
 step
   when level<41
@@ -1290,11 +1355,6 @@ step
   when level<44
   zone map 1434
   accept 193 npc 718
-
-step
-  when level<40
-  zone map 1434
-  collect 4106 quest 213.1 @42,18 map 1434 -- 북쪽의 투자개발회사 몹들을 처치해 완수하세요
 
 step
   when level<40
@@ -1345,75 +1405,23 @@ step
   accept 572 npc 2465
 
 step
-  zone map 1434
-  turnin 95748 npc 2519
-
-step
-  zone map 1434
-  accept 95770 npc 2519
-
-step
-  zone map 1434
-  accept 95773 npc 2464
-
-step
-  zone map 1434
-  complete 95770 @21.4,27.9 map 1434 -- 썩은내 산호초 서쪽으로 헤엄쳐 바닷속 동굴을 찾으세요
-
-step
-  zone map 1434
-  collect 270305 quest 95773.1 @23.1,30.6 map 1434 -- 동굴 주변 브라인스케일 척후병을 잡아 삼지창 10개를 모으세요
-
-step
-  zone map 1434
-  turnin 95770 npc 2519
-
-step
-  zone map 1434
-  turnin 95773 npc 2464
-
-step
   label q95775
   fly "Booty Bay"
 
 step
-  when level<45
   label q95776
   zone map 1434
-  turnin 605 npc 2498
+  turnin 577 npc 2495
 
 step
-  when level>=45
-  when complete 605
+  along
   zone map 1434
-  turnin 605 npc 2498
+  accept 97332 npc 4631 optional -- 부두의 부두관리인 로즈길에게 퀘스트 수락
 
 step
   when level<45
   zone map 1434
   accept 600 npc 2498
-
-step
-  when level<46
-  zone map 1434
-  turnin 189 npc 737
-
-step
-  when level>=46
-  when complete 189
-  zone map 1434
-  turnin 189 npc 737
-
-step
-  when level<40
-  zone map 1434
-  turnin 213 npc 737
-
-step
-  when level>=40
-  when complete 213
-  zone map 1434
-  turnin 213 npc 737
 
 step
   when level<46
@@ -1477,30 +1485,18 @@ step
   hearth "Orgrimmar"
 
 step
-  zone map 1454
-  accept 2283 npc 6986
-
-step
   zone map 1411
-  goto 50.8,13.6 r 20 map 1411 -- 오그리마 북문 밖 비행선 탑에서 언더시티행 비행선을 타세요
+  goto 50.8,13.6 r 20 map 1411 -- ◆ 여기서 받는 울다만 퀘스트·선행은 던전 탭에서 안내합니다
 
 step
   zone map 1458
   sethome "Undercity"
 
 step
-  level 38
-
-step
-  zone map 1458
-  accept 3341 npc 2308 -- [알림] 곧 귀환석으로 언더시티 — 귀환석 아껴 두기
+  level 38 -- [알림] 곧 귀환석으로 언더시티 — 귀환석 아껴 두기
 
 step
   hearth "Undercity"
-
-step
-  zone map 1458
-  accept 2342 npc 5651
 
 step
   zone map 1420

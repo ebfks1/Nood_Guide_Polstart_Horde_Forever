@@ -25,7 +25,7 @@ step
 
 step
   zone map 1416
-  complete 93680 @16.4,89.3 map 1416 -- Loot the Grimy Key from the Jailor's Locker in southwestern Alterac…
+  collect 279469 quest 93680.1 @16.4,89.3 map 1416 -- Loot the Grimy Key from the Jailor's Locker in southwestern Alterac…
 
 step
   zone map 1416

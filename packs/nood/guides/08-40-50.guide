@@ -80,7 +80,13 @@ step
   complete 665 -- Complete the escort quest
 
 step
-  when onquest 665
+  when level<44
+  zone map 1417
+  turnin 665 npc 2774
+
+step
+  when level>=44
+  when complete 665
   zone map 1417
   turnin 665 npc 2774
 
@@ -1036,37 +1042,48 @@ step
 step
   when onquest 94973
   label q94973
-  turnin 94973
+  zone map 2548
+  turnin 94973 npc 256657
 
 step
   along until q94974
-  accept 94974 optional -- Then accept from Kreza Darkthorn
+  accept 94974 npc 256657 optional -- Then accept from Kreza Darkthorn
 
 step
-  when onquest 94974
+  when complete 94974
   label q94974
-  turnin 94974
+  zone map 2548
+  turnin 94974 npc 256657
 
 step
+  along until q94968
+  accept 94968 npc 256418 optional -- Kill Overlord Mugg; if you loot the Eye of Mugg, accept
+
+step
+  when complete 94968
   label q94968
+  zone map 2548
+  turnin 94968 npc 256418
+
+step
+  label q95056
   fly "Kargath"
 
 step
   when level<47
-  label q95056
+  label q94972
   zone map 1418
   collect 4640 quest 782.1 @12.6,75.5 map 1418 -- *Find* and kill Boss Tho'grun
 
 step
   when level<47
-  label q94972
+  label q94975
   zone map 1418
   turnin 782 npc 1068
 
 step
   when level>=47
   when complete 782
-  label q94975
   zone map 1418
   turnin 782 npc 1068
 
@@ -1151,6 +1168,31 @@ step
   accept 2846 npc 6546
 
 step
+  zone map 1445
+  accept 98205 npc 270723
+
+step
+  zone map 1445
+  accept 98215 npc 270723
+
+step
+  zone map 1445
+  accept 98231 npc 270727
+
+step
+  zone map 1445
+  kill 4323 quest 98205.1 @45.4,76.3 map 1445 -- In the Wyrmbog, kill Searing Hatchlings and Whelps
+  kill 4324 quest 98205.2 @45.4,76.3 map 1445
+
+step
+  zone map 1445
+  collect 279934 quest 98215.1 @44,78.2 map 1445 -- Pick up the shed dragon scales on the ground
+
+step
+  zone map 1445
+  collect 280092 quest 98231.1 @46.2,80.2 map 1445 -- Pick the Wyrmtail plants around the bog
+
+step
   when level<47
   zone map 1445
   complete 1168 @46.4,66.4 map 1445 -- Kill the dragons to complete
@@ -1170,6 +1212,18 @@ step
   when level<47
   zone map 1445
   collect 5835 quest 1166.2 @38.7,65.5 map 1445 -- Get the grog
+
+step
+  zone map 1445
+  turnin 98205 npc 270723
+
+step
+  zone map 1445
+  turnin 98215 npc 270723
+
+step
+  zone map 1445
+  turnin 98231 npc 270727
 
 step
   when level<47

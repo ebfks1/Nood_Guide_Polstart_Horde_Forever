@@ -277,9 +277,11 @@ def hearth_notices(g):
 
 
 # Forever's new zones, offered like a dungeon at their level: Polestar's own guide (written from players' recordings)
-# opens in a new tab. Levels: the Horde guide's range (Riverglades 41-43, Shen'dralas 46-47, Mount Hyjal 56-58).
+# opens in a new tab. Levels: the Horde guide's range (Riverglades 42-44, Shen'dralas 46-47, Mount Hyjal 56-58).
+# Riverglades (12-06): offered at 42, when the leveling guide leaves Stranglethorn for Stonard (its way in, about 42.5),
+# no longer at 41 in the middle of the Stranglethorn quests; Polestar's Horde route has it at 41.5-43.6, Krol'dok (43) after it.
 ZONE_TABS = [
-    ('zone-riverglades', 'Riverglades', '강물터', 41, 43, 'forever/horde/40-50/01b-riverglades'),
+    ('zone-riverglades', 'Riverglades', '강물터', 42, 44, 'forever/horde/40-50/01b-riverglades'),
     ('zone-shendralas', "Shen'dralas", '셴드랄라스', 46, 47, 'forever/40-50/shendralas'),
     ('zone-mount-hyjal', 'Mount Hyjal', '하이잘 산', 56, 58, 'forever/50-60/mount-hyjal'),
 ]
@@ -398,6 +400,7 @@ def main():
         import dungeon_tabs, types
         log = []
         dungeon_tabs.finish(guides, log)
+        dungeon_tabs.strip(guides, log)
         print('\n'.join(log))
         for d in dungeon_tabs.DUNGEONS:
             dg = types.SimpleNamespace(

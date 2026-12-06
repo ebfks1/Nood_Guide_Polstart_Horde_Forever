@@ -1,10 +1,10 @@
 guide nood-ko/dungeon-14-uldaman
 title 던전: 울다만
-levels 42-43
+levels 43-44
 zone map 1458
 faction Horde
 folder Nood 가이드
-why 42레벨에 Nood 가이드가 새 탭으로 엽니다: 울다만 선행 퀘스트, 던전 퀘스트 수락, 입구까지, 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
+why 43레벨에 Nood 가이드가 새 탭으로 엽니다: 울다만 선행 퀘스트, 던전 퀘스트 수락, 입구까지, 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
 coords era
 # Written by tools/emit_guide.py from 08_40-50_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 

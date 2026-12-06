@@ -1,16 +1,193 @@
 guide nood/dungeon-13-krol-dok-stronghold
 title Dungeon: Krol'dok Stronghold
-levels 40-45
+levels 43-45
 zone map 1458
 faction Horde
 folder Nood Guide
-why Opened by Nood Guide in its own tab at level 40: the quests before Krol'dok Stronghold, picking up its quests, the way in, the run and the hand-ins. Your leveling guide goes on in its own tab.
+why Opened by Nood Guide in its own tab at level 43: the quests before Krol'dok Stronghold, picking up its quests, the way in, the run and the hand-ins. Your leveling guide goes on in its own tab.
 coords era
 # Written by tools/emit_guide.py from 08_40-50_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
 step
-  accept 94975 optional -- * Get the dungeon quests inside: A Token of Vengeance Tome of Twilig…
-  accept 94972 optional
+  accept 93786 npc 256418
+
+step
+  complete 93786
+
+step
+  turnin 93786 npc 256418
+
+step
+  accept 93787 npc 256418
+
+step
+  complete 93787
+
+step
+  turnin 93787 npc 256418
+
+step
+  accept 94483 npc 256418
+
+step
+  complete 94483
+
+step
+  turnin 94483 npc 256418
+
+step
+  accept 94672 npc 256710
+
+step
+  complete 94672
+
+step
+  turnin 94672 npc 256710
+
+step
+  accept 94680 npc 256710
+
+step
+  complete 94680
+
+step
+  turnin 94680 npc 256710
+
+step
+  accept 94727 npc 256710
+
+step
+  complete 94727
+
+step
+  turnin 94727 npc 260931
+
+step
+  accept 95417 npc 260931
+
+step
+  turnin 95417 npc 261208
+
+step
+  accept 95601 npc 261208
+
+step
+  complete 95601
+
+step
+  turnin 95601 npc 260931
+
+step
+  accept 95602 npc 260931
+
+step
+  complete 95602
+
+step
+  turnin 95602 npc 260931
+
+step
+  accept 95427 npc 260931
+
+step
+  complete 95427
+
+step
+  turnin 95427 npc 260931
+
+step
+  accept 95418 npc 260931
+
+step
+  turnin 95418 npc 256710
+
+step
+  accept 95420 npc 256710
+
+step
+  turnin 95420 npc 255829
+
+step
+  accept 95424 npc 255829
+
+step
+  complete 95424
+
+step
+  turnin 95424 npc 255829
+
+step
+  accept 95425 npc 255829
+
+step
+  complete 95425
+
+step
+  turnin 95425 npc 255829
+
+step
+  accept 95428 npc 255829
+
+step
+  turnin 95428 npc 256418
+
+step
+  accept 94744 npc 256418
+
+step
+  turnin 94744 npc 258570
+
+step
+  accept 94745 npc 258570
+
+step
+  complete 94745
+
+step
+  turnin 94745 npc 258570
+
+step
+  accept 94748 npc 258570
+
+step
+  complete 94748
+
+step
+  turnin 94748 npc 258570
+
+step
+  accept 94768 npc 258570
+
+step
+  complete 94768
+
+step
+  turnin 94768 npc 258570
+
+step
+  accept 95278 npc 258570
+
+step
+  turnin 95278 npc 256418
+
+step
+  accept 95431 npc 258570
+
+step
+  turnin 95431 npc 260993
+
+step
+  accept 95432 npc 260993
+
+step
+  complete 95432
+
+step
+  turnin 95432 npc 260993
+
+step
+  accept 94975 npc 258570 optional -- * Get the dungeon quests inside: A Token of Vengeance Tome of Twilig…
+  accept 94972 npc 256710 optional
   accept 95056 "Krol'dok No More!" lvl 42
 
 step
@@ -21,20 +198,13 @@ step
   complete 95056 "Krol'dok No More!" -- Complete the dungeon quest
 
 step
-  accept 94968 optional -- Kill Overlord Mugg; if you loot the Eye of Mugg, accept
+  zone map 2548
+  turnin 94975 npc 258570
 
 step
-  when onquest 94975
-  turnin 94975
-
-step
-  when onquest 94972
-  turnin 94972
+  zone map 2548
+  turnin 94972 npc 256710
 
 step
   when onquest 95056
   turnin 95056 "Krol'dok No More!"
-
-step
-  when onquest 94968
-  turnin 94968

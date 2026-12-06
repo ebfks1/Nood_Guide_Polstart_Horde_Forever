@@ -25,7 +25,7 @@ step
 
 step
   zone map 1416
-  complete 93680 @16.4,89.3 map 1416 -- 알터랙 산맥 남서쪽 교도관의 사물함에서 때 묻은 열쇠
+  collect 279469 quest 93680.1 @16.4,89.3 map 1416 -- 알터랙 산맥 남서쪽 교도관의 사물함에서 때 묻은 열쇠
 
 step
   zone map 1416

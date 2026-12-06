@@ -13,6 +13,8 @@ step
 
 step
   complete 1149
+
+step
   turnin 1149 npc 2986
 
 step
@@ -52,6 +54,9 @@ step
 
 step
   accept 6627 npc 4489
+
+step
+  complete 6627
 
 step
   turnin 6627 npc 4489
