@@ -8,7 +8,7 @@ on:
     paths: ['.github/workflows/devdata.yml']
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   data:
@@ -30,20 +30,16 @@ jobs:
         with:
           path: ~/polestar-tools
           key: polestar-tools-${{ steps.ref.outputs.sha }}-v4
-      - name: Pack the addon data
+      - name: Push the addon data to a temporary branch
         run: |
           test "${{ steps.cache.outputs.cache-hit }}" = "true" || { echo "no cache"; exit 1; }
           cd ~/polestar-tools/polestar
-          find . \( -name 'Quests.lua' -o -name 'Npcs.lua' -o -name 'TravelData.lua' -o -name 'Levels.lua' \) -not -path '*/node_modules/*' | head -40
           Q=$(dirname "$(find . -path '*Polestar_QuestDB/Quests.lua' -not -path './tests/*' | head -n1)")
-          echo "questdb: $Q"
-          mkdir -p $RUNNER_TEMP/a/Polestar
-          cp -r "$Q" $RUNNER_TEMP/a/Polestar_QuestDB
-          cp -r addon/Polestar/Nav addon/Polestar/Core $RUNNER_TEMP/a/Polestar/
-          for d in addon/Polestar_Guides*; do cp -r "$d" $RUNNER_TEMP/a/; done
-          cd $RUNNER_TEMP/a && tar czf $RUNNER_TEMP/addon-data.tgz . && ls -la $RUNNER_TEMP/addon-data.tgz
-      - uses: actions/upload-artifact@v4
-        with:
-          name: addon-data
-          path: ${{ runner.temp }}/addon-data.tgz
-          retention-days: 3
+          A=$RUNNER_TEMP/a; mkdir -p $A/Polestar_QuestDB $A/Polestar/Nav $A/Polestar/Core
+          cp $Q/Quests.lua $Q/Npcs.lua $Q/Objects.lua $Q/Items.lua $A/Polestar_QuestDB/
+          cp addon/Polestar/Nav/TravelData.lua $A/Polestar/Nav/; cp addon/Polestar/Core/Levels.lua $A/Polestar/Core/
+          for d in addon/Polestar_Guides*; do mkdir -p $A/$(basename $d); cp $d/Guides.lua $A/$(basename $d)/ 2>/dev/null || true; done
+          du -sh $A; cd $A
+          git init -q && git checkout -q -b devdata-tmp && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "temporary reference data"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/devdata-tmp
