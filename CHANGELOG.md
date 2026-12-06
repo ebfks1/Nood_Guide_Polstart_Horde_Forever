@@ -5,12 +5,16 @@
 - 30-40 던전 탭: 달라란·가라앉은 도시 퀘스트와 선행 퀘스트는 던전 탭에서만 안내합니다. 레벨업 가이드는 "던전 탭에서 안내합니다" 한 줄만 보여 줍니다.
 - 던전·지역 카드 레벨: 가라앉은 도시 38, 크롤독 요새 43, 울다만 43, 강물터 42~44 (가시덤불 골짜기 도중이 아니라 스토나드 이후에 뜹니다).
 - 포에버 신규 퀘스트 추가: 아라시 고원 Silky Sutures(해머폴), 먼지진흙 소택지 고블린 마을 3종(용의 늪 새끼용·비늘·용꼬리, 각 3,750 경험치), 운고로 Uncanny Crystal(토르와, 5,650 경험치).
+- 40-60 던전 탭: 줄파락(가젯잔)·스트라솔름(동부 역병지대) 퀘스트 수락은 던전 탭에서 안내합니다. 탭 카드가 뜨기 전에 지나가는 곳(황야의 땅 울다만 퀘, 오그리마 마라우돈 퀘, 먼지진흙 소택지 티아라, 타나리스·동부 내륙 아탈학카르 신전 퀘, 검은바위 나락 2차 퀘)은 되돌아오지 않게 레벨업 가이드에 그대로 둡니다.
+- 포에버 신규 퀘스트 추가 (40-60 동선 위): 잊혀진 땅 Carved Centaur Totems(칸 데즈헤파와 함께), 아즈샤라 Long Walks on the Beach·Blue Gold·Seals of the Sin'dorei·The Legashi Threat, 악령의 숲 A Sampling of Putrescence(은빛 심장과 같은 곰·늑대)·Stag Lord's Bauble.
 - Polestar 최신 데이터로 다시 만들었습니다 (목표 표시가 일부 더 자세해짐).
 
 - 30-40 Stranglethorn (Horde): the Booty Bay quests are taken right after Grom'gol and worked with the Nesingwary hunts; Forever's Zimmix chain too; one Booty Bay turn-in run, then the boat to Ratchet. No second Booty Bay round trip.
 - 30-40 dungeon tabs: the Dalaran and Drowned City quests and their prerequisites are only in their tabs; the leveling guide says so in one line.
 - Card levels: Drowned City 38, Krol'dok 43, Uldaman 43, Riverglades 42-44.
 - New Forever quests: Silky Sutures (Arathi), the Mudsprocket three (Dustwallow), Uncanny Crystal (Un'Goro).
+- 40-60 dungeon tabs: Zul'Farrak and Stratholme pick-ups are in their tabs; the ones the route passes before a tab's card stay in the leveling guide.
+- More Forever quests: Carved Centaur Totems (Desolace), four in Azshara, two in Felwood.
 - Rebuilt on Polestar's latest data.
 
 ## 1.0.15
