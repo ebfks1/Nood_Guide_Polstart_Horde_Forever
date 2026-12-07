@@ -97,6 +97,7 @@ step
   accept 1048 npc 2425
 
 step
+  complete 1160 -- Find the book "The Beginnings of the Undead Threat" on a shelf in th…
   kill 3974 quest 1048.4 -- Kill Houndmaster Loksey
 
 step
@@ -104,12 +105,8 @@ step
   complete 1049 -- Find the "Compendium of the Fallen" on a bookshelf in the hall befor…
 
 step
-  when onquest 1160
-  complete 1160 -- Find the book "The Beginnings of the Undead Threat" on a shelf in th…
-
-step
-  zone map 1424
-  turnin 1051 npc 3982
+  zone map 1458
+  turnin 1160 npc 4488
 
 step
   only Orc,Troll,Tauren
@@ -117,5 +114,5 @@ step
   turnin 1049 npc 3978
 
 step
-  when complete 1160
-  turnin 1160 npc 4488
+  zone map 1424
+  turnin 1051 npc 3982

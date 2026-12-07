@@ -97,6 +97,7 @@ step
   accept 1048 npc 2425
 
 step
+  complete 1160 -- 도서관 책장에서 "언데드 위협의 시작" 책을 찾으세요
   kill 3974 quest 1048.4 -- 사냥개조련사 록시를 처치하세요
 
 step
@@ -104,12 +105,8 @@ step
   complete 1049 -- 신비술사 도안 방 앞 복도 책장에서 "타락의 개요"를 찾으세요
 
 step
-  when onquest 1160
-  complete 1160 -- 붉은십자군 수도원 도서관 책장에서 퀘스트 책을 찾으세요
-
-step
-  zone map 1424
-  turnin 1051 npc 3982
+  zone map 1458
+  turnin 1160 npc 4488
 
 step
   only Orc,Troll,Tauren
@@ -117,5 +114,5 @@ step
   turnin 1049 npc 3978
 
 step
-  when complete 1160
-  turnin 1160 npc 4488
+  zone map 1424
+  turnin 1051 npc 3982

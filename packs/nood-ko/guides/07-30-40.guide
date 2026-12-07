@@ -254,6 +254,118 @@ step
   goto 82.6,33.8 r 20 map 1420 -- ◆ 여기서 받는 가시덩굴 구릉, 붉은십자군 수도원 (무기고·대성당 함께), 달라란 퀘스트·선행은 던전 탭에서 안내합니다
 
 step
+  only Orc,Troll,Tauren
+  zone map 1420
+  goto 61.9,59.1 r 20 map 1420 -- 언더시티 동쪽 비행선 탑에서 오그리마행 비행선을 타세요
+
+step
+  only Orc,Troll,Tauren
+  fly "Thunder Bluff"
+
+step
+  only Orc,Troll,Tauren
+  fly "Freewind Post"
+
+step
+  only Orc,Troll,Tauren
+  zone map 1441
+  accept 1110 npc 4452
+
+step
+  only Orc,Troll,Tauren
+  zone map 1441
+  accept 5762 npc 4452
+
+step
+  only Orc,Troll,Tauren
+  zone map 1441
+  accept 1104 npc 4454
+
+step
+  only Orc,Troll,Tauren
+  zone map 1441
+  accept 1105 npc 4453
+
+step
+  only Orc,Troll,Tauren
+  zone map 1441
+  accept 1176 npc 4630
+
+step
+  only Orc,Troll,Tauren
+  zone map 1441
+  accept 1175 npc 4629
+
+step
+  only Orc,Troll,Tauren
+  zone map 1441
+  kill 4147 quest 1175.1 @75.7,57.3 map 1441 -- 평원 북서쪽: 소금바위 바실리스크를 처치하세요
+
+step
+  only Orc,Troll,Tauren
+  zone map 1441
+  collect 5795 quest 1105.1 @74.7,56.4 map 1441 -- 서쪽 평원: 반짝껍질 거북에게서 단단한 등껍질
+
+step
+  only Orc,Troll,Tauren
+  zone map 1441
+  collect 5794 quest 1104.1 @74.7,56.4 map 1441 -- 북쪽 절반의 전갈 약탈자에게서 독
+
+step
+  only Orc,Troll,Tauren
+  zone map 1441
+  collect 5798 quest 1110.1 @74.7,56.4 map 1441 -- 북쪽 평원 곳곳의 로켓 자동차 잔해
+
+step
+  only Orc,Troll,Tauren
+  zone map 1441
+  collect 5848 quest 1176.1 @87.9,65.4 map 1441 -- 동쪽 평원: 대머리수리와 청소부에게서 빈 대머리수리 뼈
+
+step
+  only Orc,Troll,Tauren
+  zone map 1441
+  turnin 1110 npc 4452
+
+step
+  only Orc,Troll,Tauren
+  zone map 1441
+  turnin 1104 npc 4454
+
+step
+  only Orc,Troll,Tauren
+  zone map 1441
+  turnin 1105 npc 4453
+
+step
+  only Orc,Troll,Tauren
+  zone map 1441
+  turnin 1176 npc 4630
+
+step
+  only Orc,Troll,Tauren
+  zone map 1441
+  complete 1175 @78.4,87.9 map 1441 -- 경주장 남쪽: 소금바위 수정가죽과 응시자를 처치하세요
+
+step
+  only Orc,Troll,Tauren
+  zone map 1441
+  turnin 1175 npc 4629
+
+step
+  only Orc,Troll,Tauren
+  zone map 1446
+  getfp "Gadgetzan"
+
+step
+  only Orc,Troll,Tauren
+  fly "Orgrimmar"
+
+step
+  only Orc,Troll,Tauren
+  zone map 1411
+  goto 50.8,13.6 r 20 map 1411 -- 오그리마 북문 밖 비행선 탑에서 언더시티행 비행선을 타세요
+
+step
   fly "Tarren Mill" -- 비행 지점이 없으면 달려가세요
 
 step
@@ -598,6 +710,12 @@ step
 step
   zone map 1434
   accept 583 npc 716
+
+step
+  when onquest 5762
+  label q5762
+  zone map 1434
+  turnin 5762 npc 715
 
 step
   zone map 1434
