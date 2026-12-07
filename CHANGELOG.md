@@ -1,5 +1,14 @@
 # Nood 가이드 — 변경 내역 / Changelog
 
+## 1.0.17
+- 30-40 붉은십자군 수도원(묘지·도서관) 뒤: 지식의 시험은 수도원 바로 옆 언더시티(파퀄 핀탈라스)에서 제출합니다. 도서관 안에서 지식의 시험 책도 안내합니다.
+- 오크·트롤·타우렌: 이어서 칼림도어로 — 썬더 블러프에서 타락의 개요 보고 → 소금 평원 신기루 경주장 퀘스트(로켓 자동차 부품, 소금 평원의 독, 단단한 등껍질, Load Lightening, A Bump in the Road, 네싱워리 상자) → 가젯잔 비행 지점 → 오그리마 → 언더시티 → 타렌 밀. 30~33레벨 퀘스트라 34 무렵이 경험치를 온전히 받는 마지막 때입니다. 네싱워리 상자는 가시덤불 골짜기 네싱워리 야영지에서 제출합니다.
+- 수도원 탭 제출 순서: 언더시티 → 썬더 블러프 → 타렌 밀. 타락의 개요는 40-50 대신 이때 보고합니다.
+
+- 30-40 after the Scarlet Monastery (Graveyard and Library): the Test of Lore is handed in in Undercity (Parqual Fintallas), next to the Monastery; the Library run now points to its book.
+- Orc, Troll and Tauren then go to Kalimdor: the Compendium at Thunder Bluff -> the Mirage Raceway quests on the Shimmering Flats (Rocket Car Parts, Salt Flat Venom, Hardened Shells, Load Lightening, A Bump in the Road, Nesingwary's crate) -> the Gadgetzan flight path -> Orgrimmar -> Undercity -> Tarren Mill. The quests are 30-33, so about 34 is the last time they give full XP. Nesingwary's crate goes to his camp in Stranglethorn.
+- Monastery tab hand-ins: Undercity -> Thunder Bluff -> Tarren Mill. The Compendium is handed in now instead of at 40-50.
+
 ## 1.0.16
 - 30-40 가시덤불 골짜기(호드): 그롬골 도착 후 무법항 퀘스트(민물 악어 가죽·노래하는 수정 조각·붉은머리부족의 귀·적대적 탈취·야영지 조사)를 먼저 받아, 네싱워리 사냥(새끼 호랑이 등)과 같은 동선에서 함께 합니다. 포에버 신규 지믹스 연퀘(돈 될 만한 물건·열쇠는 어디에?·지믹스의 대탈출)도 함께 하고, 무법항에서 한 번에 제출한 뒤 배로 톱니항 → 오그리마로 갑니다. 두 번째 방문 때 무법항을 다시 왕복하지 않습니다.
 - 30-40 던전 탭: 달라란·가라앉은 도시 퀘스트와 선행 퀘스트는 던전 탭에서만 안내합니다. 레벨업 가이드는 "던전 탭에서 안내합니다" 한 줄만 보여 줍니다.
