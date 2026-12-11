@@ -485,10 +485,6 @@ step
   turnin 539 npc 2215
 
 step
-  zone map 1424
-  accept 541 npc 2215
-
-step
   when level<32
   zone map 1424
   turnin 509 npc 2216
