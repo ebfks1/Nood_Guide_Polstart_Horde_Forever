@@ -1,0 +1,1950 @@
+{
+	"ok": true,
+	"errors": 0,
+	"warnings": 301,
+	"diagnostics": [
+		{
+			"file": "packs/nood-ko/guides/01-durotar.guide",
+			"line": 255,
+			"severity": "warning",
+			"message": "quest 5441 (Lazy Peons) is accepted but never turned in later in this guide or a guide after it for some of the characters it applies to",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/01-durotar.guide",
+			"line": 478,
+			"severity": "warning",
+			"message": "quest 823 (Report to Orgnil) is accepted but never turned in later in this guide or a guide after it for some of the characters it applies to",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/01-durotar.guide",
+			"line": 512,
+			"severity": "warning",
+			"message": "quest 837 (Encroachment) is accepted but never turned in later in this guide or a guide after it for some of the characters it applies to",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/01-durotar.guide",
+			"line": 579,
+			"severity": "warning",
+			"message": "explicit coordinates 58.17,57.13 are more than 50 yards from every known spawn of npc 3129",
+			"hint": "`polestar find 3129 --kind npc` prints a known spawn: check the coordinates against it, or keep them when the target stands elsewhere in Forever"
+		},
+		{
+			"file": "packs/nood-ko/guides/01-durotar.guide",
+			"line": 793,
+			"severity": "warning",
+			"message": "quest 812 (Need for a Cure) is accepted but never turned in later in this guide or a guide after it for some of the characters it applies to",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/01-durotar.guide",
+			"line": 1137,
+			"severity": "warning",
+			"message": "quest 828 (Margoz) is accepted but never turned in later in this guide or a guide after it for some of the characters it applies to",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/01-durotar.guide",
+			"line": 1147,
+			"severity": "warning",
+			"message": "explicit coordinates 52.82,29.2 are more than 50 yards from every known spawn of npc 3199",
+			"hint": "`polestar find 3199 --kind npc` prints a known spawn: check the coordinates against it, or keep them when the target stands elsewhere in Forever"
+		},
+		{
+			"file": "packs/nood-ko/guides/01-durotar.guide",
+			"line": 1228,
+			"severity": "warning",
+			"message": "`complete` for quest 5727 (Hidden Enemies) has no place, but its objectives do (5727.1 = talk Neeru Fireblade x1): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 5727.<n>`, `collect <item> quest 5727.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/01-durotar.guide",
+			"line": 1275,
+			"severity": "warning",
+			"message": "quest 812 (Need for a Cure) is turned in, but no earlier goal in this guide or a guide chaining into it gets Venomtail Antidote (4904, objective 812.1)",
+			"hint": "add the goal that gets it before the turn-in (`collect <item> quest <Q.O>`, or the `kill`/`interact` that drops it, linked to its objective)"
+		},
+		{
+			"file": "packs/nood-ko/guides/01-durotar.guide",
+			"line": 1280,
+			"severity": "warning",
+			"message": "quest 812 (Need for a Cure) is turned in, but no earlier goal in this guide or a guide chaining into it gets Venomtail Antidote (4904, objective 812.1)",
+			"hint": "add the goal that gets it before the turn-in (`collect <item> quest <Q.O>`, or the `kill`/`interact` that drops it, linked to its objective)"
+		},
+		{
+			"file": "packs/nood-ko/guides/01-durotar.guide",
+			"line": 1354,
+			"severity": "warning",
+			"message": "`collect` item 286009 (Aggor's Belt) drops only from elites (Aggor the Young); in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Aggor the Young is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/02-mulgore.guide",
+			"line": 157,
+			"severity": "warning",
+			"message": "players' recordings place quest 1519.1 150 yd from this point: 3 players within 43 yd of 63.56,81.58",
+			"hint": "the compiled goal leads there; move the point into that area"
+		},
+		{
+			"file": "packs/nood-ko/guides/02-mulgore.guide",
+			"line": 161,
+			"severity": "warning",
+			"message": "players' recordings place quest 3376.1 197 yd from this point: 27 players within 20 yd of 64.33,77.94",
+			"hint": "the compiled goal leads there; move the point into that area"
+		},
+		{
+			"file": "packs/nood-ko/guides/02-mulgore.guide",
+			"line": 349,
+			"severity": "warning",
+			"message": "players' recordings place quest 96130.1 153 yd from this point: 22 players within 60 yd of 38.83,61.62",
+			"hint": "the compiled goal leads there; move the point into that area"
+		},
+		{
+			"file": "packs/nood-ko/guides/02-mulgore.guide",
+			"line": 438,
+			"severity": "warning",
+			"message": "players' recordings place quest 771.1 125 yd from this point: 11 players within 25 yd of 53.68,66.22",
+			"hint": "the compiled goal leads there; move the point into that area"
+		},
+		{
+			"file": "packs/nood-ko/guides/02-mulgore.guide",
+			"line": 439,
+			"severity": "warning",
+			"message": "players' recordings place quest 771.2 93 yd from this point: 4 players within 13 yd of 50.17,66.42",
+			"hint": "the compiled goal leads there; move the point into that area"
+		},
+		{
+			"file": "packs/nood-ko/guides/02-mulgore.guide",
+			"line": 468,
+			"severity": "warning",
+			"message": "players' recordings place quest 766.2 415 yd from this point: 3 players within 90 yd of 43.61,48.35",
+			"hint": "the compiled goal leads there; move the point into that area"
+		},
+		{
+			"file": "packs/nood-ko/guides/02-mulgore.guide",
+			"line": 469,
+			"severity": "warning",
+			"message": "players' recordings place quest 766.3 710 yd from this point: 3 players within 29 yd of 39.77,61.86",
+			"hint": "the compiled goal leads there; move the point into that area"
+		},
+		{
+			"file": "packs/nood-ko/guides/02-mulgore.guide",
+			"line": 470,
+			"severity": "warning",
+			"message": "players' recordings place quest 766.4 692 yd from this point: 4 players within 23 yd of 55.75,70.07",
+			"hint": "the compiled goal leads there; move the point into that area"
+		},
+		{
+			"file": "packs/nood-ko/guides/02-mulgore.guide",
+			"line": 570,
+			"severity": "warning",
+			"message": "players' recordings place quest 743.1 188 yd from this point: 10 players within 79 yd of 33.17,42.14",
+			"hint": "the compiled goal leads there; move the point into that area"
+		},
+		{
+			"file": "packs/nood-ko/guides/02-mulgore.guide",
+			"line": 578,
+			"severity": "warning",
+			"message": "players' recordings place quest 746.1 194 yd from this point: 16 players within 5 yd of 31.27,49.84",
+			"hint": "the compiled goal leads there; move the point into that area"
+		},
+		{
+			"file": "packs/nood-ko/guides/02-mulgore.guide",
+			"line": 583,
+			"severity": "warning",
+			"message": "players' recordings place quest 756.1 162 yd from this point: 5 players within 60 yd of 43.88,53.21",
+			"hint": "the compiled goal leads there; move the point into that area"
+		},
+		{
+			"file": "packs/nood-ko/guides/02-mulgore.guide",
+			"line": 584,
+			"severity": "warning",
+			"message": "players' recordings place quest 756.2 145 yd from this point: 5 players within 41 yd of 42.4,50.73",
+			"hint": "the compiled goal leads there; move the point into that area"
+		},
+		{
+			"file": "packs/nood-ko/guides/02-mulgore.guide",
+			"line": 731,
+			"severity": "warning",
+			"message": "players' recordings place quest 833.1 324 yd from this point: 15 players within 59 yd of 61.51,22.04",
+			"hint": "the compiled goal leads there; move the point into that area"
+		},
+		{
+			"file": "packs/nood-ko/guides/02-mulgore.guide",
+			"line": 740,
+			"severity": "warning",
+			"message": "players' recordings place quest 759.1 1132 yd from this point: 11 players within 77 yd of 62.59,60.45",
+			"hint": "the compiled goal leads there; move the point into that area"
+		},
+		{
+			"file": "packs/nood-ko/guides/02-mulgore.guide",
+			"line": 744,
+			"severity": "warning",
+			"message": "players' recordings place quest 861.1 474 yd from this point: 3 players within 52 yd of 57.07,19.65",
+			"hint": "the compiled goal leads there; move the point into that area"
+		},
+		{
+			"file": "packs/nood-ko/guides/02-mulgore.guide",
+			"line": 748,
+			"severity": "warning",
+			"message": "players' recordings place quest 764.1 296 yd from this point: 14 players within 140 yd of 61.56,46.5",
+			"hint": "the compiled goal leads there; move the point into that area"
+		},
+		{
+			"file": "packs/nood-ko/guides/02-mulgore.guide",
+			"line": 749,
+			"severity": "warning",
+			"message": "players' recordings place quest 764.2 323 yd from this point: 14 players within 135 yd of 62.11,46.07",
+			"hint": "the compiled goal leads there; move the point into that area"
+		},
+		{
+			"file": "packs/nood-ko/guides/02-mulgore.guide",
+			"line": 753,
+			"severity": "warning",
+			"message": "players' recordings place quest 765.1 248 yd from this point: 14 players within 17 yd of 64.45,43.68",
+			"hint": "the compiled goal leads there; move the point into that area"
+		},
+		{
+			"file": "packs/nood-ko/guides/02-mulgore.guide",
+			"line": 836,
+			"severity": "warning",
+			"message": "quest 768 (Gathering Leather) needs Skinning 1, and the guide does not train it before here: characters without it never see this goal",
+			"hint": "make the goal `optional`, or `train Skinning` earlier in the guide"
+		},
+		{
+			"file": "packs/nood-ko/guides/02-mulgore.guide",
+			"line": 836,
+			"severity": "warning",
+			"message": "quest 768 (Gathering Leather) is turned in, but no earlier goal in this guide or a guide chaining into it gets Light Leather (2318, objective 768.1)",
+			"hint": "add the goal that gets it before the turn-in (`collect <item> quest <Q.O>`, or the `kill`/`interact` that drops it, linked to its objective)"
+		},
+		{
+			"file": "packs/nood-ko/guides/02-mulgore.guide",
+			"line": 847,
+			"severity": "warning",
+			"message": "quest 769 (Kodo Hide Bag) needs Leatherworking 10, and the guide does not train it before here: characters without it never see this goal",
+			"hint": "make the goal `optional`, or `train Leatherworking` earlier in the guide"
+		},
+		{
+			"file": "packs/nood-ko/guides/02-mulgore.guide",
+			"line": 847,
+			"severity": "warning",
+			"message": "quest 769 (Kodo Hide Bag) is turned in, but no earlier goal in this guide or a guide chaining into it gets Light Leather (2318, objective 769.1), Coarse Thread (2320, objective 769.2)",
+			"hint": "add the goal that gets it before the turn-in (`collect <item> quest <Q.O>`, or the `kill`/`interact` that drops it, linked to its objective)"
+		},
+		{
+			"file": "packs/nood-ko/guides/02-mulgore.guide",
+			"line": 901,
+			"severity": "warning",
+			"message": "players' recordings place quest 744.1 467 yd from this point: 13 players within 119 yd of 30.57,23.75",
+			"hint": "the compiled goal leads there; move the point into that area"
+		},
+		{
+			"file": "packs/nood-ko/guides/02-mulgore.guide",
+			"line": 902,
+			"severity": "warning",
+			"message": "players' recordings place quest 744.2 437 yd from this point: 14 players within 134 yd of 30.86,24.51",
+			"hint": "the compiled goal leads there; move the point into that area"
+		},
+		{
+			"file": "packs/nood-ko/guides/03-tirisfal.guide",
+			"line": 250,
+			"severity": "warning",
+			"message": "`complete` for quest 99134 (Discipline) has no place, but its objectives do (99134.1 = talk Deathguard Linnea x1): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 99134.<n>`, `collect <item> quest 99134.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/03-tirisfal.guide",
+			"line": 326,
+			"severity": "warning",
+			"message": "explicit coordinates 56.1,52.4 are more than 50 yards from every known spawn of npc 10666",
+			"hint": "`polestar find 10666 --kind npc` prints a known spawn: check the coordinates against it, or keep them when the target stands elsewhere in Forever"
+		},
+		{
+			"file": "packs/nood-ko/guides/03-tirisfal.guide",
+			"line": 444,
+			"severity": "warning",
+			"message": "`collect` has no coordinates (no known spawns; add @x,y)",
+			"hint": "add @x,y where the player finds the target (the map coordinates the game shows), so the arrow can lead there"
+		},
+		{
+			"file": "packs/nood-ko/guides/03-tirisfal.guide",
+			"line": 461,
+			"severity": "warning",
+			"message": "`collect` has no coordinates (no known spawns; add @x,y)",
+			"hint": "add @x,y where the player finds the target (the map coordinates the game shows), so the arrow can lead there"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 27,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 110,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 114,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 118,
+			"severity": "warning",
+			"message": "`complete` for quest 94414 (The Anchors of Zephras) has no place, but its objectives do (94414.1 = talk Halaan Hawk-Eye x1): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 94414.<n>`, `collect <item> quest 94414.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 134,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 152,
+			"severity": "warning",
+			"message": "`complete` for quest 92598 (The Gift of Skysight) has no place, but its objectives do (92598.1 = interact Elemental Convergence): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 92598.<n>`, `collect <item> quest 92598.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 195,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 196,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 243,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 244,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 248,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 275,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 276,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 277,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 316,
+			"severity": "warning",
+			"message": "`complete` for quest 92514 (Welcome to Shen'dar Village) has no place, but its objectives do (92514.1 = talk Illaya Amberwind x1, 92514.2 = talk Coriella Calmbreeze x1): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 92514.<n>`, `collect <item> quest 92514.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 356,
+			"severity": "warning",
+			"message": "quest 94007 needs level 10, but the route plausibly reaches only level 7 here"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 360,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 364,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 368,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 372,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 376,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 381,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 385,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 385,
+			"severity": "warning",
+			"message": "explicit coordinates 35.4,53.5 are more than 50 yards from every known spawn of npc 251291",
+			"hint": "`polestar find 251291 --kind npc` prints a known spawn: check the coordinates against it, or keep them when the target stands elsewhere in Forever"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 386,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 386,
+			"severity": "warning",
+			"message": "explicit coordinates 35.4,53.5 are more than 50 yards from every known spawn of npc 251284",
+			"hint": "`polestar find 251284 --kind npc` prints a known spawn: check the coordinates against it, or keep them when the target stands elsewhere in Forever"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 387,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 391,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 437,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 461,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 514,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 533,
+			"severity": "warning",
+			"message": "quest 93735 needs 92700 (The Grand Skyseer) turned in first, but the chain never turns it in"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 537,
+			"severity": "warning",
+			"message": "quest 92708 needs 92700 (The Grand Skyseer) turned in first, but the chain never turns it in"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 541,
+			"severity": "warning",
+			"message": "quest 93736 needs 92700 (The Grand Skyseer) turned in first, but the chain never turns it in"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 545,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 561,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 585,
+			"severity": "warning",
+			"message": "`complete` for quest 92679 (Blood Tithe) has no place, but its objectives do (92679.1 = talk Aamelia Windfield x1, 92679.2 = talk Alvarion Windfield x1): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 92679.<n>`, `collect <item> quest 92679.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 606,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 606,
+			"severity": "warning",
+			"message": "players' recordings place quest 92684.1 182 yd from this point: 3 players within 75 yd of 56.24,69.55",
+			"hint": "the compiled goal leads there; move the point into that area"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 610,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 611,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 611,
+			"severity": "warning",
+			"message": "explicit coordinates 47.1,80.5 are more than 50 yards from every known spawn of npc 252802",
+			"hint": "`polestar find 252802 --kind npc` prints a known spawn: check the coordinates against it, or keep them when the target stands elsewhere in Forever"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 615,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 635,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 651,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 712,
+			"severity": "warning",
+			"message": "`complete` for quest 97257 (Call of Fire) has no place, but its objectives do (97257.1 = kill Brazier of Offering, 97257.2 = kill Brazier of Eternal Flame): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 97257.<n>`, `collect <item> quest 97257.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 729,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 737,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 741,
+			"severity": "warning",
+			"message": "`complete` for quest 93927 (A Last Request) has no place, but its objectives do (93927.1 = collect Bloody Note x1, 93927.2 = kill Skypriest Aanders x1, 93927.3 = collect Raani's Lucky Feather x1, 93927.4 = collect Shadowsong Family Signet x1): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 93927.<n>`, `collect <item> quest 93927.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 782,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 786,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 790,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 794,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 798,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 802,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 806,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 810,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 848,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 870,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 890,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 890,
+			"severity": "warning",
+			"message": "explicit coordinates 58.2,32.2 are more than 50 yards from every known spawn of npc 251676",
+			"hint": "`polestar find 251676 --kind npc` prints a known spawn: check the coordinates against it, or keep them when the target stands elsewhere in Forever"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 894,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 971,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 971,
+			"severity": "warning",
+			"message": "explicit coordinates 65.5,67 are more than 50 yards from every known spawn of npc 254596",
+			"hint": "`polestar find 254596 --kind npc` prints a known spawn: check the coordinates against it, or keep them when the target stands elsewhere in Forever"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 972,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 972,
+			"severity": "warning",
+			"message": "explicit coordinates 65.5,67 are more than 50 yards from every known spawn of npc 270201",
+			"hint": "`polestar find 270201 --kind npc` prints a known spawn: check the coordinates against it, or keep them when the target stands elsewhere in Forever"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 977,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 1014,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/04-zephras.guide",
+			"line": 1035,
+			"severity": "warning",
+			"message": "`era` coordinates on map 2521, but map-frames.json has no Era bounds for it; compiling them as live-frame"
+		},
+		{
+			"file": "packs/nood-ko/guides/05-12-25.guide",
+			"line": 68,
+			"severity": "warning",
+			"message": "quest 5728 (Hidden Enemies) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/05-12-25.guide",
+			"line": 72,
+			"severity": "warning",
+			"message": "quest 5761 (Slaying the Beast) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/05-12-25.guide",
+			"line": 230,
+			"severity": "warning",
+			"message": "quest 5723 (Testing an Enemy's Strength) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/05-12-25.guide",
+			"line": 234,
+			"severity": "warning",
+			"message": "quest 5722 (Searching for the Lost Satchel) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/05-12-25.guide",
+			"line": 258,
+			"severity": "warning",
+			"message": "quest 5729 needs 5728 (Hidden Enemies) turned in first, but the chain never turns it in"
+		},
+		{
+			"file": "packs/nood-ko/guides/05-12-25.guide",
+			"line": 309,
+			"severity": "warning",
+			"message": "quest 92421 (Light's Justice) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/05-12-25.guide",
+			"line": 313,
+			"severity": "warning",
+			"message": "quest 92401 (A Frightened Request) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/05-12-25.guide",
+			"line": 374,
+			"severity": "warning",
+			"message": "`kill` npc 2060 (Councilman Smithers) is elite; in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Councilman Smithers is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/05-12-25.guide",
+			"line": 416,
+			"severity": "warning",
+			"message": "quest 95216 (The New Plague) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/05-12-25.guide",
+			"line": 453,
+			"severity": "warning",
+			"message": "quest 97289 needs 97288 (Unending Torment) turned in first, but the chain never turns it in"
+		},
+		{
+			"file": "packs/nood-ko/guides/05-12-25.guide",
+			"line": 473,
+			"severity": "warning",
+			"message": "`collect` has no coordinates (no known spawns; add @x,y)",
+			"hint": "add @x,y where the player finds the target (the map coordinates the game shows), so the arrow can lead there"
+		},
+		{
+			"file": "packs/nood-ko/guides/05-12-25.guide",
+			"line": 475,
+			"severity": "warning",
+			"message": "`collect` has no coordinates (no known spawns; add @x,y)",
+			"hint": "add @x,y where the player finds the target (the map coordinates the game shows), so the arrow can lead there"
+		},
+		{
+			"file": "packs/nood-ko/guides/05-12-25.guide",
+			"line": 616,
+			"severity": "warning",
+			"message": "quest 959 (Trouble at the Docks) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/05-12-25.guide",
+			"line": 678,
+			"severity": "warning",
+			"message": "quest 1491 (Smart Drinks) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/05-12-25.guide",
+			"line": 712,
+			"severity": "warning",
+			"message": "quest 914 (Leaders of the Fang) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/05-12-25.guide",
+			"line": 716,
+			"severity": "warning",
+			"message": "quest 962 (Serpentbloom) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/05-12-25.guide",
+			"line": 812,
+			"severity": "warning",
+			"message": "quest 3369 needs 6981 (The Glowing Shard) turned in first, but the chain never turns it in"
+		},
+		{
+			"file": "packs/nood-ko/guides/05-12-25.guide",
+			"line": 922,
+			"severity": "warning",
+			"message": "quest 1013 (The Book of Ur) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/05-12-25.guide",
+			"line": 935,
+			"severity": "warning",
+			"message": "quest 1098 (Deathstalkers in Shadowfang) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/05-12-25.guide",
+			"line": 939,
+			"severity": "warning",
+			"message": "quest 1014 (Arugal Must Die) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/05-12-25.guide",
+			"line": 1060,
+			"severity": "warning",
+			"message": "quest 6921 (Amongst the Ruins) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/06-25-30.guide",
+			"line": 37,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (25-30): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/06-25-30.guide",
+			"line": 54,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (25-30): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/06-25-30.guide",
+			"line": 63,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (25-30): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/06-25-30.guide",
+			"line": 141,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (25-30): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/06-25-30.guide",
+			"line": 270,
+			"severity": "warning",
+			"message": "`complete` for quest 25 (Stonetalon Standstill) has no place, but its objectives do (25.1 = kill Befouled Water Elemental x12): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 25.<n>`, `collect <item> quest 25.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/06-25-30.guide",
+			"line": 316,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (25-30): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/06-25-30.guide",
+			"line": 433,
+			"severity": "warning",
+			"message": "explicit coordinates 34,38.8 are more than 50 yards from every known spawn of npc 2449",
+			"hint": "`polestar find 2449 --kind npc` prints a known spawn: check the coordinates against it, or keep them when the target stands elsewhere in Forever"
+		},
+		{
+			"file": "packs/nood-ko/guides/06-25-30.guide",
+			"line": 478,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (25-30): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/06-25-30.guide",
+			"line": 493,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (25-30): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/06-25-30.guide",
+			"line": 503,
+			"severity": "warning",
+			"message": "quest 1109 (Going, Going, Guano!) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/06-25-30.guide",
+			"line": 503,
+			"severity": "warning",
+			"message": "quest 1109 needs level 30, but the route plausibly reaches only level 28 here"
+		},
+		{
+			"file": "packs/nood-ko/guides/07-30-40.guide",
+			"line": 67,
+			"severity": "warning",
+			"message": "`kill` npc 264082 (Broodmother Valraxx) is elite; in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Broodmother Valraxx is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/07-30-40.guide",
+			"line": 102,
+			"severity": "warning",
+			"message": "`collect` item 12946 (Hypercapacitor Gizmo) drops only from elites (Enraged Panther); in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Enraged Panther is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/07-30-40.guide",
+			"line": 197,
+			"severity": "warning",
+			"message": "players' recordings place quest 1151.1 363 yd from this point: 14 players within 49 yd of 13.32,27.1",
+			"hint": "the compiled goal leads there; move the point into that area"
+		},
+		{
+			"file": "packs/nood-ko/guides/07-30-40.guide",
+			"line": 197,
+			"severity": "warning",
+			"message": "`collect` item 5844 (Fragments of Rok'Alim) drops only from elites (Rok'Alim the Pounder); in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Rok'Alim the Pounder is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/07-30-40.guide",
+			"line": 205,
+			"severity": "warning",
+			"message": "quest 1152 (Test of Lore) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/07-30-40.guide",
+			"line": 564,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (30-40): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/07-30-40.guide",
+			"line": 575,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (30-40): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/07-30-40.guide",
+			"line": 809,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (30-40): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/07-30-40.guide",
+			"line": 825,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (30-40): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/07-30-40.guide",
+			"line": 855,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (30-40): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/07-30-40.guide",
+			"line": 876,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (30-40): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/07-30-40.guide",
+			"line": 892,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (30-40): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/07-30-40.guide",
+			"line": 907,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (30-40): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/07-30-40.guide",
+			"line": 934,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (30-40): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/07-30-40.guide",
+			"line": 945,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (30-40): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/07-30-40.guide",
+			"line": 1128,
+			"severity": "warning",
+			"message": "`complete` for quest 1368 (Gelkis Alliance), which has no objectives: the action is the turn-in; use `turnin`"
+		},
+		{
+			"file": "packs/nood-ko/guides/07-30-40.guide",
+			"line": 1160,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (30-40): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/07-30-40.guide",
+			"line": 1171,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (30-40): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/07-30-40.guide",
+			"line": 1210,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (30-40): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/07-30-40.guide",
+			"line": 1233,
+			"severity": "warning",
+			"message": "explicit coordinates 33,16.8 are more than 50 yards from every known spawn of the target",
+			"hint": "`polestar find <id>` prints a known spawn: check the coordinates against it, or keep them when the target stands elsewhere in Forever"
+		},
+		{
+			"file": "packs/nood-ko/guides/07-30-40.guide",
+			"line": 1268,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (30-40): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/07-30-40.guide",
+			"line": 1336,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (30-40): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/07-30-40.guide",
+			"line": 1368,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (30-40): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/07-30-40.guide",
+			"line": 1426,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (30-40): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/07-30-40.guide",
+			"line": 1437,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (30-40): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/07-30-40.guide",
+			"line": 1458,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (30-40): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/07-30-40.guide",
+			"line": 1485,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (30-40): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 291,
+			"severity": "warning",
+			"message": "quest 2418 (Power Stones) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 295,
+			"severity": "warning",
+			"message": "quest 709 (Solution to Doom) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 305,
+			"severity": "warning",
+			"message": "`complete` for quest 703 (Barbecued Buzzard Wings) has no place, but its objectives do (703.1 = collect Buzzard Wing x4): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 703.<n>`, `collect <item> quest 703.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 372,
+			"severity": "warning",
+			"message": "quest 2202 (Uldaman Reagent Run) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 750,
+			"severity": "warning",
+			"message": "`collect` item 3876 (Fang of Bhag'thera) drops only from elites (Bhag'thera); in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Bhag'thera is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 930,
+			"severity": "warning",
+			"message": "explicit coordinates 33.4,52.8 are more than 50 yards from every known spawn of npc 2536",
+			"hint": "`polestar find 2536 --kind npc` prints a known spawn: check the coordinates against it, or keep them when the target stands elsewhere in Forever"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 961,
+			"severity": "warning",
+			"message": "quest 621 (Zanzil's Secret) is turned in, but no earlier goal in this guide or a guide chaining into it gets Zanzil's Mixture (4016, objective 621.1)",
+			"hint": "add the goal that gets it before the turn-in (`collect <item> quest <Q.O>`, or the `kill`/`interact` that drops it, linked to its objective)"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 967,
+			"severity": "warning",
+			"message": "quest 621 (Zanzil's Secret) is turned in, but no earlier goal in this guide or a guide chaining into it gets Zanzil's Mixture (4016, objective 621.1)",
+			"hint": "add the goal that gets it before the turn-in (`collect <item> quest <Q.O>`, or the `kill`/`interact` that drops it, linked to its objective)"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 1056,
+			"severity": "warning",
+			"message": "quest 94974 (Key Ingredients) is turned in, but no earlier goal in this guide or a guide chaining into it gets Thick Leather (4304, objective 94974.1)",
+			"hint": "add the goal that gets it before the turn-in (`collect <item> quest <Q.O>`, or the `kill`/`interact` that drops it, linked to its objective)"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 1060,
+			"severity": "warning",
+			"message": "quest 94968 needs 95278 (It Is Time, Brother...) turned in first, but the chain never turns it in"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 1066,
+			"severity": "warning",
+			"message": "quest 94968 (Eye of Mugg) is turned in, but no earlier goal in this guide or a guide chaining into it gets Eye of Mugg (267086, objective 94968.1)",
+			"hint": "add the goal that gets it before the turn-in (`collect <item> quest <Q.O>`, or the `kill`/`interact` that drops it, linked to its objective)"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 1099,
+			"severity": "warning",
+			"message": "quest 2203 (Badlands Reagent Run II) needs Alchemy 210, and the guide does not train it before here: characters without it never see this goal",
+			"hint": "make the goal `optional`, or `train Alchemy` earlier in the guide"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 1099,
+			"severity": "warning",
+			"message": "quest 2203 needs 2202 (Uldaman Reagent Run) turned in first, but the chain never turns it in"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 1104,
+			"severity": "warning",
+			"message": "quest 2203 (Badlands Reagent Run II) needs Alchemy 210, and the guide does not train it before here: characters without it never see this goal",
+			"hint": "make the goal `optional`, or `train Alchemy` earlier in the guide"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 1109,
+			"severity": "warning",
+			"message": "quest 2203 (Badlands Reagent Run II) needs Alchemy 210, and the guide does not train it before here: characters without it never see this goal",
+			"hint": "make the goal `optional`, or `train Alchemy` earlier in the guide"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 1115,
+			"severity": "warning",
+			"message": "quest 2203 (Badlands Reagent Run II) needs Alchemy 210, and the guide does not train it before here: characters without it never see this goal",
+			"hint": "make the goal `optional`, or `train Alchemy` earlier in the guide"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 1146,
+			"severity": "warning",
+			"message": "quest 7068 (Shadowshard Fragments) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 1168,
+			"severity": "warning",
+			"message": "quest 2846 (Tiara of the Deep) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 1530,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (40-50): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 1551,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (40-50): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 1708,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (40-50): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 1719,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (40-50): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 1730,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (40-50): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 1762,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (40-50): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 1816,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (40-50): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 1828,
+			"severity": "warning",
+			"message": "quest 4787 needs 3527 (The Prophecy of Mosh'aru) turned in first, but the chain never turns it in"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 1921,
+			"severity": "warning",
+			"message": "quest 1446 (Jammal'an the Prophet) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 2048,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (40-50): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 2059,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (40-50): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 2070,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (40-50): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 2081,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (40-50): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 2092,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (40-50): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 2103,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (40-50): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 2114,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (40-50): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/08-40-50.guide",
+			"line": 2125,
+			"severity": "warning",
+			"message": "the step's `when level` never holds for this guide's levels (40-50): no character sees the step"
+		},
+		{
+			"file": "packs/nood-ko/guides/09-50-60.guide",
+			"line": 112,
+			"severity": "warning",
+			"message": "quest 3528 (The God Hakkar) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/09-50-60.guide",
+			"line": 139,
+			"severity": "warning",
+			"message": "quest 3446 (Into the Depths) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/09-50-60.guide",
+			"line": 143,
+			"severity": "warning",
+			"message": "quest 3447 (Secret of the Circle) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/09-50-60.guide",
+			"line": 153,
+			"severity": "warning",
+			"message": "explicit coordinates 40.8,57.2 are more than 50 yards from every known spawn of npc 12046",
+			"hint": "`polestar find 12046 --kind npc` prints a known spawn: check the coordinates against it, or keep them when the target stands elsewhere in Forever"
+		},
+		{
+			"file": "packs/nood-ko/guides/09-50-60.guide",
+			"line": 448,
+			"severity": "warning",
+			"message": "quest 3501 (Everything Counts In Large Amounts) is turned in, but no earlier goal in this guide or a guide chaining into it gets Imperfect Draenethyst Fragment (10593, objective 3501.1)",
+			"hint": "add the goal that gets it before the turn-in (`collect <item> quest <Q.O>`, or the `kill`/`interact` that drops it, linked to its objective)"
+		},
+		{
+			"file": "packs/nood-ko/guides/09-50-60.guide",
+			"line": 554,
+			"severity": "warning",
+			"message": "`collect` item 18946 (Head of Overseer Maltorius) drops only from elites (Overseer Maltorius); in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Overseer Maltorius is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/09-50-60.guide",
+			"line": 683,
+			"severity": "warning",
+			"message": "`collect` item 10552 (Symbol of Ragnaros) drops only from elites (Twilight Dark Shaman, Twilight Fire Guard, Twilight Geomancer, Twilight Idolater); in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Twilight Dark Shaman is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/09-50-60.guide",
+			"line": 1007,
+			"severity": "warning",
+			"message": "quest 4284 (Crystals of Power) is turned in, but no earlier goal in this guide or a guide chaining into it gets Red Power Crystal (11186, objective 4284.1), Yellow Power Crystal (11188, objective 4284.2), Green Power Crystal (11185, objective 4284.3), Blue Power Crystal (11184, objective 4284.4)",
+			"hint": "add the goal that gets it before the turn-in (`collect <item> quest <Q.O>`, or the `kill`/`interact` that drops it, linked to its objective)"
+		},
+		{
+			"file": "packs/nood-ko/guides/09-50-60.guide",
+			"line": 1013,
+			"severity": "warning",
+			"message": "quest 4284 (Crystals of Power) is turned in, but no earlier goal in this guide or a guide chaining into it gets Red Power Crystal (11186, objective 4284.1), Yellow Power Crystal (11188, objective 4284.2), Green Power Crystal (11185, objective 4284.3), Blue Power Crystal (11184, objective 4284.4)",
+			"hint": "add the goal that gets it before the turn-in (`collect <item> quest <Q.O>`, or the `kill`/`interact` that drops it, linked to its objective)"
+		},
+		{
+			"file": "packs/nood-ko/guides/09-50-60.guide",
+			"line": 1064,
+			"severity": "warning",
+			"message": "explicit coordinates 76,48 are more than 50 yards from every known spawn of object 164957",
+			"hint": "`polestar find 164957 --kind object` prints a known spawn: check the coordinates against it, or keep them when the target stands elsewhere in Forever"
+		},
+		{
+			"file": "packs/nood-ko/guides/09-50-60.guide",
+			"line": 1109,
+			"severity": "warning",
+			"message": "explicit coordinates 23,57 are more than 50 yards from every known spawn of object 164956",
+			"hint": "`polestar find 164956 --kind object` prints a known spawn: check the coordinates against it, or keep them when the target stands elsewhere in Forever"
+		},
+		{
+			"file": "packs/nood-ko/guides/09-50-60.guide",
+			"line": 1519,
+			"severity": "warning",
+			"message": "`kill` npc 9026 (Overmaster Pyron) is elite; in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Overmaster Pyron is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/09-50-60.guide",
+			"line": 1559,
+			"severity": "warning",
+			"message": "quest 4082 needs 4081 (KILL ON SIGHT: Dark Iron Dwarves) turned in first, but the chain never turns it in"
+		},
+		{
+			"file": "packs/nood-ko/guides/09-50-60.guide",
+			"line": 1559,
+			"severity": "warning",
+			"message": "quest 4082 (KILL ON SIGHT: High Ranking Dark Iron Officials) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/09-50-60.guide",
+			"line": 1566,
+			"severity": "warning",
+			"message": "quest 4002 needs 4001 (What Is Going On?) turned in first, but the chain never turns it in"
+		},
+		{
+			"file": "packs/nood-ko/guides/09-50-60.guide",
+			"line": 1574,
+			"severity": "warning",
+			"message": "quest 4003 (The Royal Rescue) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/09-50-60.guide",
+			"line": 1628,
+			"severity": "warning",
+			"message": "quest 3909 (The Videre Elixir) is turned in, but no earlier goal in this guide or a guide chaining into it gets Videre Elixir (11243, objective 3909.1)",
+			"hint": "add the goal that gets it before the turn-in (`collect <item> quest <Q.O>`, or the `kill`/`interact` that drops it, linked to its objective)"
+		},
+		{
+			"file": "packs/nood-ko/guides/09-50-60.guide",
+			"line": 1804,
+			"severity": "warning",
+			"message": "explicit coordinates 49,27 are more than 50 yards from every known spawn of the target",
+			"hint": "`polestar find <id>` prints a known spawn: check the coordinates against it, or keep them when the target stands elsewhere in Forever"
+		},
+		{
+			"file": "packs/nood-ko/guides/09-50-60.guide",
+			"line": 1911,
+			"severity": "warning",
+			"message": "quest 4941 needs 4903 (Warlord's Command) turned in first, but the chain never turns it in"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-01-ragefire-chasm.guide",
+			"line": 49,
+			"severity": "warning",
+			"message": "`complete` for quest 5722 (Searching for the Lost Satchel), which has no objectives: the action is the turn-in; use `turnin`"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-03-wailing-caverns.guide",
+			"line": 89,
+			"severity": "warning",
+			"message": "`collect` item 6443 (Deviate Hide) drops only from elites (Deviate Creeper, Deviate Lurker, Deviate Stalker, Deviate Stinglash, Deviate Coiler, Deviate Slayer); in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Deviate Creeper is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-03-wailing-caverns.guide",
+			"line": 96,
+			"severity": "warning",
+			"message": "`collect` item 5334 (99-Year-Old Port) drops only from elites (Mad Magglish); in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Mad Magglish is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-03-wailing-caverns.guide",
+			"line": 107,
+			"severity": "warning",
+			"message": "`collect` item 6464 (Wailing Essence) drops only from elites (Devouring Ectoplasm); in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Devouring Ectoplasm is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-03-wailing-caverns.guide",
+			"line": 130,
+			"severity": "warning",
+			"message": "`complete` for quest 6981 (The Glowing Shard) has no place, but its objectives do (6981.1 = talk Sputtervalve x1): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 6981.<n>`, `collect <item> quest 6981.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-04-shadowfang-keep.guide",
+			"line": 25,
+			"severity": "warning",
+			"message": "`complete` for quest 1098 (Deathstalkers in Shadowfang), which has no objectives: the action is the turn-in; use `turnin`"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-07-city-of-dalaran.guide",
+			"line": 60,
+			"severity": "warning",
+			"message": "`complete` for quest 92434 (Blood in the Streets) has no place, but its objectives do (92434.1 = talk Image of Archmage Modera x1): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 92434.<n>`, `collect <item> quest 92434.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-07-city-of-dalaran.guide",
+			"line": 73,
+			"severity": "warning",
+			"message": "`complete` for quest 96984 (Heart of Disruption) has no place, but its objectives do (96984.1 = collect Arcane Mote x1): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 96984.<n>`, `collect <item> quest 96984.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-08-razorfen-kraul.guide",
+			"line": 31,
+			"severity": "warning",
+			"message": "`collect` has no coordinates (no known spawns; add @x,y)",
+			"hint": "add @x,y where the player finds the target (the map coordinates the game shows), so the arrow can lead there"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-09-scarlet-monastery.guide",
+			"line": 35,
+			"severity": "warning",
+			"message": "players' recordings place quest 1151.1 363 yd from this point: 14 players within 49 yd of 13.32,27.1",
+			"hint": "the compiled goal leads there; move the point into that area"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-09-scarlet-monastery.guide",
+			"line": 35,
+			"severity": "warning",
+			"message": "`collect` item 5844 (Fragments of Rok'Alim) drops only from elites (Rok'Alim the Pounder); in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Rok'Alim the Pounder is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-09-scarlet-monastery.guide",
+			"line": 44,
+			"severity": "warning",
+			"message": "coordinates on map 1442 (Stonetalon Mountains), but this step's zone is 1441 (Thousand Needles) and the guide never sets zone 1442; check the target, or add `zone map 1442` if the route really goes there"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-09-scarlet-monastery.guide",
+			"line": 47,
+			"severity": "warning",
+			"message": "coordinates on map 1442 (Stonetalon Mountains), but this step's zone is 1441 (Thousand Needles) and the guide never sets zone 1442; check the target, or add `zone map 1442` if the route really goes there"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-09-scarlet-monastery.guide",
+			"line": 50,
+			"severity": "warning",
+			"message": "`complete` for quest 1154 (Test of Lore) has no place, but its objectives do (1154.1 = collect Legacy of the Aspects x1): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 1154.<n>`, `collect <item> quest 1154.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-09-scarlet-monastery.guide",
+			"line": 53,
+			"severity": "warning",
+			"message": "coordinates on map 1442 (Stonetalon Mountains), but this step's zone is 1441 (Thousand Needles) and the guide never sets zone 1442; check the target, or add `zone map 1442` if the route really goes there"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-09-scarlet-monastery.guide",
+			"line": 56,
+			"severity": "warning",
+			"message": "coordinates on map 1442 (Stonetalon Mountains), but this step's zone is 1441 (Thousand Needles) and the guide never sets zone 1442; check the target, or add `zone map 1442` if the route really goes there"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-09-scarlet-monastery.guide",
+			"line": 59,
+			"severity": "warning",
+			"message": "`complete` for quest 6627 (Test of Lore) has no place, but its objectives do (6627.1 = talk Braug Dimspirit x1): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 6627.<n>`, `collect <item> quest 6627.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-09-scarlet-monastery.guide",
+			"line": 62,
+			"severity": "warning",
+			"message": "coordinates on map 1442 (Stonetalon Mountains), but this step's zone is 1441 (Thousand Needles) and the guide never sets zone 1442; check the target, or add `zone map 1442` if the route really goes there"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-09-scarlet-monastery.guide",
+			"line": 65,
+			"severity": "warning",
+			"message": "coordinates on map 1442 (Stonetalon Mountains), but this step's zone is 1441 (Thousand Needles) and the guide never sets zone 1442; check the target, or add `zone map 1442` if the route really goes there"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-09-scarlet-monastery.guide",
+			"line": 79,
+			"severity": "warning",
+			"message": "quest 1048 (Into The Scarlet Monastery) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-09-scarlet-monastery.guide",
+			"line": 79,
+			"severity": "warning",
+			"message": "quest 1048 needs level 33, but the route plausibly reaches only level 31 here"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-09-scarlet-monastery.guide",
+			"line": 90,
+			"severity": "warning",
+			"message": "`collect` item 5538 (Vorrel's Wedding Ring) drops only from elites (Nancy Vishas); in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Nancy Vishas is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-09-scarlet-monastery.guide",
+			"line": 97,
+			"severity": "warning",
+			"message": "quest 1048 (Into The Scarlet Monastery) is accepted but never turned in later in this guide or a guide after it",
+			"hint": "turn it in later in this guide or in a guide after it, or make the accept `optional` when the player may leave it"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-09-scarlet-monastery.guide",
+			"line": 101,
+			"severity": "warning",
+			"message": "`kill` has no coordinates (no known spawns; add @x,y)",
+			"hint": "add @x,y where the player finds the target (the map coordinates the game shows), so the arrow can lead there"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-09-scarlet-monastery.guide",
+			"line": 101,
+			"severity": "warning",
+			"message": "`kill` npc 3974 (Houndmaster Loksey) is elite; in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Houndmaster Loksey is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-11-scarlet-monastery.guide",
+			"line": 15,
+			"severity": "warning",
+			"message": "quest 1113 needs 1109 (Going, Going, Guano!) turned in first, but the chain never turns it in"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-11-scarlet-monastery.guide",
+			"line": 22,
+			"severity": "warning",
+			"message": "`kill` has no coordinates (no known spawns; add @x,y)",
+			"hint": "add @x,y where the player finds the target (the map coordinates the game shows), so the arrow can lead there"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-11-scarlet-monastery.guide",
+			"line": 22,
+			"severity": "warning",
+			"message": "`kill` npc 3975 (Herod) is elite; in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Herod is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-11-scarlet-monastery.guide",
+			"line": 26,
+			"severity": "warning",
+			"message": "`collect` item 5805 (Heart of Zeal) drops only from elites (Scarlet Preserver, Scarlet Scout, Scarlet Magician, Scarlet Sentry, Scarlet Augur, Scarlet Disciple); in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Scarlet Preserver is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-11-scarlet-monastery.guide",
+			"line": 29,
+			"severity": "warning",
+			"message": "`kill` has no coordinates (no known spawns; add @x,y)",
+			"hint": "add @x,y where the player finds the target (the map coordinates the game shows), so the arrow can lead there"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-11-scarlet-monastery.guide",
+			"line": 29,
+			"severity": "warning",
+			"message": "`kill` npc 3976 (Scarlet Commander Mograine) is elite; in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Scarlet Commander Mograine is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-11-scarlet-monastery.guide",
+			"line": 32,
+			"severity": "warning",
+			"message": "`kill` has no coordinates (no known spawns; add @x,y)",
+			"hint": "add @x,y where the player finds the target (the map coordinates the game shows), so the arrow can lead there"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-11-scarlet-monastery.guide",
+			"line": 32,
+			"severity": "warning",
+			"message": "`kill` npc 3977 (High Inquisitor Whitemane) is elite; in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"High Inquisitor Whitemane is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-12-razorfen-downs.guide",
+			"line": 15,
+			"severity": "warning",
+			"message": "quest 6521 needs 6522 (An Unholy Alliance) turned in first, but the chain never turns it in"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-12-razorfen-downs.guide",
+			"line": 38,
+			"severity": "warning",
+			"message": "`kill` npc 7873 (Razorfen Battleguard) is elite; in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Razorfen Battleguard is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-12-razorfen-downs.guide",
+			"line": 39,
+			"severity": "warning",
+			"message": "`kill` npc 7874 (Razorfen Thornweaver) is elite; in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Razorfen Thornweaver is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-12-razorfen-downs.guide",
+			"line": 40,
+			"severity": "warning",
+			"message": "`kill` npc 7872 (Death's Head Cultist) is elite; in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Death's Head Cultist is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-13-krol-dok-stronghold.guide",
+			"line": 15,
+			"severity": "warning",
+			"message": "`complete` for quest 93786 (A Message in Blood) has no place, but its objectives do (93786.1 = kill Meadowsbrook Farmhand x12): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 93786.<n>`, `collect <item> quest 93786.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-13-krol-dok-stronghold.guide",
+			"line": 24,
+			"severity": "warning",
+			"message": "`complete` for quest 93787 (Food for the Taking) has no place, but its objectives do (93787.1 = collect Feed Satchel x6): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 93787.<n>`, `collect <item> quest 93787.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-13-krol-dok-stronghold.guide",
+			"line": 33,
+			"severity": "warning",
+			"message": "`complete` for quest 94483 (Show Them How It's Done) has no place, but its objectives do (94483.1 = kill Farholde Priest x8, 94483.2 = kill Farholde Scout x12): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 94483.<n>`, `collect <item> quest 94483.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-13-krol-dok-stronghold.guide",
+			"line": 42,
+			"severity": "warning",
+			"message": "`complete` for quest 94672 (Encroaching Twilight) has no place, but its objectives do (94672.1 = kill Twilight Raider x8, 94672.2 = kill Twilight Shadowmancer x8, 94672.3 = kill Twilight Neophyte x8): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 94672.<n>`, `collect <item> quest 94672.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-13-krol-dok-stronghold.guide",
+			"line": 51,
+			"severity": "warning",
+			"message": "`complete` for quest 94680 (Twilight Missives) has no place, but its objectives do (94680.1 = collect Twilight Missive x3): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 94680.<n>`, `collect <item> quest 94680.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-13-krol-dok-stronghold.guide",
+			"line": 60,
+			"severity": "warning",
+			"message": "`complete` for quest 94727 (Digging for Answers) has no place, but its objectives do (94727.1 = talk Clubtoe x1): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 94727.<n>`, `collect <item> quest 94727.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-13-krol-dok-stronghold.guide",
+			"line": 75,
+			"severity": "warning",
+			"message": "`complete` for quest 95601 (The Purple Ones) has no place, but its objectives do (95601.1 = kill Empowered Brute x5, 95601.2 = kill Twilight Ritualist x10): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 95601.<n>`, `collect <item> quest 95601.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-13-krol-dok-stronghold.guide",
+			"line": 93,
+			"severity": "warning",
+			"message": "`complete` for quest 95427 (Twilight No More!) has no place, but its objectives do (95427.1 = collect Zac's Head x1, 95427.2 = collect Chogg's Head x1): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 95427.<n>`, `collect <item> quest 95427.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-13-krol-dok-stronghold.guide",
+			"line": 114,
+			"severity": "warning",
+			"message": "`complete` for quest 95424 (Might Makes Right) has no place, but its objectives do (95424.1 = kill Twilight Mauler x7, 95424.2 = kill Twilight Firecaller x7): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 95424.<n>`, `collect <item> quest 95424.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-13-krol-dok-stronghold.guide",
+			"line": 123,
+			"severity": "warning",
+			"message": "`complete` for quest 95425 (Unworthy Champion) has no place, but its objectives do (95425.1 = collect Skullbasher): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 95425.<n>`, `collect <item> quest 95425.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-13-krol-dok-stronghold.guide",
+			"line": 144,
+			"severity": "warning",
+			"message": "`complete` for quest 94745 (Carving a Path) has no place, but its objectives do (94745.1 = kill Twilight Fanatic x8, 94745.2 = kill Twilight Corrupter x8, 94745.3 = kill Twilight Champion x8): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 94745.<n>`, `collect <item> quest 94745.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-13-krol-dok-stronghold.guide",
+			"line": 162,
+			"severity": "warning",
+			"message": "`complete` for quest 94768 (Bring Me His Head) has no place, but its objectives do (94768.1 = collect Kilgar's Head): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 94768.<n>`, `collect <item> quest 94768.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-13-krol-dok-stronghold.guide",
+			"line": 183,
+			"severity": "warning",
+			"message": "`complete` for quest 95432 (Rise Up!) has no place, but its objectives do (95432.1 = talk Ogre Miner x5): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 95432.<n>`, `collect <item> quest 95432.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-13-krol-dok-stronghold.guide",
+			"line": 198,
+			"severity": "warning",
+			"message": "`complete` for quest 95056 (Krol'dok No More!), which has no objectives: the action is the turn-in; use `turnin`"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-14-uldaman.guide",
+			"line": 44,
+			"severity": "warning",
+			"message": "`collect` item 8009 (Dentrium Power Stone) drops only from elites (Shadowforge Surveyor, Shadowforge Ruffian, Shadowforge Digger); in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Shadowforge Surveyor is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-14-uldaman.guide",
+			"line": 45,
+			"severity": "warning",
+			"message": "`collect` item 8052 (An'Alleum Power Stone) drops only from elites (Shadowforge Surveyor, Shadowforge Ruffian, Shadowforge Digger); in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Shadowforge Surveyor is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-14-uldaman.guide",
+			"line": 53,
+			"severity": "warning",
+			"message": "`collect` item 7666 (Shattered Necklace) drops only from elites (Stonevault Rockchewer, Stonevault Cave Hunter, Shadowforge Ruffian, Shadowforge Digger, Shadowforge Surveyor); in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Stonevault Rockchewer is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-16-maraudon.guide",
+			"line": 12,
+			"severity": "warning",
+			"message": "coordinates on map 1454 (Orgrimmar), but this step's zone is 1458 (Undercity) and the guide never sets zone 1454; check the target, or add `zone map 1454` if the route really goes there"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-16-maraudon.guide",
+			"line": 40,
+			"severity": "warning",
+			"message": "`collect` item 17756 (Shadowshard Fragment) drops only from elites (Shadowshard Rumbler, Shadowshard Smasher); in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Shadowshard Rumbler is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-16-maraudon.guide",
+			"line": 48,
+			"severity": "warning",
+			"message": "`kill` has no coordinates (no known spawns; add @x,y)",
+			"hint": "add @x,y where the player finds the target (the map coordinates the game shows), so the arrow can lead there"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-16-maraudon.guide",
+			"line": 83,
+			"severity": "warning",
+			"message": "coordinates on map 1454 (Orgrimmar), but this step's zone is 1450 (Moonglade) and the guide never sets zone 1454; check the target, or add `zone map 1454` if the route really goes there"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-17-sunken-temple.guide",
+			"line": 34,
+			"severity": "warning",
+			"message": "coordinates on map 1444 (Feralas), but this step's zone is 1435 (Swamp of Sorrows) and the guide never sets zone 1444; check the target, or add `zone map 1444` if the route really goes there"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-17-sunken-temple.guide",
+			"line": 50,
+			"severity": "warning",
+			"message": "quest 4787 needs 3527 (The Prophecy of Mosh'aru) turned in first, but the chain never turns it in"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-17-sunken-temple.guide",
+			"line": 81,
+			"severity": "warning",
+			"message": "`collect` item 6181 (Fetish of Hakkar) drops only from elites (Cursed Atal'ai, Enthralled Atal'ai, Mummified Atal'ai, Atal'ai Priest, Veyzhak the Cannibal, Zekkis, Kazkaz the Unholy); in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Cursed Atal'ai is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-17-sunken-temple.guide",
+			"line": 84,
+			"severity": "warning",
+			"message": "`complete` for quest 3446 (Into the Depths), which has no objectives: the action is the turn-in; use `turnin`"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-17-sunken-temple.guide",
+			"line": 86,
+			"severity": "warning",
+			"message": "`complete` for quest 3447 (Secret of the Circle), which has no objectives: the action is the turn-in; use `turnin`"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-18-blackrock-depths.guide",
+			"line": 25,
+			"severity": "warning",
+			"message": "`kill` npc 9026 (Overmaster Pyron) is elite; in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Overmaster Pyron is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-18-blackrock-depths.guide",
+			"line": 56,
+			"severity": "warning",
+			"message": "`kill` has no coordinates (no known spawns; add @x,y)",
+			"hint": "add @x,y where the player finds the target (the map coordinates the game shows), so the arrow can lead there"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-18-blackrock-depths.guide",
+			"line": 56,
+			"severity": "warning",
+			"message": "`kill` npc 8891 (Anvilrage Guardsman) is elite; in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Anvilrage Guardsman is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-18-blackrock-depths.guide",
+			"line": 57,
+			"severity": "warning",
+			"message": "`kill` npc 8890 (Anvilrage Warden) is elite; in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Anvilrage Warden is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-18-blackrock-depths.guide",
+			"line": 58,
+			"severity": "warning",
+			"message": "`kill` has no coordinates (no known spawns; add @x,y)",
+			"hint": "add @x,y where the player finds the target (the map coordinates the game shows), so the arrow can lead there"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-18-blackrock-depths.guide",
+			"line": 58,
+			"severity": "warning",
+			"message": "`kill` npc 8892 (Anvilrage Footman) is elite; in a Leveling guide put the goal in a step with `when group <quest>` (the player chooses it), not optional there, or make it `optional` in a step for everyone, with the tip \"Anvilrage Footman is elite: grouping up is advised.\""
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-18-blackrock-depths.guide",
+			"line": 68,
+			"severity": "warning",
+			"message": "`complete` for quest 7201 (The Last Element) has no place, but its objectives do (7201.1 = collect Essence of the Elements x10): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 7201.<n>`, `collect <item> quest 7201.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-19-blackrock-spire.guide",
+			"line": 17,
+			"severity": "warning",
+			"message": "quest 4903 needs 98325 (Blood and Thunder) turned in first, but the chain never turns it in"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-19-blackrock-spire.guide",
+			"line": 65,
+			"severity": "warning",
+			"message": "quest 4867 (Urok Doomhowl) is turned in, but no earlier goal in this guide or a guide chaining into it gets Warosh's Mojo (12712, objective 4867.1)",
+			"hint": "add the goal that gets it before the turn-in (`collect <item> quest <Q.O>`, or the `kill`/`interact` that drops it, linked to its objective)"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-19-blackrock-spire.guide",
+			"line": 69,
+			"severity": "warning",
+			"message": "quest 4742 (Seal of Ascension) is turned in, but no earlier goal in this guide or a guide chaining into it gets Gemstone of Spirestone (12336, objective 4742.1), Gemstone of Smolderthorn (12335, objective 4742.2), Gemstone of Bloodaxe (12337, objective 4742.3), Unadorned Seal of Ascension (12219, objective 4742.4)",
+			"hint": "add the goal that gets it before the turn-in (`collect <item> quest <Q.O>`, or the `kill`/`interact` that drops it, linked to its objective)"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-20-blackrock-depths.guide",
+			"line": 12,
+			"severity": "warning",
+			"message": "quest 4002 needs 4001 (What Is Going On?) turned in first, but the chain never turns it in"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-20-blackrock-depths.guide",
+			"line": 21,
+			"severity": "warning",
+			"message": "quest 4082 needs 4081 (KILL ON SIGHT: Dark Iron Dwarves) turned in first, but the chain never turns it in"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-21-stratholme.guide",
+			"line": 12,
+			"severity": "warning",
+			"message": "coordinates on map 1422 (Western Plaguelands), but this step's zone is 1454 (Orgrimmar) and the guide never sets zone 1422; check the target, or add `zone map 1422` if the route really goes there"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-21-stratholme.guide",
+			"line": 47,
+			"severity": "warning",
+			"message": "`complete` for quest 5742 (Redemption) has no place, but its objectives do (5742.1 = talk Tirion Fordring x1): the arrow has nowhere to point",
+			"hint": "write a goal per objective (`kill <npc> quest 5742.<n>`, `collect <item> quest 5742.<n>`), or give the `complete` a `goto` or coordinates"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-21-stratholme.guide",
+			"line": 76,
+			"severity": "warning",
+			"message": "coordinates on map 1422 (Western Plaguelands), but this step's zone is 1423 (Eastern Plaguelands) and the guide never sets zone 1422; check the target, or add `zone map 1422` if the route really goes there"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-21-stratholme.guide",
+			"line": 91,
+			"severity": "warning",
+			"message": "coordinates on map 1422 (Western Plaguelands), but this step's zone is 1423 (Eastern Plaguelands) and the guide never sets zone 1422; check the target, or add `zone map 1422` if the route really goes there"
+		},
+		{
+			"file": "packs/nood-ko/guides/dungeon-21-stratholme.guide",
+			"line": 109,
+			"severity": "warning",
+			"message": "quest 5122 (The Medallion of Faith) is turned in, but no earlier goal in this guide or a guide chaining into it gets Medallion of Faith (12845, objective 5122.1)",
+			"hint": "add the goal that gets it before the turn-in (`collect <item> quest <Q.O>`, or the `kill`/`interact` that drops it, linked to its objective)"
+		}
+	]
+}
