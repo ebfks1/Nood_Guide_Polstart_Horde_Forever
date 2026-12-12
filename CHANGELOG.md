@@ -1,5 +1,10 @@
 # Nood 가이드 — 변경 내역 / Changelog
 
+## 1.0.18
+- 힐스브래드 던가록 정예 퀘스트 3종(힐스브래드 전투 6편, 험버트의 검, 언더시티 보고)을 뺐습니다. 정예(28~32레벨)에 비해 경험치가 적고 파티 구하기가 어렵기 때문입니다. 아라시 고원 뒤에는 타렌 밀을 거치지 않고 해머폴에서 바로 언더시티로 날아가 가시덤불 골짜기 비행선을 탑니다.
+
+- The Dun Garok elite trio in Hillsbrad (Battle of Hillsbrad part 6, Humbert's Sword, the Undercity report) is left out: elites for little XP and hard to find a group. After Arathi you fly from Hammerfall straight to Undercity for the Stranglethorn zeppelin.
+
 ## 1.0.17
 - 30-40 붉은십자군 수도원(묘지·도서관) 뒤: 지식의 시험은 수도원 바로 옆 언더시티(파퀄 핀탈라스)에서 제출합니다. 도서관 안에서 지식의 시험 책도 안내합니다.
 - 오크·트롤·타우렌: 이어서 칼림도어로 — 썬더 블러프에서 타락의 개요 보고 → 소금 평원 신기루 경주장 퀘스트(로켓 자동차 부품, 소금 평원의 독, 단단한 등껍질, Load Lightening, A Bump in the Road, 네싱워리 상자) → 가젯잔 비행 지점 → 오그리마 → 언더시티 → 타렌 밀. 30~33레벨 퀘스트라 34 무렵이 경험치를 온전히 받는 마지막 때입니다. 네싱워리 상자는 가시덤불 골짜기 네싱워리 야영지에서 제출합니다.

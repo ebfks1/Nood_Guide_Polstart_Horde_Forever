@@ -369,12 +369,8 @@ step
   fly "Tarren Mill" -- 비행 지점이 없으면 달려가세요
 
 step
-  label q1051
-  zone map 1424
-  accept 547 npc 2419
-
-step
   when level<36
+  label q1051
   zone map 1424
   accept 556 npc 2437
 
@@ -493,25 +489,6 @@ step
   turnin 553 object 1767
 
 step
-  zone map 1424
-  goto 69,73 r 20 map 1424 -- *던 가록 정예 3종*
-
-step
-  zone map 1424
-  kill 2304 quest 541.4 -- 부대장 아이언힐을 처치하세요
-
-step
-  zone map 1424
-  kill 2344 quest 541.1 -- 드워프들을 처치해 완수하세요
-  kill 2345 quest 541.2
-  kill 2346 quest 541.3
-  kill 2304 quest 541.4
-
-step
-  zone map 1424
-  collect 3693 quest 547.1 -- 험버트의 검은 던 가록 드워프에게서 무작위로 나옵니다 — 퀘스트 처치 수를 채운 뒤에도 안 나왔으면 나올 때까지 조금 더…
-
-step
   zone map 1417
   goto 32.4,46 r 20 map 1417 -- 동쪽에 있는 아라시 고원으로 이동하세요!
 
@@ -621,26 +598,7 @@ step
   turnin 675 npc 2706
 
 step
-  fly "Tarren Mill"
-
-step
-  zone map 1424
-  turnin 541 npc 2215
-
-step
-  zone map 1424
-  turnin 547 npc 2419
-
-step
-  zone map 1424
-  accept 550 npc 2215
-
-step
   fly "Undercity"
-
-step
-  zone map 1458
-  turnin 550 npc 2425
 
 step
   zone map 1420

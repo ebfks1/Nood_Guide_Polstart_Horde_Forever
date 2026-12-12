@@ -388,6 +388,9 @@ PATCHES = {
         ('[QA5213 ', None),  # The Active Agent: "next run" — no later run in the guide, it would sit in the log
     ],
     '06_25-30_BalCon': [
+        # Dun Garok (Battle of Hillsbrad part 6) is left out since 1.0.18: elites 28-32 for little XP, and groups are hard
+        # to find (user 12-11)
+        ('Then accept from High Executor Darthalia: [QA541 Battle of Hillsbrad]', None),
         # Dalaran moves to the 30-40 Hillsbrad visit after the Scarlet Monastery (user, 12-03): its quests need level 30
         # and Hillsbrad alone ends short of it; 30-40 comes back to Tarren Mill and the Dalaran outskirts anyway
         ('== Dalaran prep == ', None), ('[QA96988 Source of Power]', None),
@@ -406,6 +409,18 @@ PATCHES = {
         ('[F Orgrimmar]Fly to Orgrimmar.[OC]', None),
     ],
     '07_30-40_BalCon': [
+        # The Dun Garok elite trio is left out (user 12-11: elites for little XP, hard to find a group): Humbert's Sword,
+        # the dwarves and Captain Ironhill, and the Tarren Mill / Undercity hand-ins after Arathi. Hammerfall flies
+        # straight to Undercity for the zeppelin to Stranglethorn.
+        ('Accept from Deathguard Humbert: [QA547', None),
+        ('*Dun Garok elite trio', None),
+        ('Kill Captain Ironhill: [QC541', None),
+        ('Kill dwarves to complete: [QC541', None),
+        ("Humbert's Sword drops randomly", None),
+        ('[F Tarren Mill]Fly to Tarren Mill.[OC]', ('cut', 'turn in to Varimathras: [QT550')),
+        ("[G61.9,59.1 Tirisfal Glades]Take the zeppelin to Stranglethorn Vale (Grom'gol)", [
+            ('[F Undercity]Fly to Undercity.[OC]', '[F 언더시티]로 비행하세요.[OC]'),
+        ]),
         # Test of Lore and the Shimmering Flats (user, 12-07): after the Graveyard and the Library (about 34) the Test of
         # Lore goes back to Undercity, next to the Monastery; the Orc, Troll and Tauren who hand the Compendium in at
         # Thunder Bluff go now (BalCon leaves it to the 40-50 pass) and take the Mirage Raceway's quests on the way
