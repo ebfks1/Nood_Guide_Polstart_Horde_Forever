@@ -67,6 +67,7 @@ local function undo()
 		pcall(Polestar.Set, path, old.v)
 	end
 	db.prev = {}
+	if NoodGuideUpNext then NoodGuideUpNext.Undo() end
 	print(TAG .. (KO and "Polestar 옵션을 바꾸기 전 값으로 되돌렸습니다." or "Polestar options are back to their values from before."))
 end
 
@@ -183,6 +184,7 @@ f:RegisterEvent("PLAYER_REGEN_ENABLED")
 f:SetScript("OnEvent", function(_, event)
 	if event == "PLAYER_LOGIN" then
 		apply(false)
+		if NoodGuideUpNext then NoodGuideUpNext.Apply() end
 		soon(8)
 	elseif event == "PLAYER_LEVEL_UP" then
 		soon(3)

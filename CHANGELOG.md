@@ -1,5 +1,11 @@
 # Nood 가이드 — 변경 내역 / Changelog
 
+## 1.0.19
+- 다음 단계 목록: 이미 해 둔 단계는 "✓ 이미 완료"로 흐리게, 일부만 한 단계는 "✓ 2/3"처럼 몇 개 했는지 보여 줍니다. 표시만 바꾸며, 미리 한 단계는 예전처럼 도착하면 넘어갑니다.
+  - Polestar의 "레이아웃" 기능(Nood 가이드 레이아웃)을 씁니다. Polestar 기본 레이아웃을 쓰고 있으면 처음 한 번 자동으로 바뀌고, 다른 레이아웃을 골라 두었으면 그대로 둡니다. 창 모양과 색(스킨)은 바뀌지 않습니다. 되돌리기: /nood undo
+
+- Up next: steps you have already done show "already done" and are dimmed; partly done steps show how much. Display only (a Polestar layout, "Nood Guide", chosen once over Polestar's own layout; /nood undo goes back).
+
 ## 1.0.18
 - 힐스브래드 던가록 정예 퀘스트 3종(힐스브래드 전투 6편, 험버트의 검, 언더시티 보고)을 뺐습니다. 정예(28~32레벨)에 비해 경험치가 적고 파티 구하기가 어렵기 때문입니다. 아라시 고원 뒤에는 타렌 밀을 거치지 않고 해머폴에서 바로 언더시티로 날아가 가시덤불 골짜기 비행선을 탑니다.
 

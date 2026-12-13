@@ -8,8 +8,10 @@
 ## Dependencies: Polestar
 ## SavedVariables: NoodGuideDB
 ## SavedVariablesPerCharacter: NoodGuideCharDB
+## X-Polestar-Layout: nood
 ## X-License: All rights reserved
 ## X-Website: https://github.com/ebfks1/Nood_Guide_Polstart_Horde_Forever
 
 Dungeons.lua
+UpNext.lua
 Setup.lua
