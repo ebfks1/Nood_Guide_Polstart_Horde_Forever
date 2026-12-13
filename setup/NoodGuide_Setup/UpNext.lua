@@ -53,7 +53,7 @@ end
 
 local T = Theme()
 if T then
-	local ok, why = pcall(T.RegisterLayout, ID, {
+	local spec = {
 		api = 2,
 		name = KO and "Nood 가이드" or "Nood Guide",
 		addon = ADDON,
@@ -61,8 +61,12 @@ if T then
 		desc = KO and "다음 단계 목록에서 이미 한 단계를 \"이미 완료\"로 흐리게 보여 줍니다. 창 모양은 Polestar 기본 그대로입니다."
 			or "Up next marks steps you have already done; the window is otherwise Polestar's own.",
 		hooks = { guideUpRow = upRow },
-	})
-	if not ok or why == false then T = nil end
+	}
+	-- Its card in the guide window's Presets, so it can be picked there without a command.
+	if T.HasCapability("layouts.preset") then
+		spec.preset = { label = spec.name, help = spec.desc, set = { ["ui.upcomingOpen"] = true } }
+	end
+	pcall(T.RegisterLayout, ID, spec)
 end
 
 -- Chosen once per account, only over Polestar's own layout (a layout the player picked stays theirs).
