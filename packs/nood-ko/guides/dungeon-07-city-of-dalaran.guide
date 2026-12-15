@@ -3,8 +3,9 @@ title 던전: 달라란
 levels 33-33
 zone map 1456
 faction Horde
+category Dungeons
 folder Nood 가이드
-why 33레벨에 Nood 가이드가 새 탭으로 엽니다: 달라란 선행 퀘스트, 던전 퀘스트 수락, 입구까지, 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
+why 30레벨에 Nood 가이드가 새 탭으로 엽니다: 달라란 선행 퀘스트, 던전 퀘스트 수락, 입구까지(33레벨), 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
 coords era
 # Written by tools/emit_guide.py from 07_30-40_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
@@ -55,6 +56,9 @@ step
 step
   zone map 1424
   accept 92434 npc 2410
+
+step
+  level 33 -- 던전은 33레벨부터: 그때까지 레벨업 탭으로 돌아가 렙업하세요. 33레벨이 되면 Nood가 알려 줍니다.
 
 step
   complete 92434 -- 로더미어 호수를 따라 달라란으로 들어가는 길을 찾으세요
