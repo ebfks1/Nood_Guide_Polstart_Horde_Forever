@@ -1,5 +1,10 @@
 # Nood 가이드 — 변경 내역 / Changelog
 
+## 1.0.21
+- 작성자 표시를 커스포지 닉네임 AGI1로 바꿨습니다 (팩 정보, 라이선스, 설정 애드온). 가이드 내용은 바뀌지 않았습니다.
+
+- The author is shown as AGI1, the CurseForge name (pack info, licence, setup addon). No guide changes.
+
 ## 1.0.20
 - 레벨업은 Polestar 기본 가이드로, 던전은 Nood 던전 탭으로 하는 방식으로 바꿨습니다 (Polestar 시뮬레이터로 비교했을 때 기본 가이드의 레벨업이 더 빨랐습니다). Nood 레벨업 가이드는 그대로 남아 있어 원하면 골라 쓸 수 있습니다.
   - Nood가 더 이상 "가이드 추천"을 Nood 가이드로 고정하지 않습니다. 업데이트 후 처음 접속하면 Nood를 깔기 전의 값으로 한 번 되돌립니다.
