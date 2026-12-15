@@ -1,8 +1,8 @@
 ## Interface: @INTERFACE@
 ## Title: Nood Guide - Setup
 ## Title-koKR: Nood 가이드 - 자동 설정
-## Notes: Sets a few Polestar options once so Nood Guide behaves like the BalCon guide, and at each dungeon's level offers its Nood dungeon guide in a new Polestar tab. Undo: /nood undo
-## Notes-koKR: Nood 가이드가 발컨 가이드처럼 동작하도록 Polestar 옵션을 처음 한 번 맞추고, 던전 레벨이 되면 그 던전의 Nood 가이드를 Polestar 새 탭으로 열지 묻습니다. 되돌리기: /nood undo
+## Notes: Offers each dungeon's Nood guide in a Polestar tab beside your leveling guide: at its prerequisites' level, again at the dungeon's level, and a close card once done. Sets a few Polestar options once. Undo: /nood undo
+## Notes-koKR: 레벨업 가이드 옆에 던전마다 Nood 던전 탭을 열어 줍니다: 선행 퀘스트 레벨에 열고, 던전 레벨에 다시 알리고, 다 마치면 닫기를 묻습니다. Polestar 옵션 몇 가지를 처음 한 번 맞춥니다. 되돌리기: /nood undo
 ## Author: 씨가
 ## Version: @project-version@
 ## Dependencies: Polestar

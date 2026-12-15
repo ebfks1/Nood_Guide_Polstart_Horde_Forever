@@ -301,6 +301,8 @@ def guide_text(g, guides, lang, pack, stats):
          'faction Horde']
     if g.races:
         L.append('race ' + ', '.join(RACE_WORD.get(r, r) for r in g.races))
+    if getattr(g, 'category', None):
+        L.append('category ' + g.category)
     L.append('folder ' + pack['menu'])
     if g.desc:
         L.append('why ' + plain(txt(g.desc, lang)))
@@ -406,19 +408,24 @@ def main():
             dg = types.SimpleNamespace(
                 stem=d['stem'], slug=d['slug'], races=None, zone=d['zone'], next=None, steps=d['steps'],
                 min=d['min'], max=max(d['max'], d['min']),
+                # a dungeon guide (1.0.20): every step is the player's (no catch-up or grey-quest skips), and it ends
+                # only when its steps are done, never at the way in (Polestar ends a leveling guide at its last step)
+                category='Dungeons',
                 title=T('Dungeon: %s' % d['title_en'], '던전: %s' % d['title_ko']),
                 desc=T('Opened by Nood Guide in its own tab at level %d: the quests before %s, picking up its quests, '
-                       'the way in, the run and the hand-ins. Your leveling guide goes on in its own tab.' % (d['min'], d['en']),
-                       '%d레벨에 Nood 가이드가 새 탭으로 엽니다: %s 선행 퀘스트, 던전 퀘스트 수락, 입구까지, 던전, 제출. '
-                       '레벨업 가이드는 원래 탭에서 그대로 이어집니다.' % (d['min'], d['title_ko'])))
+                       'the way in (at level %d), the run and the hand-ins. Your leveling guide goes on in its own tab.'
+                       % (d.get('pre') or d['min'], d['en'], d['min']),
+                       '%d레벨에 Nood 가이드가 새 탭으로 엽니다: %s 선행 퀘스트, 던전 퀘스트 수락, 입구까지(%d레벨), 던전, 제출. '
+                       '레벨업 가이드는 원래 탭에서 그대로 이어집니다.' % (d.get('pre') or d['min'], d['title_ko'], d['min'])))
             dguides.append((d, dg))
         setup = os.path.join(os.path.dirname(os.path.abspath(OUT)), 'setup', 'NoodGuide_Setup')
         if os.path.isdir(setup):
             L = ['-- Written by tools/emit_guide.py: the dungeon guides Nood offers in a new tab, and the Forever zones whose',
                  '-- Polestar guide it offers the same way (guide = Polestar\'s own id), in level order.',
                  'NoodGuideDungeons = {']
-            rows = [(dg.min, 0, '\t{ slug = "%s", en = "%s", ko = "%s", min = %d, max = %d },'
-                     % (d['slug'], d['title_en'].replace('"', '\\"'), d['title_ko'].replace('"', '\\"'), dg.min, dg.max))
+            rows = [(d.get('pre') or dg.min, 0, '\t{ slug = "%s", en = "%s", ko = "%s", min = %d, max = %d%s },'
+                     % (d['slug'], d['title_en'].replace('"', '\\"'), d['title_ko'].replace('"', '\\"'), dg.min, dg.max,
+                        ', pre = %d' % d['pre'] if d.get('pre') else ''))
                     for d, dg in dguides]
             rows += [(z[3], 1, '\t{ slug = "%s", en = "%s", ko = "%s", min = %d, max = %d, guide = "%s", zone = true },' % z[:6])
                      for z in ZONE_TABS]

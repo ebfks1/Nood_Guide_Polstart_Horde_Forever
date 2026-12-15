@@ -1,8 +1,9 @@
 # Nood 가이드 — 던전 레벨업 (WoW 포에버 · 호드 1-60) · Polestar용
 
 Polestar 애드온용 커뮤니티 가이드 팩입니다. Polestar가 있어야 동작합니다.
-던전에 갈 레벨이 되면 그 던전을 먼저 다녀오고, 다음 던전 레벨이 될 때까지는 효율 좋은 지역 퀘스트만 합니다.
-Guidelime용 발컨(BalCon) 던전 레벨업 가이드를 참고해 만들었습니다.
+레벨업은 Polestar 기본 가이드로 하고, 던전마다 선행 퀘스트 → 던전 퀘스트 → 던전 → 제출을 Nood 던전 탭으로 따로 안내합니다.
+선행 퀘스트를 받을 수 있는 레벨에 탭을 열자는 카드가 뜨고, 던전 레벨이 되면 다시 알려 주고, 다 마치면 탭을 닫자고 알려 줍니다.
+Nood 레벨업 가이드(Guidelime용 발컨(BalCon) 던전 레벨업 가이드 참고)도 팩에 그대로 들어 있습니다.
 
 - CurseForge Project ID: 1801649
 - Polestar 제작진이 만든 가이드가 아닙니다. 문의·오류 제보는 이 저장소의 Issues 로 해 주세요.
@@ -23,7 +24,8 @@ GitHub Actions 가 공식 컴파일러로 검사·빌드하고, 오류가 없으
 # Nood Guide — Dungeon Leveling (WoW Forever, Horde 1-60) for Polestar
 
 A community guide pack for the Polestar addon. Polestar is required.
-You run each dungeon as soon as you reach its level; between dungeons you only do the most efficient zone quests.
-Based on the Guidelime guide BalCon Dungeon Leveling.
+Level with Polestar's own guides; Nood's dungeon tabs take each dungeon's prerequisites, quests, run and hand-ins.
+A card offers each tab when its prerequisites can be done, tells you again at the dungeon's level, and offers to close it once done.
+Nood's own leveling guides (based on the Guidelime guide BalCon Dungeon Leveling) are still in the pack.
 
 - This pack is not made by the Polestar team. Please report problems in this repository's Issues.

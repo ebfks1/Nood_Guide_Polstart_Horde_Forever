@@ -3,8 +3,9 @@ title Dungeon: Scarlet Monastery (Armory + Cathedral together)
 levels 38-39
 zone map 1456
 faction Horde
+category Dungeons
 folder Nood Guide
-why Opened by Nood Guide in its own tab at level 38: the quests before Scarlet Monastery, picking up its quests, the way in, the run and the hand-ins. Your leveling guide goes on in its own tab.
+why Opened by Nood Guide in its own tab at level 38: the quests before Scarlet Monastery, picking up its quests, the way in (at level 38), the run and the hand-ins. Your leveling guide goes on in its own tab.
 coords era
 # Written by tools/emit_guide.py from 07_30-40_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 

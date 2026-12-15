@@ -3,8 +3,9 @@ title Dungeon: Blackrock Depths (1st)
 levels 54-55
 zone map 1454
 faction Horde
+category Dungeons
 folder Nood Guide
-why Opened by Nood Guide in its own tab at level 54: the quests before Blackrock Depths, picking up its quests, the way in, the run and the hand-ins. Your leveling guide goes on in its own tab.
+why Opened by Nood Guide in its own tab at level 54: the quests before Blackrock Depths, picking up its quests, the way in (at level 54), the run and the hand-ins. Your leveling guide goes on in its own tab.
 coords era
 # Written by tools/emit_guide.py from 09_50-60_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 

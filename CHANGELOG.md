@@ -1,5 +1,19 @@
 # Nood 가이드 — 변경 내역 / Changelog
 
+## 1.0.20
+- 레벨업은 Polestar 기본 가이드로, 던전은 Nood 던전 탭으로 하는 방식으로 바꿨습니다 (Polestar 시뮬레이터로 비교했을 때 기본 가이드의 레벨업이 더 빨랐습니다). Nood 레벨업 가이드는 그대로 남아 있어 원하면 골라 쓸 수 있습니다.
+  - Nood가 더 이상 "가이드 추천"을 Nood 가이드로 고정하지 않습니다. 업데이트 후 처음 접속하면 Nood를 깔기 전의 값으로 한 번 되돌립니다.
+  - "회색 퀘스트 건너뛰기"를 켭니다. 던전으로 레벨이 앞서가면 기본 가이드가 회색이 된 낮은 퀘스트를 알아서 뺍니다.
+- 던전 탭이 선행 퀘스트를 받을 수 있는 레벨에 먼저 열립니다: 붉은십자군 수도원 28, 달라란 30, 가라앉은 도시 32, 울다만 37, 줄파락 43, 아탈학카르 신전 47, 스트라솔름 55. 선행 퀘스트를 마치면 탭이 "N레벨 도달" 단계에서 기다리고, 그동안 레벨업 탭으로 돌아가 렙업합니다. 던전 레벨이 되면 "던전 갈 레벨이 되었습니다" 카드의 [탭으로 가기]로 돌아옵니다. 선행이 동선에서 먼 던전(가시덩굴 구릉, 마라우돈, 발굴 현장 등)은 지금처럼 던전 레벨에 열고 던전 퀘스트와 같이 받습니다.
+- 던전 탭을 다 마치면 "던전 탭을 마쳤습니다" 카드가 뜨고 [탭 닫기]로 닫을 수 있습니다.
+- 고침: 던전에 들어가면 던전 퀘스트가 남았는데도 던전 탭이 "가이드 완료"로 끝나던 문제. 던전 탭을 Polestar의 던전 가이드 종류로 바꿔, 단계를 다 해야만 끝납니다 (경험치가 줄어든 퀘스트를 빼는 레벨업 가이드 규칙도 던전 탭에는 적용되지 않습니다).
+- 던전 탭은 Polestar 언어 설정이 한국어면 한국어 탭("던전: …")으로 엽니다.
+
+- Level with Polestar's own guides and run dungeons in Nood's dungeon tabs (Polestar's route simulator found its leveling faster). Nood's leveling guides stay in the pack.
+  - Nood no longer makes Polestar suggest its leveling guides; after the update the value from before Nood comes back once. "Skip grey quests" is turned on.
+- Dungeon tabs open at the level their prerequisites can be done (Scarlet Monastery 28, Dalaran 30, The Drowned City 32, Uldaman 37, Zul'Farrak 43, Sunken Temple 47, Stratholme 55), wait at "reach level N" after them, and a card brings you back at the dungeon's level. A card offers to close a tab once it is done.
+- Fixed: a dungeon tab ended ("guide complete") on entering the dungeon with its quests still open. The tabs are Polestar dungeon guides now and end only when their steps are done.
+
 ## 1.0.19
 - 다음 단계 목록: 이미 해 둔 단계는 "✓ 이미 완료"로 흐리게, 일부만 한 단계는 "✓ 2/3"처럼 몇 개 했는지 보여 줍니다. 표시만 바꾸며, 미리 한 단계는 예전처럼 도착하면 넘어갑니다.
   - Polestar의 "레이아웃" 기능(Nood 가이드 레이아웃)을 씁니다. Polestar 기본 레이아웃을 쓰고 있으면 처음 한 번 자동으로 바뀌고, 다른 레이아웃을 골라 두었으면 그대로 둡니다. 창 모양과 색(스킨)은 바뀌지 않습니다. 되돌리기: /nood undo

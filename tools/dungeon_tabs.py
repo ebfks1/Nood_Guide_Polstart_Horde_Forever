@@ -288,6 +288,20 @@ OFFER = {'Ruins of Lordaeron': 16, 'Wailing Caverns': 18, 'Shadowfang Keep': 22,
          # The Drowned City 37.7 (its quests are 38-40), Krol'dok 43.7 (Polestar's own floor 43; it lies at the end of the
          # Riverglades, offered at 42), Uldaman 43.2 (BalCon's own "at least 43" before it)
          'The Drowned City': 38, "Krol'dok Stronghold": 43, 'Uldaman': 43}
+# The level a tab is first offered at, to do its prerequisite chain on the way (user 12-15: "when the prerequisites can be
+# taken, open the tab and do them; below the dungeon's level, say at which level to come back"). Only where the chain
+# lies on or beside Polestar's own leveling route at that level (its default guides take some of the same quests, which
+# then tick off in the tab too); a chain far from the route (Razorfen Downs' Orgrimmar and Undercity pick-ups, Maraudon's
+# Desolace, the Excavation Site's Hammerfall) waits for the dungeon's level and is picked up with its quests.
+PRE = {
+    'Scarlet Monastery': 28,   # the Tests of Faith, Endurance and Strength in Thousand Needles (min 25), then Lore
+    'City of Dalaran': 30,     # the key, Prison Break In and the patrols in Hillsbrad and Alterac (min 30; Polestar 29-31)
+    'The Drowned City': 32,    # The Vile Reef, the Gurubashi book and the cave in Stranglethorn (min 30; Polestar 32-34)
+    'Uldaman': 37,             # Solution to Doom and the reagent runs in the Badlands (Polestar 37-38)
+    "Zul'Farrak": 43,          # Screecher Spirits, Scarab Shells, Troll Temper (Polestar Feralas 42-45, min 40)
+    'Sunken Temple': 47,       # Pool of Tears, The Atal'ai Exile, Fel'Zerul (min 38; Polestar Hinterlands 47-49)
+    'Stratholme': 55,          # the Eastern Plaguelands chains at Light's Hope (min 52; Polestar 55-57)
+}
 BOTH = set()  # 1.0.15 kept A Vengeful Fate in the leveling guide too; since 12-06 the Kraul tab alone takes it (strip)
 EXTRA = {'Scarlet Monastery': [1160]}  # dungeon quests BalCon leaves out whose chains Nood's tab does (Test of Faith...)
 
@@ -467,6 +481,38 @@ def _obj_note(q):
 
 def finish(guides, log):
     """After every leveling guide: the dungeon guides' prerequisite chains and pick-ups."""
+    _finish(guides, log)
+    hold(log)
+
+
+def hold(log):
+    """A tab offered before its dungeon's level (PRE): the prerequisites first, then "reach level N" before the first
+    pick-up the player is still too low for and before the way in. Polestar holds the tab there; the player levels in
+    the leveling tab meanwhile, and Nood's card brings them back at level N."""
+    for d in DUNGEONS:
+        pre = PRE.get(d['en'])
+        if d['en'] == 'Scarlet Monastery' and any(x.get('pre') for x in DUNGEONS if x is not d and x['en'] == d['en']):
+            pre = None  # the second Scarlet Monastery tab (Armory, Cathedral): no chain of its own
+        if not pre or pre >= d['min']:
+            continue
+        d['pre'] = pre
+        steps = d['steps']
+        # the way in: the first walk, or the first step of the run itself (Dalaran's tab has no walk: "go in" is its
+        # first objective)
+        door = next((i for i, st in enumerate(steps) if any(x['t'] == 'goto' or (x['t'] in WORK_T and x.get('quest') in d['quests'])
+                                                             for x in st['goals'])), len(steps))
+        low = next((i for i, st in enumerate(steps[:door]) if any(
+            x['t'] == 'accept' and (db.quest(x['quest']) or {}).get('min', 0) and db.quest(x['quest'])['min'] > pre
+            for x in st['goals'] if x.get('quest'))), door)
+        at = min(door, low)
+        lv = d['min']
+        steps.insert(at, {'goals': [{'t': 'level', 'level': lv, 'keepnote': True, 'note': T(
+            'Dungeon level %d: until then, go back to your leveling tab. Nood tells you when you reach it.' % lv,
+            '던전은 %d레벨부터: 그때까지 레벨업 탭으로 돌아가 렙업하세요. %d레벨이 되면 Nood가 알려 줍니다.' % (lv, lv))}]})
+        log.append('%s: offered at %d (prerequisites), holds for level %d before step %d of %d' % (d['slug'], pre, lv, at, len(steps)))
+
+
+def _finish(guides, log):
     main_accepts = {x['quest'] for g in guides for st in g.steps for x in st['goals'] if x['t'] == 'accept'}
     main_turnins = {x['quest'] for g in guides for st in g.steps for x in st['goals'] if x['t'] == 'turnin'}
     main_acc_goal = {x['quest']: x for g in guides for st in g.steps for x in st['goals'] if x['t'] == 'accept'}

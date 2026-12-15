@@ -3,8 +3,9 @@ title Dungeon: Sunken Temple
 levels 51-52
 zone map 1454
 faction Horde
+category Dungeons
 folder Nood Guide
-why Opened by Nood Guide in its own tab at level 51: the quests before Sunken Temple, picking up its quests, the way in, the run and the hand-ins. Your leveling guide goes on in its own tab.
+why Opened by Nood Guide in its own tab at level 47: the quests before Sunken Temple, picking up its quests, the way in (at level 51), the run and the hand-ins. Your leveling guide goes on in its own tab.
 coords era
 # Written by tools/emit_guide.py from 09_50-60_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
@@ -71,6 +72,9 @@ step
 step
   zone map 1435
   accept 1445 npc 1443
+
+step
+  level 51 -- Dungeon level 51: until then, go back to your leveling tab. Nood tells you when you reach it.
 
 step
   zone map 1435
