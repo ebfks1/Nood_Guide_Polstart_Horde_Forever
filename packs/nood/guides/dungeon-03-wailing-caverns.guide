@@ -1,11 +1,11 @@
 guide nood/dungeon-03-wailing-caverns
 title Dungeon: Wailing Caverns
-levels 18-19
+levels 19-20
 zone map 1454
 faction Horde
 category Dungeons
 folder Nood Guide
-why Opened by Nood Guide in its own tab at level 18: the quests before Wailing Caverns, picking up its quests, the way in (at level 18), the run and the hand-ins. Your leveling guide goes on in its own tab.
+why Opened by Nood Guide in its own tab at level 19: the quests before Wailing Caverns, picking up its quests, the way in (at level 19), the run and the hand-ins. Your leveling guide goes on in its own tab.
 coords era
 # Written by tools/emit_guide.py from 05_12-25_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 

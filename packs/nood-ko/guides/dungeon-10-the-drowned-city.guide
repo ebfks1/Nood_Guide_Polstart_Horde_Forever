@@ -1,11 +1,11 @@
 guide nood-ko/dungeon-10-the-drowned-city
 title 던전: 가라앉은 도시
-levels 38-40
+levels 37-40
 zone map 1456
 faction Horde
 category Dungeons
 folder Nood 가이드
-why 32레벨에 Nood 가이드가 새 탭으로 엽니다: 가라앉은 도시 선행 퀘스트, 던전 퀘스트 수락, 입구까지(38레벨), 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
+why 32레벨에 Nood 가이드가 새 탭으로 엽니다: 가라앉은 도시 선행 퀘스트, 던전 퀘스트 수락, 입구까지(37레벨), 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
 coords era
 # Written by tools/emit_guide.py from 07_30-40_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
@@ -54,7 +54,7 @@ step
   accept 95776 npc 2464
 
 step
-  level 38 -- 던전은 38레벨부터: 그때까지 레벨업 탭으로 돌아가 렙업하세요. 38레벨이 되면 Nood가 알려 줍니다.
+  level 37 -- 던전은 37레벨부터: 그때까지 레벨업 탭으로 돌아가 렙업하세요. 37레벨이 되면 Nood가 알려 줍니다.
 
 step
   zone map 1434

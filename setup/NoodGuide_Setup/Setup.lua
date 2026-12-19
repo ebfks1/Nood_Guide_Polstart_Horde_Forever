@@ -312,13 +312,19 @@ local function offer(force)
 	if not shown and not could then charDB()[d.slug] = "later:" .. (UnitLevel("player") or 0) end
 end
 
--- A Nood tab whose guide is done: offer to close it (once per tab).
-local asked = {}
+-- A Nood tab whose guide is done: offer to close it (once per tab). Only a tab seen with steps still to do this session
+-- and done now: a tab already complete when it loads (finished long ago, or an old tab whose quests were all done or
+-- ended before 1.0.20) gets no card - leaving a dungeon redraws the tabs, and it would pop up out of nowhere then.
+local asked, seenOpen = {}, {}
 local function checkDone(tabs)
 	if type(tabs) ~= "table" then return end
 	for _, t in ipairs(tabs) do
+		local row = rowOf(t.guideId)
+		if row and not t.complete then seenOpen[row.slug] = true end
+	end
+	for _, t in ipairs(tabs) do
 		local d = t.complete and rowOf(t.guideId)
-		if d and not d.zone and charDB()[d.slug] ~= "done" and not asked[d.slug] then
+		if d and not d.zone and seenOpen[d.slug] and charDB()[d.slug] ~= "done" and not asked[d.slug] then
 			asked[d.slug] = true
 			C_Timer.After(2, function()
 				show(doneModel(d), d, KO and ("%s 던전 탭을 마쳤습니다. 탭을 닫고 레벨업 탭으로 돌아가세요."):format(d.ko)
@@ -336,6 +342,11 @@ local function hookPolestar()
 	if hooked or not (ready() and Polestar.On) then return end
 	hooked = true
 	pcall(Polestar.On, "TABS_CHANGED", function(tabs) checkDone(tabs) end)
+	local E = Polestar.Engine
+	if E and E.GetTabs then
+		local ok, tabs = pcall(E.GetTabs)
+		if ok then checkDone(tabs) end
+	end
 end
 
 local f = CreateFrame("Frame")

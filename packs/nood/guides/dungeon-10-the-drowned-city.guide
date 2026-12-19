@@ -1,11 +1,11 @@
 guide nood/dungeon-10-the-drowned-city
 title Dungeon: The Drowned City
-levels 38-40
+levels 37-40
 zone map 1456
 faction Horde
 category Dungeons
 folder Nood Guide
-why Opened by Nood Guide in its own tab at level 32: the quests before The Drowned City, picking up its quests, the way in (at level 38), the run and the hand-ins. Your leveling guide goes on in its own tab.
+why Opened by Nood Guide in its own tab at level 32: the quests before The Drowned City, picking up its quests, the way in (at level 37), the run and the hand-ins. Your leveling guide goes on in its own tab.
 coords era
 # Written by tools/emit_guide.py from 07_30-40_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
@@ -54,7 +54,7 @@ step
   accept 95776 npc 2464
 
 step
-  level 38 -- Dungeon level 38: until then, go back to your leveling tab. Nood tells you when you reach it.
+  level 37 -- Dungeon level 37: until then, go back to your leveling tab. Nood tells you when you reach it.
 
 step
   zone map 1434
