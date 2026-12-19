@@ -1,11 +1,11 @@
 guide nood/dungeon-09-scarlet-monastery
 title Dungeon: Scarlet Monastery (Graveyard and Library together)
-levels 31-32
+levels 32-33
 zone map 1456
 faction Horde
 category Dungeons
 folder Nood Guide
-why Opened by Nood Guide in its own tab at level 28: the quests before Scarlet Monastery, picking up its quests, the way in (at level 31), the run and the hand-ins. Your leveling guide goes on in its own tab.
+why Opened by Nood Guide in its own tab at level 28: the quests before Scarlet Monastery, picking up its quests, the way in (at level 32), the run and the hand-ins. Your leveling guide goes on in its own tab.
 coords era
 # Written by tools/emit_guide.py from 07_30-40_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
@@ -76,7 +76,7 @@ step
   accept 1160 npc 4488
 
 step
-  level 31 -- Dungeon level 31: until then, go back to your leveling tab. Nood tells you when you reach it.
+  level 32 -- Dungeon level 32: until then, go back to your leveling tab. Nood tells you when you reach it.
 
 step
   zone map 1458

@@ -1,5 +1,20 @@
 # Nood 가이드 — 변경 내역 / Changelog
 
+## 1.0.22
+- 던전 탭 레벨을 "막보 레벨 − 3"으로 다시 맞췄습니다 (막보 레벨: Polestar 데이터, 포에버 신규 던전은 warcraft.wiki.gg).
+  - 낮아짐: 달라란 33 → 30 (선행 퀘스트까지 30레벨에 한 탭으로), 가라앉은 도시 38 → 37, 가시덩굴 구릉 40 → 38, 크롤독 보루 43 → 42
+  - 높아짐: 통곡의 동굴 18 → 19, 그림자송곳니 22 → 23, 검은심연 24 → 25, 발굴 현장 26 → 28, 수도원 묘지·도서관 31 → 32 (선행은 그대로 28), 수도원 무기고·대성당 38 → 39, 울다만 43 → 44, 아탈학카르 신전 51 → 52, 스트라솔름 58 → 59
+  - 그대로: 성난불길 13, 가시덩굴 우리 30, 줄파락 45, 마라우돈 48, 검은바위 첨탑 57. 로데론의 폐허와 검은바위 나락(2번 나눠 도는 탭)은 바꾸지 않았습니다.
+- 고침: 던전에서 나오는 등 탭이 바뀔 때, 예전에 이미 끝난 던전 탭(예: 가시덩굴 우리)에 "던전 탭을 마쳤습니다" 카드가 뜨던 문제. 이번 접속에서 할 단계가 남아 있던 탭이 끝났을 때만 카드가 뜹니다.
+
+- Dungeon tab levels are now the last boss's level minus 3 (Dalaran 30, The Drowned City 37, Razorfen Downs 38, Krol'dok 42, Wailing Caverns 19, Shadowfang Keep 23, Blackfathom Deeps 25, Excavation Site 28, Scarlet Monastery 32 / 39, Uldaman 44, Sunken Temple 52, Stratholme 59).
+- Fixed: the "tab done" card popped up for an old tab finished long ago (when leaving a dungeon redrew the tabs). It now comes only for a tab that had steps left this session.
+
+## 1.0.21
+- 작성자 표시를 커스포지 닉네임 AGI1로 바꿨습니다 (팩 정보, 라이선스, 설정 애드온). 가이드 내용은 바뀌지 않았습니다.
+
+- The author is shown as AGI1, the CurseForge name (pack info, licence, setup addon). No guide changes.
+
 ## 1.0.20
 - 레벨업은 Polestar 기본 가이드로, 던전은 Nood 던전 탭으로 하는 방식으로 바꿨습니다 (Polestar 시뮬레이터로 비교했을 때 기본 가이드의 레벨업이 더 빨랐습니다). Nood 레벨업 가이드는 그대로 남아 있어 원하면 골라 쓸 수 있습니다.
   - Nood가 더 이상 "가이드 추천"을 Nood 가이드로 고정하지 않습니다. 업데이트 후 처음 접속하면 Nood를 깔기 전의 값으로 한 번 되돌립니다.

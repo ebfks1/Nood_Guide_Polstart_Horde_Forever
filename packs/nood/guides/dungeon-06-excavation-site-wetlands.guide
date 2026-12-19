@@ -1,11 +1,11 @@
 guide nood/dungeon-06-excavation-site-wetlands
 title Dungeon: Excavation Site: Wetlands
-levels 26-27
+levels 28-29
 zone map 1440
 faction Horde
 category Dungeons
 folder Nood Guide
-why Opened by Nood Guide in its own tab at level 26: the quests before Excavation Site: Wetlands, picking up its quests, the way in (at level 26), the run and the hand-ins. Your leveling guide goes on in its own tab.
+why Opened by Nood Guide in its own tab at level 28: the quests before Excavation Site: Wetlands, picking up its quests, the way in (at level 28), the run and the hand-ins. Your leveling guide goes on in its own tab.
 coords era
 # Written by tools/emit_guide.py from 06_25-30_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 

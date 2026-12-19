@@ -1,11 +1,11 @@
 guide nood-ko/dungeon-09-scarlet-monastery
 title 던전: 붉은십자군 수도원 (묘지·도서관 함께)
-levels 31-32
+levels 32-33
 zone map 1456
 faction Horde
 category Dungeons
 folder Nood 가이드
-why 28레벨에 Nood 가이드가 새 탭으로 엽니다: 붉은십자군 수도원 (묘지·도서관 함께) 선행 퀘스트, 던전 퀘스트 수락, 입구까지(31레벨), 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
+why 28레벨에 Nood 가이드가 새 탭으로 엽니다: 붉은십자군 수도원 (묘지·도서관 함께) 선행 퀘스트, 던전 퀘스트 수락, 입구까지(32레벨), 던전, 제출. 레벨업 가이드는 원래 탭에서 그대로 이어집니다.
 coords era
 # Written by tools/emit_guide.py from 07_30-40_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
@@ -76,7 +76,7 @@ step
   accept 1160 npc 4488
 
 step
-  level 31 -- 던전은 31레벨부터: 그때까지 레벨업 탭으로 돌아가 렙업하세요. 31레벨이 되면 Nood가 알려 줍니다.
+  level 32 -- 던전은 32레벨부터: 그때까지 레벨업 탭으로 돌아가 렙업하세요. 32레벨이 되면 Nood가 알려 줍니다.
 
 step
   zone map 1458

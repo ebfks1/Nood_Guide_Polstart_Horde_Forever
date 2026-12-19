@@ -368,7 +368,7 @@ def guide_text(g, guides, lang, pack, stats):
 
 
 LICENSE = '''Nood Guide / Nood 가이드
-Copyright (c) 2026 씨가 (ebfks1)
+Copyright (c) 2026 AGI1 (ebfks1)
 
 All rights reserved.
 
@@ -436,7 +436,7 @@ def main():
         stats = collections.Counter()
         d = '%s/%s' % (OUT, pack['id'])
         os.makedirs(d + '/guides', exist_ok=True)
-        man = dict(id=pack['id'], title=pack['title'], author='씨가', version=VERSION, license='All rights reserved',
+        man = dict(id=pack['id'], title=pack['title'], author='AGI1', version=VERSION, license='All rights reserved',
                    website=WEBSITE, source=pack['source'], notes=pack['notes'], folder=pack['folder'])
         open(d + '/pack.json', 'w', encoding='utf-8', newline='\n').write(json.dumps(man, ensure_ascii=False, indent='\t') + '\n')
         open(d + '/LICENSE', 'w', encoding='utf-8', newline='\n').write(LICENSE)

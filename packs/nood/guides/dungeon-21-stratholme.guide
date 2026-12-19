@@ -1,11 +1,11 @@
 guide nood/dungeon-21-stratholme
 title Dungeon: Stratholme
-levels 58-59
+levels 59-60
 zone map 1454
 faction Horde
 category Dungeons
 folder Nood Guide
-why Opened by Nood Guide in its own tab at level 55: the quests before Stratholme, picking up its quests, the way in (at level 58), the run and the hand-ins. Your leveling guide goes on in its own tab.
+why Opened by Nood Guide in its own tab at level 55: the quests before Stratholme, picking up its quests, the way in (at level 59), the run and the hand-ins. Your leveling guide goes on in its own tab.
 coords era
 # Written by tools/emit_guide.py from 09_50-60_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 
@@ -92,7 +92,7 @@ step
   accept 5848 npc 11936
 
 step
-  level 58 -- Dungeon level 58: until then, go back to your leveling tab. Nood tells you when you reach it.
+  level 59 -- Dungeon level 59: until then, go back to your leveling tab. Nood tells you when you reach it.
 
 step
   zone map 1423

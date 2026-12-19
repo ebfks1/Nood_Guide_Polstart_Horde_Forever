@@ -302,6 +302,17 @@ PRE = {
     'Sunken Temple': 47,       # Pool of Tears, The Atal'ai Exile, Fel'Zerul (min 38; Polestar Hinterlands 47-49)
     'Stratholme': 55,          # the Eastern Plaguelands chains at Light's Hope (min 52; Polestar 55-57)
 }
+# 12-19 (user): "the right level is the final boss's level minus 3". The level of each dungeon's last boss, from
+# Polestar's Codex (its Dungeons pages: the boss NPCs' levels) and, for Forever's own dungeons that the Codex gives no
+# levels for, warcraft.wiki.gg (Shade of the Archmage 33, the Drowned City's final boss 40, Overlord Mugg 45, the Relic
+# Guardian 31). A tab is offered at that level - 3; it overrides OFFER and BalCon's levels. Scarlet Monastery: its first
+# tab ends in the Library (Arcanist Doan 37; user 12-19: offer it at 32, so 35 here), its second in the Cathedral (Whitemane and Mograine 42). Left out:
+# Ruins of Lordaeron (no level for its last boss in either source) and Blackrock Depths (run in two tabs, the first
+# not to the end).
+BOSS = {'Ragefire Chasm': 16, 'Wailing Caverns': 22, 'Shadowfang Keep': 26, 'Blackfathom Deeps': 28,
+        'Excavation Site: Wetlands': 31, 'Scarlet Monastery': 35, 'Scarlet Monastery 2': 42, 'Razorfen Kraul': 33,
+        'City of Dalaran': 33, 'The Drowned City': 40, 'Razorfen Downs': 41, "Krol'dok Stronghold": 45, 'Uldaman': 47,
+        "Zul'Farrak": 48, 'Maraudon': 51, 'Sunken Temple': 55, 'Blackrock Spire': 60, 'Stratholme': 62}
 BOTH = set()  # 1.0.15 kept A Vengeful Fate in the leveling guide too; since 12-06 the Kraul tab alone takes it (strip)
 EXTRA = {'Scarlet Monastery': [1160]}  # dungeon quests BalCon leaves out whose chains Nood's tab does (Test of Faith...)
 
@@ -335,6 +346,10 @@ def apply(g, log):
         if en in OFFER:
             hi = max(hi, OFFER[en] + 1)
             lo = OFFER[en]
+        boss = BOSS.get(en + (' 2' if en == 'Scarlet Monastery' and '무기고' in ko_title else ''))
+        if boss:
+            lo = boss - 3
+            hi = max(hi, lo + 1)
         qs = {x['quest'] for k in ins for x in steps[k]['goals'] if 'quest' in x}
         # the section's pick-ups of those quests (the "take these inside" step, a giver at the door): with the run
         picks = [k for k in range(h, end) if k not in ins

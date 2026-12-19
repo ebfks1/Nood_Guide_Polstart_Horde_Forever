@@ -1772,7 +1772,7 @@ def write(guides):
         d['zone'], d['zoneName'] = g.zone, g.zone_name
         if nxt:
             d['next'] = '%s/%s' % (PACK_ID, nxt.slug)
-        d['author'] = '씨가 + Claude'
+        d['author'] = 'AGI1 + Claude'
         d['version'] = 1
         out.append('-- Source: %s.lua (BalCon %s)' % (g.stem, SRC_VERSION))
         out.append('Polestar.RegisterGuide((function() return {')
@@ -1825,7 +1825,7 @@ def write_addon():
 ## Title-koKR: Polestar 커뮤니티: Nood 가이드 - 던전 레벨업 (포에버)
 ## Notes: Dungeon-focused Horde leveling 1-60 for Polestar. Korean or English text, chosen by your game language. Test build %(v)s.
 ## Notes-koKR: 던전 중심 호드 레벨업 1-60 (Polestar용). 시험판 %(v)s.
-## Author: 씨가 + Claude
+## Author: AGI1 + Claude
 ## Version: %(v)s
 ## Category: Polestar
 ## Group: Polestar
@@ -1850,7 +1850,7 @@ local KO = GetLocale and GetLocale() == "koKR"
 Polestar.RegisterPack({
 	addon = ADDON, id = "%(id)s", format = 5,
 	title = KO and "Nood 가이드 - 던전 레벨업 (포에버)" or "Nood Guide - Dungeon Leveling (Forever)",
-	author = "씨가 + Claude", version = "%(v)s", license = "All rights reserved",
+	author = "AGI1 + Claude", version = "%(v)s", license = "All rights reserved",
 	website = "https://github.com/ebfks1/Nood_Guide_Polstart_Horde_Forever",
 	source = KO and "발컨 Guidelime 가이드 %(sv)s 참고" or "Based on the BalCon Guidelime guide %(sv)s",
 	notes = KO and "던전 중심 호드 레벨업 1-60" or "Dungeon-focused Horde leveling 1-60",

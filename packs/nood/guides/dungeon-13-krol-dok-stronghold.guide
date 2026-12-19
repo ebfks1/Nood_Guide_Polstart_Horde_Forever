@@ -1,11 +1,11 @@
 guide nood/dungeon-13-krol-dok-stronghold
 title Dungeon: Krol'dok Stronghold
-levels 43-45
+levels 42-45
 zone map 1458
 faction Horde
 category Dungeons
 folder Nood Guide
-why Opened by Nood Guide in its own tab at level 43: the quests before Krol'dok Stronghold, picking up its quests, the way in (at level 43), the run and the hand-ins. Your leveling guide goes on in its own tab.
+why Opened by Nood Guide in its own tab at level 42: the quests before Krol'dok Stronghold, picking up its quests, the way in (at level 42), the run and the hand-ins. Your leveling guide goes on in its own tab.
 coords era
 # Written by tools/emit_guide.py from 08_40-50_BalCon.lua (BalCon 1.2.3). Edit the converter, not this file.
 

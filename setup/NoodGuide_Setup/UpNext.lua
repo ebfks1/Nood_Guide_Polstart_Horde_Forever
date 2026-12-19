@@ -57,7 +57,7 @@ if T then
 		api = 2,
 		name = KO and "Nood 가이드" or "Nood Guide",
 		addon = ADDON,
-		author = "씨가",
+		author = "AGI1",
 		desc = KO and "다음 단계 목록에서 이미 한 단계를 \"이미 완료\"로 흐리게 보여 줍니다. 창 모양은 Polestar 기본 그대로입니다."
 			or "Up next marks steps you have already done; the window is otherwise Polestar's own.",
 		hooks = { guideUpRow = upRow },
