@@ -7,7 +7,7 @@ NoodGuideDungeons = {
 	{ slug = "dungeon-04-shadowfang-keep", en = "Shadowfang Keep", ko = "그림자송곳니 성채", min = 23, max = 24 },
 	{ slug = "dungeon-05-blackfathom-deeps", en = "Blackfathom Deeps", ko = "검은심연의 나락", min = 25, max = 26 },
 	{ slug = "dungeon-06-excavation-site-wetlands", en = "Excavation Site: Wetlands", ko = "발굴 현장: 저습지", min = 28, max = 29 },
-	{ slug = "dungeon-09-scarlet-monastery", en = "Scarlet Monastery (Graveyard and Library together)", ko = "붉은십자군 수도원 (묘지·도서관 함께)", min = 34, max = 35, pre = 28 },
+	{ slug = "dungeon-09-scarlet-monastery", en = "Scarlet Monastery (Graveyard and Library together)", ko = "붉은십자군 수도원 (묘지·도서관 함께)", min = 32, max = 33, pre = 28 },
 	{ slug = "dungeon-08-razorfen-kraul", en = "Razorfen Kraul", ko = "가시덩굴 우리", min = 30, max = 31 },
 	{ slug = "dungeon-07-city-of-dalaran", en = "Dalaran", ko = "달라란", min = 30, max = 33 },
 	{ slug = "dungeon-10-the-drowned-city", en = "The Drowned City", ko = "가라앉은 도시", min = 37, max = 40, pre = 32 },

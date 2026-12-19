@@ -3,11 +3,11 @@
 ## 1.0.22
 - 던전 탭 레벨을 "막보 레벨 − 3"으로 다시 맞췄습니다 (막보 레벨: Polestar 데이터, 포에버 신규 던전은 warcraft.wiki.gg).
   - 낮아짐: 달라란 33 → 30 (선행 퀘스트까지 30레벨에 한 탭으로), 가라앉은 도시 38 → 37, 가시덩굴 구릉 40 → 38, 크롤독 보루 43 → 42
-  - 높아짐: 통곡의 동굴 18 → 19, 그림자송곳니 22 → 23, 검은심연 24 → 25, 발굴 현장 26 → 28, 수도원 묘지·도서관 31 → 34 (선행은 그대로 28), 수도원 무기고·대성당 38 → 39, 울다만 43 → 44, 아탈학카르 신전 51 → 52, 스트라솔름 58 → 59
+  - 높아짐: 통곡의 동굴 18 → 19, 그림자송곳니 22 → 23, 검은심연 24 → 25, 발굴 현장 26 → 28, 수도원 묘지·도서관 31 → 32 (선행은 그대로 28), 수도원 무기고·대성당 38 → 39, 울다만 43 → 44, 아탈학카르 신전 51 → 52, 스트라솔름 58 → 59
   - 그대로: 성난불길 13, 가시덩굴 우리 30, 줄파락 45, 마라우돈 48, 검은바위 첨탑 57. 로데론의 폐허와 검은바위 나락(2번 나눠 도는 탭)은 바꾸지 않았습니다.
 - 고침: 던전에서 나오는 등 탭이 바뀔 때, 예전에 이미 끝난 던전 탭(예: 가시덩굴 우리)에 "던전 탭을 마쳤습니다" 카드가 뜨던 문제. 이번 접속에서 할 단계가 남아 있던 탭이 끝났을 때만 카드가 뜹니다.
 
-- Dungeon tab levels are now the last boss's level minus 3 (Dalaran 30, The Drowned City 37, Razorfen Downs 38, Krol'dok 42, Wailing Caverns 19, Shadowfang Keep 23, Blackfathom Deeps 25, Excavation Site 28, Scarlet Monastery 34 / 39, Uldaman 44, Sunken Temple 52, Stratholme 59).
+- Dungeon tab levels are now the last boss's level minus 3 (Dalaran 30, The Drowned City 37, Razorfen Downs 38, Krol'dok 42, Wailing Caverns 19, Shadowfang Keep 23, Blackfathom Deeps 25, Excavation Site 28, Scarlet Monastery 32 / 39, Uldaman 44, Sunken Temple 52, Stratholme 59).
 - Fixed: the "tab done" card popped up for an old tab finished long ago (when leaving a dungeon redrew the tabs). It now comes only for a tab that had steps left this session.
 
 ## 1.0.21
