@@ -5,6 +5,7 @@
 --   /nood                       다시 적용 · apply again
 --   /nood undo (되돌리기)        바꾸기 전 값으로 · back to the values from before
 --   /nood 던전 (dungeon)         지금 레벨의 던전·지역 탭 안내 다시 · offer the dungeon / zone tab for your level again
+--   /nood 알림 (prep)            지역 이동 전 알림 켜기/끄기 · "before you go" cards on / off (ZonePrep.lua)
 local KO = GetLocale and GetLocale() == "koKR"
 local TAG = "|cffffd200" .. "Nood" .. "|r: "
 
@@ -373,5 +374,10 @@ SlashCmdList["NOODGUIDE"] = function(msg)
 	msg = (msg or ""):lower()
 	if msg:find("undo", 1, true) or msg:find("되돌리기", 1, true) then undo()
 	elseif msg:find("dungeon", 1, true) or msg:find("던전", 1, true) then offer(true)
-	else apply(true) end
+	elseif msg:find("prep", 1, true) or msg:find("알림", 1, true) then
+		if NoodGuidePrepCard then NoodGuidePrepCard.Toggle() end
+	else
+		apply(true)
+		if NoodGuidePrepCard then NoodGuidePrepCard.Set(true) end
+	end
 end

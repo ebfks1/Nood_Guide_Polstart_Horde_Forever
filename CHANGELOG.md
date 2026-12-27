@@ -1,5 +1,16 @@
 # Nood 가이드 — 변경 내역 / Changelog
 
+## 1.0.23
+- 지역 이동 전 알림 (호드, Polestar 기본 가이드로 레벨업할 때): 다음 지역으로 떠나기 전에 미리 받으면 좋은 퀘스트와 경매장에서 사 갈 아이템을 카드로 알려 줍니다. 기본 가이드가 따로 알려 주지 않는 것만 담았습니다.
+  - 퀘스트 9개: 퀘스트를 주는 곳에 있을 때 뜨고, [화살표로 안내]를 누르면 그 NPC로 화살표가 바뀝니다.
+  - 경매장 아이템 6묶음: 경매장이 있는 도시에 있을 때 뜨고, 가방과 은행에 이미 있는 만큼은 빼고 보여 줍니다.
+  - 이미 했거나 레벨이 맞지 않는 퀘스트는 뜨지 않습니다. 카드의 [이 알림 끄기]로 끌 수 있고, 다시 켜려면 /nood 알림 을 입력하세요.
+
+- "Before you go" cards (Horde, leveling with Polestar's own guides): before you move to the next zone, a card tells you about a quest worth taking where you are, or items worth buying at the auction house, that the guide itself does not mention.
+  - 9 quests, shown where the quest is given, with a button that points the arrow there.
+  - 6 sets of auction house items, shown in a city with an auction house; what your bags and bank already hold is left out.
+  - Nothing shows for quests already done or not right for your level. Turn the cards off on the card itself; on again with /nood prep.
+
 ## 1.0.22
 - 던전 탭 레벨을 "막보 레벨 − 3"으로 다시 맞췄습니다 (막보 레벨: Polestar 데이터, 포에버 신규 던전은 warcraft.wiki.gg).
   - 낮아짐: 달라란 33 → 30 (선행 퀘스트까지 30레벨에 한 탭으로), 가라앉은 도시 38 → 37, 가시덩굴 구릉 40 → 38, 크롤독 보루 43 → 42
