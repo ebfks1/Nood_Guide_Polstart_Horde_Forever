@@ -171,6 +171,8 @@ end
 
 function P.Toggle() P.Set(type(NoodGuideDB) == "table" and NoodGuideDB.prepOff or false) end
 
+P.Model = model -- for a test build's preview
+
 local told = {}   -- key -> when it was last told, kept fresh while still there
 local live        -- the model on screen
 local clock = 0   -- seconds of looks
