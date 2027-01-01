@@ -5,11 +5,13 @@
   - 퀘스트 9개: 퀘스트를 주는 곳에 있을 때 뜨고, [화살표로 안내]를 누르면 그 NPC로 화살표가 바뀝니다.
   - 경매장 아이템 6묶음: 경매장이 있는 도시에 있을 때 뜨고, 가방과 은행에 이미 있는 만큼은 빼고 보여 줍니다.
   - 이미 했거나 레벨이 맞지 않는 퀘스트는 뜨지 않습니다. 카드의 [이 알림 끄기]로 끌 수 있고, 다시 켜려면 /nood 알림 을 입력하세요.
+- 던전 탭 카드가 여러 개 밀려 있으면 하나에 답한 뒤 바로 다음 카드가 뜹니다 (예: 울다만 입장 카드 다음에 줄파락 선행 퀘스트 카드). 전에는 다음 레벨이나 다음 접속 때까지 기다려야 했습니다.
 
 - "Before you go" cards (Horde, leveling with Polestar's own guides): before you move to the next zone, a card tells you about a quest worth taking where you are, or items worth buying at the auction house, that the guide itself does not mention.
   - 9 quests, shown where the quest is given, with a button that points the arrow there.
   - 6 sets of auction house items, shown in a city with an auction house; what your bags and bank already hold is left out.
   - Nothing shows for quests already done or not right for your level. Turn the cards off on the card itself; on again with /nood prep.
+- Dungeon tab cards: when several are due, answering one brings the next right away instead of at the next level or login.
 
 ## 1.0.22
 - 던전 탭 레벨을 "막보 레벨 − 3"으로 다시 맞췄습니다 (막보 레벨: Polestar 데이터, 포에버 신규 던전은 warcraft.wiki.gg).

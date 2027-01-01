@@ -98,6 +98,7 @@ end
 -- when the tab was opened before it; a card to close the tab once its guide is done. NoodGuideDungeons: Dungeons.lua.
 ---------------------------------------------------------------------------
 local waiting = false
+local soon -- offer again in a moment (below)
 
 local function charDB()
 	NoodGuideCharDB = type(NoodGuideCharDB) == "table" and NoodGuideCharDB or {}
@@ -209,7 +210,21 @@ local function hideCard()
 	if CT and CT.Hide then pcall(CT.Hide) end
 end
 
+-- One card at a time: answering it brings the next one due (Uldaman's "time to go", then Zul'Farrak's prerequisites)
+-- instead of leaving that for the next level or login. Not when nothing changed (the tab could not be opened).
+local function chain(b, d)
+	if not b then return end
+	local run = b.run
+	b.run = function(...)
+		local st, later = charDB()[d.slug], goLaterDB()[d.slug]
+		local ret = run(...)
+		if charDB()[d.slug] ~= st or goLaterDB()[d.slug] ~= later then soon(3) end
+		return ret
+	end
+end
+
 local function decorate(m, d)
+	chain(m.act, d) chain(m.more, d) chain(m.later, d)
 	local Dg = Polestar.Dungeons
 	local key = not d.zone and Dg and Dg.Find and Dg.Find(d.en)
 	local Theme = Polestar.UI and Polestar.UI.Theme
@@ -336,7 +351,7 @@ local function checkDone(tabs)
 	end
 end
 
-local function soon(sec) C_Timer.After(sec or 2, function() offer(false) end) end
+function soon(sec) C_Timer.After(sec or 2, function() offer(false) end) end
 
 local hooked = false
 local function hookPolestar()
